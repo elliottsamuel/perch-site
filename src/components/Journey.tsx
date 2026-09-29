@@ -34,6 +34,7 @@ export function Journey() {
   }, []);
 
   const current = moments[active] ?? moments[0];
+  if (!current) return null;
 
   return (
     <div ref={containerRef} className="relative" id="journey">
