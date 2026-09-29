@@ -12,6 +12,8 @@
   --color-gold: var(--gold);
   --color-linen: var(--linen);
   --color-ink: var(--ink);
+  --color-stress-elevated: var(--stress-elevated);
+  --color-stress-high: var(--stress-high);
 }
 
 /*
@@ -78,6 +80,8 @@
   --gold: oklch(0.742 0.076 85.5);
   --linen: oklch(0.959 0.012 85.5);
   --ink: oklch(0.203 0.003 106);
+  --stress-elevated: oklch(0.64 0.16 38);
+  --stress-high: oklch(0.52 0.19 26);
   --background: oklch(0.959 0.012 85.5);
   --foreground: oklch(0.203 0.003 106);
   --card: oklch(1 0 0);
@@ -195,27 +199,49 @@
   text-shadow: 0 1px 5px var(--ink);
 }
 
-.scene-image {
-  animation: scene-drift linear both;
+.journey-scene:nth-of-type(even) { background: var(--foreground); }
+.journey-scene:nth-of-type(odd) { background: color-mix(in oklab, var(--ink) 88%, var(--sage)); }
+.arrival-scene { background: var(--sage) !important; min-height: 170svh; }
+.arrival-scene .scene-stage { position: sticky; top: 0; min-height: 100svh; }
+.scene-photo {
+  transform: rotate(-3deg);
+  animation: photo-pass linear both;
   animation-timeline: view();
   animation-range: cover;
 }
-
-.scene-scrim {
-  background: linear-gradient(to top, var(--ink) 0%, oklch(0.203 0.003 106 / 65%) 30%, oklch(0.203 0.003 106 / 8%) 78%);
+.journey-scene:nth-of-type(even) .scene-photo { transform: rotate(3deg); animation-name: photo-pass-reverse; }
+.scene-caption {
+  animation: caption-pass linear both;
+  animation-timeline: view();
+  animation-range: cover;
 }
-
-.arrival-scene .scene-scrim {
-  background: linear-gradient(to top, var(--ink) 0%, oklch(0.203 0.003 106 / 42%) 38%, oklch(0.203 0.003 106 / 2%) 80%);
+.arrival-active .scene-photo {
+  animation: arrival-breathe 4s ease-in-out infinite alternate;
 }
-
-@keyframes scene-drift {
-  from { transform: scale(1.13) translateY(-3%); }
-  to { transform: scale(1.13) translateY(3%); }
+.arrival-active .scene-caption { animation: arrival-reveal 1.2s ease-out both; }
+@keyframes photo-pass {
+  from { transform: translateY(6%) rotate(-7deg) scale(0.96); }
+  to { transform: translateY(-6%) rotate(2deg) scale(1.02); }
+}
+@keyframes photo-pass-reverse {
+  from { transform: translateY(6%) rotate(7deg) scale(0.96); }
+  to { transform: translateY(-6%) rotate(-2deg) scale(1.02); }
+}
+@keyframes caption-pass {
+  from { transform: translateY(3%); }
+  to { transform: translateY(-3%); }
+}
+@keyframes arrival-breathe {
+  from { transform: translateY(0) rotate(-2deg) scale(0.98); }
+  to { transform: translateY(-1.5%) rotate(1deg) scale(1.025); }
+}
+@keyframes arrival-reveal {
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-image { animation: none; }
+  .scene-photo, .scene-caption, .arrival-active .scene-photo, .arrival-active .scene-caption { animation: none; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }
 }
