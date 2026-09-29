@@ -30,7 +30,7 @@ export function Journey() {
     const el = containerRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setInJourney(entry.isIntersecting),
+      (entries) => setInJourney(entries[0]?.isIntersecting ?? false),
       { threshold: 0 },
     );
     observer.observe(el);
