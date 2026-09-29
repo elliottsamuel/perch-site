@@ -1,163 +1,61 @@
-import { Info } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Info, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-function Meter({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: number;
-  tone: "moment" | "baseline";
-}) {
-  const pct = (value / 10) * 100;
+function Bar({ label, value, tone }: { label: string; value: number; tone: "moment" | "baseline" }) {
   return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="relative h-44 w-2.5 overflow-hidden rounded-full bg-muted md:h-56 md:w-3">
-        <div
-          className="transition-calm absolute inset-x-0 bottom-0 rounded-full"
-          style={{
-            height: `${pct}%`,
-            backgroundColor:
-              tone === "moment" ? "var(--gold)" : "var(--sage)",
-          }}
-        />
+    <div className="min-w-0 flex-1">
+      <div className="mb-1.5 flex items-baseline justify-between gap-2">
+        <span className="text-[0.625rem] font-medium uppercase text-foreground/75 md:text-xs">{label}</span>
+        <span className="font-serif text-base tabular-nums text-foreground">{value.toFixed(1)}</span>
       </div>
-      <div className="text-center">
-        <div className="font-serif text-sm text-foreground tabular-nums">
-          {value.toFixed(1)}
-        </div>
-        <div className="label-eyebrow mt-0.5 block text-[0.5625rem] leading-tight">
-          {label}
-        </div>
+      <div className="h-1.5 w-full overflow-hidden bg-muted md:h-2">
+        <div className={`h-full transition-[width] duration-700 ease-out ${tone === "moment" ? "bg-gold" : "bg-sage"}`} style={{ width: `${value * 10}%` }} />
       </div>
     </div>
   );
 }
 
-function MobileMeter({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: number;
-  tone: "moment" | "baseline";
-}) {
-  return (
-    <div className="flex-1">
-      <div className="mb-1 flex items-baseline justify-between">
-        <span className="label-eyebrow text-[0.5625rem]">{label}</span>
-        <span className="font-serif text-xs tabular-nums">{value.toFixed(1)}</span>
-      </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-        <div
-          className="transition-calm h-full rounded-full"
-          style={{
-            width: `${(value / 10) * 100}%`,
-            backgroundColor: tone === "moment" ? "var(--gold)" : "var(--sage)",
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
-export function Meters({
-  momentValue,
-  baselineValue,
-  callout,
-  explainerOpen,
-  onToggleExplainer,
-  visible,
-}: {
+export function Meters({ momentValue, baselineValue, callout, visible }: {
   momentValue: number;
   baselineValue: number;
   callout?: string;
-  explainerOpen: boolean;
-  onToggleExplainer: () => void;
   visible: boolean;
 }) {
-  const explainer = (
-    <div className="max-w-64 rounded-sm border border-border bg-card p-4 text-xs leading-relaxed text-muted-foreground shadow-sm">
-      Modeled on the Distress Thermometer, a 0–10 scale used in cancer care,
-      including with parents. Values shown are illustrative.
-      <button
-        onClick={onToggleExplainer}
-        className="mt-3 block text-[0.6875rem] uppercase tracking-[0.18em] text-sage"
-      >
-        Close
-      </button>
-    </div>
-  );
+  const [open, setOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (panelRef.current && !panelRef.current.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
 
   return (
-    <>
-      {/* Desktop */}
-      <div
-        className={`transition-calm pointer-events-none fixed right-8 top-1/2 z-30 hidden -translate-y-1/2 lg:block ${
-          visible ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <div className="pointer-events-auto flex items-end gap-6">
-          <div className="flex max-w-56 flex-col items-end gap-3">
-            {explainerOpen && explainer}
-            {callout && !explainerOpen && (
-              <div className="transition-calm rounded-sm border-l-2 border-sage bg-card px-4 py-3 text-right text-xs leading-relaxed text-foreground">
-                {callout}
-              </div>
-            )}
+    <div className={`fixed bottom-0 right-0 z-40 w-full border-t border-border bg-card/95 px-5 py-3 shadow-lg backdrop-blur-md transition-transform duration-500 md:bottom-6 md:right-6 md:w-[360px] md:border ${visible ? "translate-y-0" : "pointer-events-none translate-y-[120%]"}`} ref={panelRef}>
+      {open && (
+        <div role="dialog" aria-label="About the stress meter" className="absolute bottom-full left-0 right-0 border border-border bg-card p-5 shadow-lg md:bottom-[calc(100%+0.5rem)]">
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="font-serif text-xl text-foreground">About the stress meter</h3>
+            <Button type="button" variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label="Close stress meter information" className="-mr-2 -mt-2 shrink-0"><X /></Button>
           </div>
-          <div className="flex items-end gap-5 rounded-sm bg-card/70 px-5 py-6 backdrop-blur-sm">
-            <Meter label="In the moment" value={momentValue} tone="moment" />
-            <Meter label="Baseline" value={baselineValue} tone="baseline" />
-            <button
-              onClick={onToggleExplainer}
-              aria-label="About these meters"
-              className="mb-10 text-muted-foreground transition-colors hover:text-sage"
-            >
-              <Info className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Inspired by the Distress Thermometer, a 0–10 scale used in cancer care, including with parents. “In the moment” reflects an immediate spike; “baseline” reflects the ongoing level. These values are illustrative, not clinical measurements.</p>
         </div>
+      )}
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <span className="text-[0.68rem] font-semibold uppercase text-foreground">Stress meter <span className="ml-1 font-normal text-muted-foreground">/ 0–10</span></span>
+        <Button type="button" variant="ghost" size="icon" aria-label="About the stress meter" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="h-7 w-7 text-muted-foreground hover:text-foreground"><Info /></Button>
       </div>
-
-      {/* Mobile */}
-      <div
-        className={`transition-calm fixed inset-x-0 bottom-0 z-30 lg:hidden ${
-          visible ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
-        }`}
-      >
-        <div className="border-t border-border bg-card/95 px-5 py-3 backdrop-blur-sm">
-          {explainerOpen && (
-            <div className="mb-3 text-xs leading-relaxed text-muted-foreground">
-              Modeled on the Distress Thermometer, a 0–10 scale used in cancer
-              care, including with parents. Values shown are illustrative.
-              <button
-                onClick={onToggleExplainer}
-                className="ml-2 uppercase tracking-[0.14em] text-[0.625rem] text-sage"
-              >
-                Close
-              </button>
-            </div>
-          )}
-          {callout && !explainerOpen && (
-            <div className="mb-3 border-l-2 border-sage pl-3 text-xs text-foreground">
-              {callout}
-            </div>
-          )}
-          <div className="flex items-end gap-5">
-            <MobileMeter label="In the moment" value={momentValue} tone="moment" />
-            <MobileMeter label="Baseline" value={baselineValue} tone="baseline" />
-            <button
-              onClick={onToggleExplainer}
-              aria-label="About these meters"
-              className="pb-0.5 text-muted-foreground"
-            >
-              <Info className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </>
+      <div className="flex gap-6"><Bar label="In the moment" value={momentValue} tone="moment" /><Bar label="Baseline" value={baselineValue} tone="baseline" /></div>
+      {callout && <p className="mt-2 text-[0.7rem] text-muted-foreground">{callout}</p>}
+    </div>
   );
 }

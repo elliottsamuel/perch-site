@@ -5,8 +5,6 @@ import { Meters } from "./Meters";
 export function Journey() {
   const [active, setActive] = useState(0);
   const [inJourney, setInJourney] = useState(false);
-  const [explainerOpen, setExplainerOpen] = useState(false);
-  const shownExplainer = useRef(false);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -14,15 +12,12 @@ export function Journey() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = Number((entry.target as HTMLElement).dataset["idx"]);
-            setActive(idx);
-          }
+          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset["idx"]));
         });
       },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+      { rootMargin: "-40% 0px -40% 0px", threshold: 0 },
     );
-    sectionRefs.current.forEach((el) => el && observer.observe(el));
+    sectionRefs.current.forEach((el) => { if (el) observer.observe(el); });
     return () => observer.disconnect();
   }, []);
 
@@ -31,68 +26,43 @@ export function Journey() {
     if (!el) return;
     const observer = new IntersectionObserver(
       (entries) => setInJourney(entries[0]?.isIntersecting ?? false),
-      { threshold: 0 },
+      { rootMargin: "-12% 0px -12% 0px", threshold: 0 },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (inJourney && !shownExplainer.current) {
-      shownExplainer.current = true;
-      setExplainerOpen(true);
-      const t = setTimeout(() => setExplainerOpen(false), 9000);
-      return () => clearTimeout(t);
-    }
-    return;
-  }, [inJourney]);
-
-  const current = moments[active]!;
+  const current = moments[active] ?? moments[0];
 
   return (
     <div ref={containerRef} className="relative" id="journey">
-      {/* Left rail */}
-      <div className="pointer-events-none fixed left-5 top-1/2 z-30 hidden -translate-y-1/2 md:block lg:left-10">
-        <div className="relative flex flex-col items-center gap-5">
-          <span className="label-eyebrow absolute -top-10 whitespace-nowrap text-[0.5625rem]">
-            Diagnosis
-          </span>
-          <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-border" />
+      <nav aria-label="Journey timeline" className={`fixed left-3 top-1/2 z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+        <span className="timeline-endpoint">APR ’25</span>
+        <div className="relative flex w-full flex-1 flex-col items-center justify-between py-4">
+          <div className="absolute inset-y-5 left-1/2 w-px -translate-x-1/2 bg-card/50" />
+          <div className="absolute left-1/2 top-5 w-px -translate-x-1/2 bg-gold transition-[height] duration-500" style={{ height: `calc((100% - 2.5rem) * ${active / (moments.length - 1)})` }} />
           {moments.map((m, i) => (
-            <span
+            <button
               key={m.id}
-              className="transition-calm relative block rounded-full"
-              style={{
-                width: i === active ? 11 : 6,
-                height: i === active ? 11 : 6,
-                backgroundColor:
-                  i <= active ? "var(--sage)" : "var(--border)",
-                opacity: i === active ? 1 : i < active ? 0.75 : 0.6,
-              }}
-            />
+              type="button"
+              aria-label={`${m.date}: ${m.title}`}
+              aria-current={i === active ? "step" : undefined}
+              title={`${m.date} · ${m.title}`}
+              onClick={() => sectionRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              className={`relative z-10 grid h-5 w-5 place-items-center rounded-full transition-transform duration-300 hover:scale-125 ${i === active ? "scale-125" : ""}`}
+            >
+              <span className={`block rounded-full border border-card/75 transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 bg-gold" : "h-2 w-2 bg-card/80"}`} />
+              {i === active && <span className="absolute left-7 whitespace-nowrap font-sans text-[0.6rem] font-medium text-card drop-shadow-md md:left-9">{m.date}</span>}
+            </button>
           ))}
-          <span className="label-eyebrow absolute -bottom-10 whitespace-nowrap text-[0.5625rem]">
-            Remission
-          </span>
         </div>
-      </div>
-
-      {/* Mobile thin rail */}
-      <div className="pointer-events-none fixed inset-y-0 left-0 z-30 w-px bg-border md:hidden">
-        <div
-          className="transition-calm w-px bg-sage"
-          style={{
-            height: `${((active + 1) / moments.length) * 100}%`,
-          }}
-        />
-      </div>
+        <span className="timeline-endpoint">AUG ’26</span>
+      </nav>
 
       <Meters
         momentValue={current.moment}
         baselineValue={current.baseline}
         {...(current.callout ? { callout: current.callout } : {})}
-        explainerOpen={explainerOpen}
-        onToggleExplainer={() => setExplainerOpen((v) => !v)}
         visible={inJourney}
       />
 
@@ -100,43 +70,29 @@ export function Journey() {
         <section
           key={m.id}
           data-idx={i}
-          ref={(el) => {
-            sectionRefs.current[i] = el;
-          }}
-          className="flex min-h-[100svh] items-center px-8 pb-28 pt-24 md:px-24 lg:pr-72"
+          ref={(el) => { sectionRefs.current[i] = el; }}
+          className={`journey-scene relative isolate flex min-h-[110svh] items-end overflow-hidden bg-ink ${m.id === "perch-arrives" ? "arrival-scene" : ""}`}
+          aria-label={`${m.date}: ${m.title}`}
         >
-          <div
-            className="transition-calm max-w-2xl"
-            style={{
-              opacity: i === active ? 1 : 0.22,
-              transform: i === active ? "translateY(0)" : "translateY(8px)",
-            }}
-          >
-            <p className="label-eyebrow">{m.date}</p>
-            <h2 className="mt-5 text-3xl leading-tight md:text-5xl">
-              {m.title}
-            </h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              {m.line}
-            </p>
-
-            {m.placeholder && (
-              <p className="mt-6 inline-block border border-dashed border-border px-3 py-1.5 text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
-                Placeholder
-              </p>
-            )}
-
+          <div className="absolute inset-0 overflow-hidden">
+            <img
+              src={m.image}
+              alt={m.imageAlt}
+              width={1536}
+              height={1024}
+              loading={i < 2 ? "eager" : "lazy"}
+              className={`scene-image h-full w-full object-cover ${m.color ? "" : "grayscale"}`}
+            />
+          </div>
+          <div className="scene-scrim absolute inset-0" />
+          <div className="relative z-10 w-full pl-20 pr-6 pb-48 pt-48 text-card md:pl-36 md:pb-28 lg:pl-48 lg:pr-[24rem]">
+            <p className="mb-5 font-sans text-[0.7rem] font-medium uppercase text-card/80">{m.date} <span className="mx-2 text-gold">/</span> {String(i + 1).padStart(2, "0")} of {moments.length}</p>
+            <h2 className={`max-w-4xl text-4xl leading-[1.05] md:text-7xl lg:text-[6rem] ${m.id === "perch-arrives" ? "text-gold" : ""}`}>{m.title}</h2>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-card/90 md:text-xl">{m.line}</p>
             {m.phone && (
-              <div className="mt-10">
-                <a
-                  href="tel:+18335673724"
-                  className="font-serif text-3xl text-sage underline-offset-8 transition-colors hover:underline md:text-5xl"
-                >
-                  (833) 56-PERCH
-                </a>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  (833) 567-3724 — Try it. Call now.
-                </p>
+              <div className="mt-8">
+                <a href="tel:+18335673724" className="font-serif text-2xl text-card underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a>
+                <p className="mt-3 text-sm text-card/80">(833) 567-3724 — Try it. Call now.</p>
               </div>
             )}
           </div>
