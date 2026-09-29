@@ -166,7 +166,7 @@
   h1, h2, h3 {
     font-family: var(--font-serif);
     font-weight: 400;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
   }
 }
 
@@ -182,4 +182,40 @@
   transition-property: all;
   transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   transition-duration: 900ms;
+}
+
+.timeline-endpoint {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: var(--card);
+  white-space: nowrap;
+  text-shadow: 0 1px 5px var(--ink);
+}
+
+.scene-image {
+  animation: scene-drift linear both;
+  animation-timeline: view();
+  animation-range: cover;
+}
+
+.scene-scrim {
+  background: linear-gradient(to top, var(--ink) 0%, oklch(0.203 0.003 106 / 65%) 30%, oklch(0.203 0.003 106 / 8%) 78%);
+}
+
+.arrival-scene .scene-scrim {
+  background: linear-gradient(to top, var(--ink) 0%, oklch(0.203 0.003 106 / 42%) 38%, oklch(0.203 0.003 106 / 2%) 80%);
+}
+
+@keyframes scene-drift {
+  from { transform: scale(1.13) translateY(-3%); }
+  to { transform: scale(1.13) translateY(3%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-image { animation: none; }
+  .animate-bounce { animation: none; }
+  html { scroll-behavior: auto; }
 }
