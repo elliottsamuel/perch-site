@@ -62,7 +62,7 @@ export function Journey() {
               className={`relative z-10 grid h-5 w-5 place-items-center rounded-full p-0 transition-transform duration-300 hover:scale-125 hover:bg-transparent ${i === active ? "scale-125" : ""}`}
             >
                <span className={`block rounded-full transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 bg-gold/75" : "h-2 w-2 bg-card/70"}`} />
-              {i === active && <span className="absolute left-7 whitespace-nowrap font-sans text-[0.6rem] font-medium text-card drop-shadow-md md:left-9">{m.date}</span>}
+               {i === active && <span className="absolute left-6 whitespace-nowrap bg-ink/90 px-1.5 py-1 font-sans text-[0.6rem] font-medium text-card md:left-9">{m.date}</span>}
             </Button>
           ))}
         </div>
