@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-function Bar({ label, value, tone }: { label: string; value: number; tone: "moment" | "baseline" }) {
+function Bar({ label, value }: { label: string; value: number }) {
+  const intensity = value >= 8 ? "bg-stress-high" : value >= 6 ? "bg-stress-elevated" : value >= 4 ? "bg-gold" : "bg-sage";
   return (
     <div className="min-w-0 flex-1">
       <div className="mb-1.5 flex items-baseline justify-between gap-2">
@@ -10,7 +11,7 @@ function Bar({ label, value, tone }: { label: string; value: number; tone: "mome
         <span className="font-serif text-base tabular-nums text-foreground">{value.toFixed(1)}</span>
       </div>
       <div className="h-1.5 w-full overflow-hidden bg-muted md:h-2">
-        <div className={`h-full transition-[width] duration-700 ease-out ${tone === "moment" ? "bg-gold" : "bg-sage"}`} style={{ width: `${value * 10}%` }} />
+        <div className={`h-full transition-[width,background-color] duration-700 ease-out ${intensity}`} style={{ width: `${value * 10}%` }} />
       </div>
     </div>
   );
@@ -54,7 +55,7 @@ export function Meters({ momentValue, baselineValue, callout, visible }: {
         <span className="text-[0.68rem] font-semibold uppercase text-foreground">Stress meter <span className="ml-1 font-normal text-muted-foreground">/ 0–10</span></span>
         <Button type="button" variant="ghost" size="icon" aria-label="About the stress meter" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="h-7 w-7 text-muted-foreground hover:text-foreground"><Info /></Button>
       </div>
-      <div className="flex gap-6"><Bar label="In the moment" value={momentValue} tone="moment" /><Bar label="Baseline" value={baselineValue} tone="baseline" /></div>
+       <div className="flex gap-6"><Bar label="In the moment" value={momentValue} /><Bar label="Baseline" value={baselineValue} /></div>
       {callout && <p className="mt-2 text-[0.7rem] text-muted-foreground">{callout}</p>}
     </div>
   );

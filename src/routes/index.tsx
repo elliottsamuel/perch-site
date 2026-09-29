@@ -51,10 +51,10 @@ function Index() {
         <section className="relative flex min-h-[96svh] flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
           <div className="w-full max-w-4xl">
             <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
-            <p className="mx-auto mt-2 max-w-2xl font-serif text-2xl leading-snug text-foreground md:mt-5 md:text-4xl">A place to rest while healing.</p>
+            <p className="mx-auto mt-2 max-w-2xl font-serif text-2xl leading-snug text-muted-foreground md:mt-5 md:text-4xl">A place to rest while healing.</p>
           </div>
           <a href="#journey" aria-label="Scroll to the journey" className="absolute bottom-9 flex flex-col items-center gap-3 text-muted-foreground transition-colors hover:text-foreground">
-            <span className="text-[0.65rem] font-medium uppercase">Scroll to begin</span>
+             <span className="text-[0.65rem] font-medium uppercase">Scroll</span>
             <ArrowDown className="h-6 w-6 animate-bounce" aria-hidden="true" />
           </a>
         </section>
@@ -63,10 +63,10 @@ function Index() {
 
         {/* Evidence */}
         <section className="border-y border-border bg-card px-8 py-32 md:px-24 md:py-44">
-          <p className="max-w-3xl font-serif text-2xl leading-snug md:text-4xl">
-              Research links parents’ emotional wellbeing to their child’s quality
-            of life. Perch is built on that link.
-          </p>
+          <div className="max-w-3xl space-y-7 font-serif text-2xl leading-snug md:text-4xl">
+            <p>Research links parents’ emotional wellbeing to their child’s quality of life.</p>
+            <p>Perch is built on that link.</p>
+          </div>
         </section>
 
         {/* Where we are */}
