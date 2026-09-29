@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { moments } from "./journey-data";
 import { Meters } from "./Meters";
+import { Button } from "@/components/ui/button";
 
 export function Journey() {
   const [active, setActive] = useState(0);
@@ -42,18 +43,20 @@ export function Journey() {
           <div className="absolute inset-y-5 left-1/2 w-px -translate-x-1/2 bg-card/50" />
           <div className="absolute left-1/2 top-5 w-px -translate-x-1/2 bg-gold transition-[height] duration-500" style={{ height: `calc((100% - 2.5rem) * ${active / (moments.length - 1)})` }} />
           {moments.map((m, i) => (
-            <button
+            <Button
               key={m.id}
               type="button"
               aria-label={`${m.date}: ${m.title}`}
               aria-current={i === active ? "step" : undefined}
               title={`${m.date} · ${m.title}`}
               onClick={() => sectionRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "start" })}
-              className={`relative z-10 grid h-5 w-5 place-items-center rounded-full transition-transform duration-300 hover:scale-125 ${i === active ? "scale-125" : ""}`}
+              variant="ghost"
+              size="icon"
+              className={`relative z-10 grid h-5 w-5 place-items-center rounded-full p-0 transition-transform duration-300 hover:scale-125 hover:bg-transparent ${i === active ? "scale-125" : ""}`}
             >
               <span className={`block rounded-full border border-card/75 transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 bg-gold" : "h-2 w-2 bg-card/80"}`} />
               {i === active && <span className="absolute left-7 whitespace-nowrap font-sans text-[0.6rem] font-medium text-card drop-shadow-md md:left-9">{m.date}</span>}
-            </button>
+            </Button>
           ))}
         </div>
         <span className="timeline-endpoint">AUG ’26</span>
