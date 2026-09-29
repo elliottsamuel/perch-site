@@ -2,3 +2,7 @@
 - [x] Extend the illustrated pediatric-care journey to 16 months with dated, image-led scenes and a persistent timeline.
 - [x] Clarify the stress meter and dismissible information; update General wellbeing and Elliott’s bio.
 - [x] Verify desktop and mobile rendering and interactions.
+- [ ] Make the opening quieter and keep narrative controls hidden until the journey begins.
+- [ ] Reframe dated scenes as animated photo snapshots with day badges and a lingering Perch arrival.
+- [ ] Replace later journey imagery, reorder board games, and make stress colors reflect intensity.
+- [ ] Verify desktop and mobile scroll, controls, and narrative exit.
