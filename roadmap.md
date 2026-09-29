@@ -1,4 +1,4 @@
-- [ ] Refresh Perch opening as a logo-led, full-view pattern interrupt with scroll cue.
-- [ ] Extend the illustrated pediatric-care journey to 16 months with dated, image-led scenes and a persistent timeline.
-- [ ] Clarify the stress meter and dismissible information; update General wellbeing and Elliott’s bio.
-- [ ] Verify desktop and mobile rendering and interactions.
+- [x] Refresh Perch opening as a logo-led, full-view pattern interrupt with scroll cue.
+- [x] Extend the illustrated pediatric-care journey to 16 months with dated, image-led scenes and a persistent timeline.
+- [x] Clarify the stress meter and dismissible information; update General wellbeing and Elliott’s bio.
+- [x] Verify desktop and mobile rendering and interactions.

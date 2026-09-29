@@ -64,7 +64,7 @@ function Index() {
         {/* Evidence */}
         <section className="border-y border-border bg-card px-8 py-32 md:px-24 md:py-44">
           <p className="max-w-3xl font-serif text-2xl leading-snug md:text-4xl">
-            Research links parents' emotional wellbeing to their child's quality
+              Research links parents’ emotional wellbeing to their child’s quality
             of life. Perch is built on that link.
           </p>
         </section>
@@ -74,8 +74,8 @@ function Index() {
           <div className="grid max-w-5xl gap-10 md:grid-cols-[14rem_1fr]">
             <p className="label-eyebrow md:pt-2">Where we are</p>
             <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Perch is in its early stages, a concept we're deeply committed to
-              building. We already have valuable partners on board, and we're
+              Perch is in its early stages, a concept we’re deeply committed to
+              building. We already have valuable partners on board, and we’re
               looking for aligned, interested parties to help bring it to life.
             </p>
           </div>
