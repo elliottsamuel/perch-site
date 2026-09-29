@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the illustrative journey’s moments and generated scene image mappings in `src/components/journey-data.ts` so the dated timeline and scene presentation stay synchronized.
