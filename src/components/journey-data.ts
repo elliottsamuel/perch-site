@@ -3,7 +3,6 @@ import testing from "@/assets/journey-testing.jpg";
 import hospital from "@/assets/journey-hospital.jpg";
 import waiting from "@/assets/journey-waiting.jpg";
 import perch from "@/assets/journey-perch.jpg";
-import recovery from "@/assets/journey-recovery.jpg";
 import home from "@/assets/journey-home.jpg";
 import guilt from "@/assets/journey-guilt.jpg";
 import emotions from "@/assets/journey-emotions.jpg";

@@ -23,14 +23,19 @@ export function Journey() {
   }, []);
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => setInJourney(entries[0]?.isIntersecting ?? false),
-      { rootMargin: "-12% 0px -12% 0px", threshold: 0 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const updateVisibility = () => {
+      const first = sectionRefs.current[0];
+      const last = sectionRefs.current[sectionRefs.current.length - 1];
+      if (!first || !last) return;
+      setInJourney(first.getBoundingClientRect().top <= window.innerHeight * 0.55 && last.getBoundingClientRect().bottom > window.innerHeight * 0.45);
+    };
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
   }, []);
 
   const current = moments[active] ?? moments[0];
@@ -38,7 +43,7 @@ export function Journey() {
 
   return (
     <div ref={containerRef} className="relative" id="journey">
-      <nav aria-label="Journey timeline" className={`fixed left-3 top-1/2 z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+       <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-1/2 z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <span className="timeline-endpoint">APR ’25</span>
         <div className="relative flex w-full flex-1 flex-col items-center justify-between py-4">
           <div className="absolute inset-y-5 left-1/2 w-px -translate-x-1/2 bg-card/50" />
@@ -47,6 +52,7 @@ export function Journey() {
             <Button
               key={m.id}
               type="button"
+               tabIndex={inJourney ? 0 : -1}
               aria-label={`${m.date}: ${m.title}`}
               aria-current={i === active ? "step" : undefined}
               title={`${m.date} · ${m.title}`}
@@ -55,7 +61,7 @@ export function Journey() {
               size="icon"
               className={`relative z-10 grid h-5 w-5 place-items-center rounded-full p-0 transition-transform duration-300 hover:scale-125 hover:bg-transparent ${i === active ? "scale-125" : ""}`}
             >
-              <span className={`block rounded-full border border-card/75 transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 bg-gold" : "h-2 w-2 bg-card/80"}`} />
+               <span className={`block rounded-full transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 bg-gold/75" : "h-2 w-2 bg-card/70"}`} />
               {i === active && <span className="absolute left-7 whitespace-nowrap font-sans text-[0.6rem] font-medium text-card drop-shadow-md md:left-9">{m.date}</span>}
             </Button>
           ))}
@@ -75,30 +81,30 @@ export function Journey() {
           key={m.id}
           data-idx={i}
           ref={(el) => { sectionRefs.current[i] = el; }}
-          className={`journey-scene relative isolate flex min-h-[110svh] items-end overflow-hidden bg-ink ${m.id === "perch-arrives" ? "arrival-scene" : ""}`}
+           className={`journey-scene relative isolate overflow-clip bg-ink ${m.id === "perch-arrives" ? `arrival-scene ${active === i ? "arrival-active" : ""}` : ""}`}
           aria-label={`${m.date}: ${m.title}`}
         >
-          <div className="absolute inset-0 overflow-hidden">
-            <img
-              src={m.image}
-              alt={m.imageAlt}
-              width={1536}
-              height={1024}
-              loading={i < 2 ? "eager" : "lazy"}
-              className={`scene-image h-full w-full object-cover ${m.color ? "" : "grayscale"}`}
-            />
-          </div>
-          <div className="scene-scrim absolute inset-0" />
-          <div className="relative z-10 w-full pl-20 pr-6 pb-48 pt-48 text-card md:pl-36 md:pb-28 lg:pl-48 lg:pr-[24rem]">
-            <p className="mb-5 font-sans text-[0.7rem] font-medium uppercase text-card/80">{m.date} <span className="mx-2 text-gold">/</span> {String(i + 1).padStart(2, "0")} of {moments.length}</p>
-            <h2 className={`max-w-4xl text-4xl leading-[1.05] md:text-7xl lg:text-[6rem] ${m.id === "perch-arrives" ? "text-gold" : ""}`}>{m.title}</h2>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-card/90 md:text-xl">{m.line}</p>
-            {m.phone && (
-              <div className="mt-8">
-                <a href="tel:+18335673724" className="font-serif text-2xl text-card underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a>
-                <p className="mt-3 text-sm text-card/80">(833) 567-3724 — Try it. Call now.</p>
-              </div>
-            )}
+           <div className="scene-stage relative flex min-h-[112svh] flex-col justify-center gap-8 py-20 pl-20 pr-7 md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-center md:gap-12 md:pl-36 md:pr-16 lg:pl-48 lg:pr-24">
+             <div className="scene-caption relative z-10 order-2 w-full max-w-xl self-start border-l-2 border-gold bg-card px-5 py-6 text-foreground shadow-xl md:order-1 md:px-8 md:py-9">
+               <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
+                 {i > 0 && <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>}
+                 <span>{m.date}</span>
+               </div>
+               <h2 className="text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{m.title}</h2>
+               <p className="mt-5 max-w-lg text-sm leading-relaxed md:text-lg">{m.line}</p>
+               {m.phone && (
+                 <div className="mt-7 border-t border-border pt-6">
+                   <a href="tel:+18335673724" className="font-serif text-xl text-foreground underline decoration-gold underline-offset-8 md:text-3xl">(833) 56-PERCH</a>
+                   <p className="mt-3 text-xs text-muted-foreground">(833) 567-3724 — Try it. Call now.</p>
+                 </div>
+               )}
+             </div>
+             <div className="scene-photo relative order-1 w-full max-w-3xl justify-self-center bg-card p-2 pb-9 shadow-2xl md:order-2 md:p-3 md:pb-12">
+               <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
+                 <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
+               </div>
+               <span className="absolute bottom-3 right-4 font-serif text-xs text-muted-foreground md:bottom-4 md:text-sm">{m.date}</span>
+             </div>
           </div>
         </section>
       ))}
