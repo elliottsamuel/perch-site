@@ -3,6 +3,7 @@ import { Journey } from "@/components/Journey";
 import logo from "@/assets/perch-logo.png.asset.json";
 import christina from "@/assets/christina.jpg.asset.json";
 import elliott from "@/assets/elliott.jpg.asset.json";
+import { ArrowDown } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,40 +39,24 @@ const team = [
   {
     name: "Elliott Lemberger",
     photo: elliott.url,
-    bio: "Former head of design at Tesla. Stanford d.school lecturer. Named inventor on 100+ patents.",
+    bio: "Former head of design at Tesla. Stanford d.school lecturer. Named inventor on 100+ patents. Dedicated to helping more people heal.",
   },
 ];
 
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <img src={logo.url} alt="Perch" className="h-6 w-auto md:h-7" />
-          <a
-            href="#contact"
-            className="label-eyebrow transition-colors hover:text-sage"
-          >
-            Get in touch
-          </a>
-        </div>
-      </header>
-
-      <main className="pt-16">
+      <main>
         {/* Intro */}
-        <section className="flex min-h-[86svh] items-center px-8 md:px-24">
-          <div className="max-w-3xl">
-            <p className="label-eyebrow">Perch</p>
-            <h1 className="mt-6 text-4xl leading-[1.1] md:text-6xl">
-              Evidence-informed software supporting the emotional journey of
-              healing.
-            </h1>
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Starting with caretakers. What follows is one family's journey
-              through a child's long-term medical care.
-            </p>
-            <p className="label-eyebrow mt-16 block">Scroll to begin</p>
+        <section className="relative flex min-h-[96svh] flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
+          <div className="w-full max-w-4xl">
+            <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
+            <p className="mx-auto mt-2 max-w-2xl font-serif text-2xl leading-snug text-foreground md:mt-5 md:text-4xl">A place to rest while healing.</p>
           </div>
+          <a href="#journey" aria-label="Scroll to the journey" className="absolute bottom-9 flex flex-col items-center gap-3 text-muted-foreground transition-colors hover:text-foreground">
+            <span className="text-[0.65rem] font-medium uppercase">Scroll to begin</span>
+            <ArrowDown className="h-6 w-6 animate-bounce" aria-hidden="true" />
+          </a>
         </section>
 
         <Journey />
