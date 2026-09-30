@@ -129,7 +129,7 @@ function Index() {
           <section ref={platformRef} className="platform-scroll relative z-10">
             <div className="platform-frame pointer-events-none fixed inset-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
                <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:px-10">
-                 <p className="font-serif text-[clamp(1.8rem,3.8vw,3rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
+                 <p className="font-serif text-[clamp(2.05rem,4.2vw,3.5rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
              </div>
                <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-card transition-opacity hover:opacity-70" aria-label="See how Perch works">
                  <span className="font-serif text-center text-xl leading-tight md:text-2xl">See how<br />Perch works</span>
