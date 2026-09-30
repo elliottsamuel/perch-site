@@ -45,7 +45,7 @@ export const moments: Moment[] = [
   },
   {
     id: "more-tests", date: "APR 18, 2025", day: 16, title: "The waiting",
-    line: "Each new result seems to bring another question.", moment: 8.2, baseline: 6.8,
+    line: "Each new result seems to bring another question.", moment: 8.2, baseline: 8.2,
     image: waiting, imageAlt: "A parent waiting by a hospital window",
   },
   {
@@ -55,49 +55,49 @@ export const moments: Moment[] = [
   },
   {
     id: "treatment", date: "JUL 09, 2025", day: 98, title: "The long middle",
-    line: "Appointments, treatments, and the ordinary life that has to keep going around them.", moment: 8.4, baseline: 7.8,
+    line: "Appointments, treatments, and the ordinary life that has to keep going around them.", moment: 8.4, baseline: 8.4,
     image: hospital, imageAlt: "A quiet hospital room with a parent beside the bed",
   },
   {
     id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "Perch arrives",
     line: "The family is given a phone number. For the first time in months, there is a place to pause.",
-    moment: 7.5, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
+    moment: 7.2, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
     phone: true, color: true, presentation: "poster",
   },
   {
     id: "guilt", date: "OCT 01, 2025", day: 182, title: "Releasing Guilt",
     line: "The first Perch program gives Mom space to release the guilt she hadn’t realized she was carrying.",
-    moment: 6, baseline: 6.2, image: guilt, imageAlt: "A mother takes a relieved breath by an open window",
+    moment: 5.8, baseline: 6.2, image: guilt, imageAlt: "A mother takes a relieved breath by an open window",
     callout: "Baseline turning for the first time", color: true, presentation: "poster", eyebrow: "The first Perch program",
   },
   {
     id: "difficult-scan", date: "DEC 12, 2025", day: 254, title: "A difficult scan result",
-    line: "The news they were afraid of.", moment: 9.5, baseline: 6.5,
+    line: "The news they were afraid of.", moment: 6.3, baseline: 6.5,
     image: testing, imageAlt: "A parent and child holding hands",
     callout: "Baseline holding steadier", color: true,
   },
   {
     id: "emotions", date: "JAN 21, 2026", day: 294, title: "Navigating Difficult Emotions",
     line: "Months of anxiety and worry finally have somewhere to go.",
-    moment: 5.5, baseline: 5.2, image: emotions, imageAlt: "A mother takes a peaceful walk outside the hospital",
+    moment: 4.8, baseline: 5.2, image: emotions, imageAlt: "A mother takes a peaceful walk outside the hospital",
     callout: "Baseline below its previous low", color: true, presentation: "poster", eyebrow: "The second Perch program",
   },
   {
     id: "games", date: "MAR 05, 2026", day: 337, title: "Board games and books",
     line: "With the generous support of a hospital donor, the family receives board games and books designed to bring them closer. Long hours together fill with more laughter.",
-    moment: 4, baseline: 3.6, image: games, imageAlt: "A family laughing over a board game in a hospital room",
+    moment: 3.3, baseline: 3.6, image: games, imageAlt: "A family laughing over a board game in a hospital room",
     callout: "Baseline at its lowest yet", color: true, presentation: "poster",
   },
   {
     id: "wellbeing", date: "MAY 14, 2026", day: 407, title: "General wellbeing",
-    line: "Making space for the everyday parts of feeling better.", moment: 5, baseline: 3.4,
+    line: "Making space for the everyday parts of feeling better.", moment: 3.1, baseline: 3.4,
     eyebrow: "The third Perch program",
     image: wellbeing, imageAlt: "A silhouette practicing yoga against a sunset", color: true, presentation: "poster",
   },
   {
     id: "remission", date: "AUG 03, 2026", day: 488, title: "Remission",
     line: "Going home, stronger together after all they have been through.",
-    moment: 2.4, baseline: 2.6, image: home, imageAlt: "A parent and child walking together beneath trees",
+    moment: 2.3, baseline: 2.6, image: home, imageAlt: "A parent and child walking together beneath trees",
     color: true, presentation: "poster",
   },
 ];

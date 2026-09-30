@@ -44,10 +44,10 @@ export function Journey() {
         if (!section) return;
         let arrived = false;
         if (index >= 6 && index <= 9) {
-          // Perch sequence keyframes: arrival visible 20%, guilt lands 43%, scan centered 66%, emotions 82%.
+          // Perch sequence keyframes: arrival visible 20%, guilt lands 43%, scan reaches center 67%, emotions 82%.
           const r = seq?.getBoundingClientRect();
           const progress = r ? (viewport - r.top) / (r.height + viewport) : 0;
-          arrived = progress >= [0.19, 0.41, 0.65, 0.81][index - 6]!;
+          arrived = progress >= [0.19, 0.41, 0.67, 0.81][index - 6]!;
         }
         else if (section.classList.contains("snapshot-scene")) {
           const r = section.getBoundingClientRect();

@@ -51,3 +51,6 @@
 51. - [x] Fade the road away only after Perch Arrives is fixed in place.
 52. - [x] Let Releasing Guilt push Perch upward, then hold Guilt while the road returns over it for the scan.
 53. - [x] Fade the road away to reveal Navigating Difficult Emotions already in place; update scan copy and verify both sizes.
+- [x] Align the difficult-scan timeline date with its centered photo and label.
+- [x] Match waiting and long-middle stress values and modestly lower moment scores throughout the Perch-supported frames.
+- [x] Verify date and meter changes on phone and desktop.
