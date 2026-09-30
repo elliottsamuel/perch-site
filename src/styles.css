@@ -214,7 +214,7 @@
 /* Opening motion: every moving layer rides native scroll (sticky), and every
    fade runs on the root scroll timeline, so nothing waits on page scripts.
    Offsets below mirror the section heights: spacer 100svh, first quote 150svh,
-   second quote overlaps by 100svh and lasts 270svh, 10svh gap,
+   second quote 170svh, 10svh gap,
    statement 175svh; journey starts at 595svh. */
 .evidence-scroll { overflow: clip; }
 .evidence-first { view-timeline-name: --evidence-intro; view-timeline-axis: block; }
