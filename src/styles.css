@@ -196,20 +196,9 @@
   transition-duration: 900ms;
 }
 
-.timeline-endpoint {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--font-sans);
-  font-size: 0.58rem;
-  font-weight: 500;
-  color: var(--sage);
-  white-space: nowrap;
-}
-
 .intro-scroll { z-index: 0; }
 .opening-timeline-scope { timeline-scope: --evidence-intro; }
-.timeline-dot-future { background: color-mix(in oklab, var(--sage) 45%, var(--background)); }
-.timeline-dot-past { background: color-mix(in oklab, var(--gold) 75%, var(--background)); }
+.journey-skip { opacity: var(--skip-opacity, 0); }
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
 /* Opening motion: every moving layer rides native scroll (sticky), and every
    fade runs on the root scroll timeline, so nothing waits on page scripts.
@@ -337,9 +326,6 @@
 }
 .sequence-marker { position: absolute; left: 0; height: 1px; width: 1px; }
 .marker-arrival { top: 13%; }
-.marker-guilt { top: 36%; }
-.marker-scan { top: 66.7%; }
-.marker-emotions { top: 85%; }
 .sequence-road,
 .sequence-scan-road {
   background-repeat: repeat-y;
@@ -445,13 +431,13 @@
   82%, 100% { opacity: 0; }
 }
 @keyframes sequence-scan-photo {
-  0%, 57% { transform: translateX(-85%) rotate(-7deg); }
+  0%, 57% { transform: translateX(-28%) rotate(-7deg); }
   66% { transform: translate(-6%, 5svh) rotate(-2deg); }
   76% { transform: translate(2%, -5svh) rotate(-1deg); }
   82%, 100% { transform: translateX(85%) rotate(6deg); }
 }
 @keyframes sequence-scan-caption {
-  0%, 57% { transform: translateX(90%) rotate(7deg); }
+  0%, 57% { transform: translateX(30%) rotate(7deg); }
   66% { transform: translate(6%, 5svh) rotate(2deg); }
   76% { transform: translate(-2%, -5svh) rotate(1deg); }
   82%, 100% { transform: translateX(-90%) rotate(-6deg); }
@@ -466,9 +452,8 @@
   100% { opacity: 1; transform: translateY(-7rem); }
 }
 @keyframes photo-pass {
-  0% { opacity: 0; transform: translate(-80%, 95svh) rotate(-9deg) scale(.94); }
-  24% { opacity: 1; transform: translate(-70%, 40svh) rotate(-7deg) scale(.96); }
-  31% { opacity: 1; transform: translate(-62%, 35svh) rotate(-5deg) scale(.98); }
+  0%, 24% { opacity: 0; transform: translate(-27%, 38svh) rotate(-7deg) scale(.96); }
+  31% { opacity: .45; transform: translate(-21%, 30svh) rotate(-5deg) scale(.98); }
   37% { opacity: 1; transform: translate(-5%, 14svh) rotate(-3deg) scale(1); }
   65% { opacity: 1; transform: translate(5%, -10svh) rotate(-1deg) scale(1.03); }
   75% { opacity: 1; transform: translate(10%, -19svh) rotate(0deg) scale(1.03); }
@@ -476,9 +461,8 @@
   100% { opacity: 0; transform: translate(112%, -36svh) rotate(9deg) scale(.95); }
 }
 @keyframes photo-pass-reverse {
-  0% { opacity: 0; transform: translate(-80%, 95svh) rotate(9deg) scale(.94); }
-  24% { opacity: 1; transform: translate(-70%, 40svh) rotate(7deg) scale(.96); }
-  31% { opacity: 1; transform: translate(-62%, 35svh) rotate(5deg) scale(.98); }
+  0%, 24% { opacity: 0; transform: translate(-27%, 38svh) rotate(7deg) scale(.96); }
+  31% { opacity: .45; transform: translate(-21%, 30svh) rotate(5deg) scale(.98); }
   37% { opacity: 1; transform: translate(-5%, 14svh) rotate(3deg) scale(1); }
   65% { opacity: 1; transform: translate(5%, -10svh) rotate(1deg) scale(1.03); }
   75% { opacity: 1; transform: translate(10%, -19svh) rotate(0deg) scale(1.03); }
@@ -486,9 +470,8 @@
   100% { opacity: 0; transform: translate(112%, -36svh) rotate(-9deg) scale(.95); }
 }
 @keyframes caption-pass {
-  0% { opacity: 0; transform: translate(88%, 95svh) rotate(8deg); }
-  24% { opacity: 1; transform: translate(78%, 20svh) rotate(7deg); }
-  31% { opacity: 1; transform: translate(68%, 18svh) rotate(5deg); }
+  0%, 24% { opacity: 0; transform: translate(29%, 24svh) rotate(7deg); }
+  31% { opacity: .45; transform: translate(23%, 18svh) rotate(5deg); }
   37% { opacity: 1; transform: translate(5%, 14svh) rotate(2deg); }
   65% { opacity: 1; transform: translate(-5%, -10svh) rotate(-1deg); }
   75% { opacity: 1; transform: translate(-10%, -19svh) rotate(-2deg); }
