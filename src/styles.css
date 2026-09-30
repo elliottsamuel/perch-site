@@ -214,10 +214,14 @@
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
 .poster-copy { animation: poster-reveal linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .handoff-chapter { view-timeline-name: --handoff; view-timeline-axis: block; }
+.handoff-chapter .journey-scene { background: transparent; }
 .handoff-backdrop { margin-bottom: -100svh; }
 .handoff-guilt { object-position: 88% center; animation: handoff-guilt linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
 .handoff-emotions { object-position: 88% center; animation: handoff-emotions linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
-.handoff-dark { opacity: 0; }
+.handoff-dark { opacity: 1; animation: handoff-dark linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
+.handoff-chapter .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
+.handoff-chapter .guilt .poster-shade { animation: guilt-shade linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
+.handoff-chapter .emotions .poster-shade { animation: emotions-shade linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
 .guilt .poster-copy { animation: guilt-copy linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
 .emotions .poster-copy { animation: emotions-copy linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
 .scene-photo {
@@ -241,10 +245,13 @@
   35%, 70% { opacity: 1; transform: translateY(0); }
   100% { opacity: 1; transform: translateY(-6rem); }
 }
-@keyframes handoff-guilt { 0%, 25% { opacity: 1; } 39%, 100% { opacity: 0; } }
-@keyframes handoff-emotions { 0%, 57% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes handoff-guilt { 0%, 32% { opacity: 1; } 42%, 100% { opacity: 0; } }
+@keyframes handoff-dark { 0%, 32% { opacity: 0; } 42%, 58% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes handoff-emotions { 0%, 58% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes guilt-shade { 0%, 32% { opacity: 1; } 42%, 100% { opacity: 0; } }
+@keyframes emotions-shade { 0%, 58% { opacity: 0; } 70%, 100% { opacity: 1; } }
 @keyframes guilt-copy { 0%, 25% { opacity: 1; } 39%, 100% { opacity: 0; } }
-@keyframes emotions-copy { 0%, 57% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes emotions-copy { 0%, 70% { opacity: 0; } 80%, 100% { opacity: 1; } }
 @keyframes photo-pass {
   0% { opacity: 0; transform: translate(-80%, 95svh) rotate(-9deg) scale(.94); }
   24% { opacity: 1; transform: translate(-70%, 62svh) rotate(-7deg) scale(.96); }
@@ -285,9 +292,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .handoff-guilt, .handoff-emotions { animation: none; }
+  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .handoff-guilt, .handoff-emotions, .handoff-dark, .handoff-chapter .poster-shade { animation: none; }
   .handoff-guilt { opacity: 0; }
   .handoff-emotions { opacity: 1; }
+  .handoff-dark { opacity: 0; }
+  .handoff-chapter .guilt .poster-shade { opacity: 0; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }
 }
