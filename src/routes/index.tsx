@@ -71,7 +71,7 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <main>
         {/* Intro */}
-          <section className="intro-scroll sticky top-0 h-svh bg-ink">
+          <section className="intro-scroll fixed inset-0 h-svh bg-ink">
           <div ref={introRef} className="intro-frame flex h-svh flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
           <div className="w-full max-w-4xl">
             <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
@@ -84,6 +84,7 @@ function Index() {
            <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 bg-ink" />
          </div>
         </section>
+         <div aria-hidden="true" className="h-svh" />
 
         <Journey />
 

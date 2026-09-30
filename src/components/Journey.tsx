@@ -100,12 +100,19 @@ export function Journey() {
                    {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
                 </div>
               </div>
-            ) : (
+             ) : (
+               <>
+                {m.id === "difficult-scan" && <div aria-hidden="true" className="scan-backdrop absolute inset-0">
+                  <img src={moments[i - 1]?.image} alt="" className="scan-before absolute inset-0 h-full w-full object-cover" />
+                  <img src={moments[i + 1]?.image} alt="" className="scan-after absolute inset-0 h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-ink/75" />
+                </div>}
                 <div className="scene-stage relative flex min-h-svh flex-col items-center justify-center py-14 pl-14 pr-3 md:pl-28 md:pr-20">
                   <div className="scene-photo relative order-1 w-full max-w-5xl bg-card p-2 pb-8 shadow-2xl md:w-[90%] md:p-3 md:pb-11">
                    <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                      <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
-                   </div>
+               </div>
+               </>
                    <span className="absolute bottom-2 right-4 font-serif text-xs text-muted-foreground md:bottom-4 md:text-sm">{m.date}</span>
                  </div>
                   <div className="scene-caption relative z-10 order-2 -mt-7 w-[96%] max-w-2xl self-center border-l-2 border-gold bg-card px-5 py-5 text-foreground shadow-xl md:-mt-24 md:w-[66%] md:px-9 md:py-9">
