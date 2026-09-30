@@ -221,9 +221,9 @@
 .journey-entrance { opacity: var(--story-opacity, 0); }
 .closing-chapter { min-height: 155svh; }
 @keyframes evidence-glide {
-  0% { transform: translateY(-35svh); opacity: 0; }
+  0% { transform: translateY(8svh); opacity: 0; }
   8% { opacity: 1; }
-  14% { transform: translateY(-35svh); opacity: 1; }
+  14% { transform: translateY(8svh); opacity: 1; }
   26%, 48% { transform: translateY(0); opacity: 1; }
   72%, 100% { transform: translateY(-110svh); opacity: 1; }
 }
