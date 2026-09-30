@@ -209,7 +209,7 @@
 .timeline-dot-past { background: color-mix(in oklab, var(--gold) 75%, var(--background)); }
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
 .intro-dim { opacity: var(--intro-dim, 0); }
-.evidence-scroll { height: 285svh; min-height: 1600px; view-timeline-name: --evidence; view-timeline-axis: block; }
+.evidence-scroll { height: 285svh; min-height: 1600px; overflow: clip; view-timeline-name: --evidence; view-timeline-axis: block; }
 .evidence-card { animation: evidence-glide linear both; animation-timeline: --evidence; animation-range: entry 0% exit 100%; }
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
 .evidence-card { position: relative; }
