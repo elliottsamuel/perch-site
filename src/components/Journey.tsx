@@ -135,7 +135,7 @@ export function Journey() {
                {m.eyebrow && <p className="mb-3 text-xs uppercase text-gold">{m.eyebrow}</p>}
                <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
                <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
-             </div>}
+              </div>
            </div>
          ))}
         {scenes.slice(7, 10)}
