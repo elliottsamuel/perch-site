@@ -209,6 +209,7 @@
 .snapshot-scene + .snapshot-scene { margin-top: -80svh; }
 .poster-scene { height: 150svh; min-height: 850px; }
 .arrival-scene { height: 225svh; min-height: 1350px; background: transparent !important; z-index: 3; }
+.snapshot-scene + .arrival-scene { margin-top: -35svh; }
 .arrival-scene .poster-image { animation-name: arrival-fade; }
 .arrival-scene .poster-stage { animation: arrival-out linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .arrival-scene .poster-copy { animation-name: arrival-copy; }
