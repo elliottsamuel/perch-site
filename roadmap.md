@@ -86,6 +86,6 @@
 - [x] Verify the final frame and callable number on phone and desktop.
 - [x] Add breathing room between the mobile bios and refine the final frame’s typography and dimensional call button.
 - [x] Fade the lighter final background over the departing bios while preserving the pinned ending.
-- [ ] Center the final invitation lockup and prioritize opening visuals before its scroll cue.
-- [ ] Load later scenes in the background, signal readiness at the statement, and shorten its scroll hold.
-- [ ] Verify opening and final frame on phone and desktop.
+- [x] Center the final invitation lockup and prioritize opening visuals before its scroll cue.
+- [x] Load later scenes in the background, signal readiness at the statement, and shorten its scroll hold.
+- [x] Verify opening and final frame on phone and desktop.
