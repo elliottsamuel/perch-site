@@ -5,7 +5,7 @@ import { moments } from "@/components/journey-data";
 import logo from "@/assets/perch-logo.png.asset.json";
 import christina from "@/assets/christina.jpg.asset.json";
 import elliott from "@/assets/elliott.jpg.asset.json";
-import { ArrowDown, ArrowDownLong } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -133,7 +133,7 @@ function Index() {
              </div>
                <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-card transition-opacity hover:opacity-70" aria-label="See how Perch works">
                  <span className="font-serif text-center text-xl leading-tight md:text-2xl">See how<br />Perch works</span>
-                 <ArrowDownLong className="h-11 w-6 stroke-[1.25] text-gold" aria-hidden="true" />
+                 <ArrowDown className="h-10 w-6 stroke-[1.25] text-gold" aria-hidden="true" />
              </a>
            </div>
          </section>
