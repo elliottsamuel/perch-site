@@ -83,6 +83,9 @@ function Index() {
 
   useEffect(() => {
     let frame = 0;
+    const firstStage = journeyRef.current?.querySelector<HTMLElement>(".journey-scene[data-idx='0'] .scene-stage");
+    const journeyRoad = journeyRef.current?.querySelector<HTMLElement>(".journey-road");
+    let storyAbove = false;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -116,8 +119,15 @@ function Index() {
         platformRef.current?.style.setProperty("--statement-exit", `${-story * 100}svh`);
         platformRef.current?.style.setProperty("--callout-opacity", String(callout * (1 - story)));
         platformRef.current?.style.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
-        journeyRef.current?.style.setProperty("--story-opacity", String(story));
-        journeyRef.current?.style.setProperty("--story-z", story > 0 && story < 1 ? "40" : "auto");
+        // Keep changing opacity off the long journey container: inheriting a
+        // scroll-driven variable there restyles every scene on every frame.
+        firstStage?.style.setProperty("--story-opacity", String(story));
+        journeyRoad?.style.setProperty("--story-opacity", String(story));
+        const shouldBeAbove = story > 0 && story < 1;
+        if (shouldBeAbove !== storyAbove) {
+          storyAbove = shouldBeAbove;
+          if (journeyRef.current) journeyRef.current.style.zIndex = storyAbove ? "40" : "";
+        }
       });
     };
     update();

@@ -224,8 +224,7 @@
 .platform-frame { opacity: var(--statement-opacity, 0); transform: translate3d(0, var(--statement-exit, 0svh), 0); }
 .platform-link { opacity: var(--callout-opacity, 0); pointer-events: var(--statement-links, none); }
 .platform-card { transform: translate3d(0, var(--statement-rise, 80svh), 0); }
-.journey-entrance { z-index: var(--story-z, auto); }
-.journey-entrance .journey-scene[data-idx="0"] .scene-stage { opacity: var(--story-opacity, 0); }
+.journey-scene[data-idx="0"] .scene-stage { opacity: var(--story-opacity, 0); }
 .closing-chapter { min-height: 155svh; }
 .contact-chapter {
   view-timeline-name: --contact-chapter;
