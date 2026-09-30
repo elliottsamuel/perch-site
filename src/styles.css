@@ -217,7 +217,7 @@
 @keyframes ready-appear { from { opacity: 0; } to { opacity: 1; } }
 .intro-dim { opacity: var(--intro-dim, 0); }
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
-.evidence-card { position: relative; opacity: var(--quote-opacity, 1); transform: translate3d(0, calc(var(--quote-shift, 0px) + var(--quote-entry-shift, 0px)), 0); }
+.evidence-card { position: relative; opacity: var(--quote-opacity, .35); transform: translate3d(0, var(--quote-shift, 0px), 0); }
 .platform-scroll { height: 20svh; }
 .opening-base { opacity: var(--opening-base-opacity, 0); }
 .opening-green { opacity: var(--green-opacity, 0); }

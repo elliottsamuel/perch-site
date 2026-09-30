@@ -95,7 +95,7 @@ function Index() {
         const pinned = -top;
         const hold = viewport * 0.3;
         const enter = clamp((viewport - top) / viewport);
-        const quoteOpacity = clamp(0.15 + (viewport - top) / (viewport * 0.85));
+        const quoteOpacity = clamp(0.35 + (viewport - top) / viewport * 1.3);
         const quoteShift = Math.max(0, pinned - hold);
         // The sage arrives quickly while the quotes are leaving; the card keeps
         // sliding into place after the green has finished, then the callout
@@ -108,7 +108,6 @@ function Index() {
         introRef.current?.style.setProperty("--intro-dim", String(enter * 0.28));
         evidenceRef.current?.style.setProperty("--quote-opacity", String(quoteOpacity));
         evidenceRef.current?.style.setProperty("--quote-shift", `${-quoteShift}px`);
-        evidenceRef.current?.style.setProperty("--quote-entry-shift", `${-viewport * 0.15 * (1 - enter)}px`);
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - green));
         openingRef.current?.style.setProperty("--opening-base-opacity", top <= 0 ? "1" : "0");
         openingRef.current?.style.setProperty("--green-opacity", String(green * statementFade));
