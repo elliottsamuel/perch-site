@@ -2,12 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { moments } from "./journey-data";
 import { Meters } from "./Meters";
 import { Button } from "@/components/ui/button";
+import road from "@/assets/journey-road.jpg";
 
 export function Journey() {
   const [active, setActive] = useState(0);
   const [inJourney, setInJourney] = useState(false);
+  const [meterVisible, setMeterVisible] = useState(false);
+  const [roadVisible, setRoadVisible] = useState(false);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const roadRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -27,7 +31,19 @@ export function Journey() {
       const first = sectionRefs.current[0];
       const last = sectionRefs.current[sectionRefs.current.length - 1];
       if (!first || !last) return;
-      setInJourney(first.getBoundingClientRect().top <= window.innerHeight * 0.55 && last.getBoundingClientRect().bottom > window.innerHeight * 0.45);
+      const viewport = window.innerHeight;
+      const firstRect = first.getBoundingClientRect();
+      const lastRect = last.getBoundingClientRect();
+      const activeJourney = firstRect.top <= viewport * 0.55 && lastRect.bottom > viewport * 0.45;
+      setInJourney(activeJourney);
+      // The diagnosis lockup reaches its central position at 37% of its view timeline.
+      const diagnosisProgress = (viewport - firstRect.top) / (firstRect.height + viewport);
+      setMeterVisible(activeJourney && diagnosisProgress >= 0.37);
+      const scanRect = sectionRefs.current[8]?.getBoundingClientRect();
+      const arrivalRect = sectionRefs.current[6]?.getBoundingClientRect();
+      const onRoad = (firstRect.top < viewport && (arrivalRect?.top ?? 0) > 0) || Boolean(scanRect && scanRect.top < viewport && scanRect.bottom > 0);
+      setRoadVisible(onRoad);
+      roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
     };
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
@@ -87,7 +103,8 @@ export function Journey() {
   });
 
   return (
-     <div ref={containerRef} className="relative z-10" id="journey">
+      <div ref={containerRef} className="relative z-10" id="journey">
+       <div ref={roadRef} aria-hidden="true" className={`journey-road pointer-events-none fixed inset-0 z-0 ${roadVisible ? "opacity-100" : "opacity-0"}`} style={{ backgroundImage: `url(${road})` }} />
        <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-1/2 z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <span className="timeline-endpoint">APR ’25</span>
         <div className="relative flex w-full flex-1 flex-col items-center justify-between py-4">
@@ -118,28 +135,11 @@ export function Journey() {
         momentValue={current.moment}
         baselineValue={current.baseline}
         {...(current.callout ? { callout: current.callout } : {})}
-        visible={inJourney}
+        visible={meterVisible}
       />
 
       {scenes.slice(0, 7)}
-       <div className="handoff-chapter relative isolate bg-ink">
-        <div aria-hidden="true" className="handoff-backdrop pointer-events-none sticky top-0 h-svh overflow-hidden">
-          <img src={moments[7]?.image} alt="" className="handoff-guilt absolute inset-0 h-full w-full object-cover" />
-          <div className="handoff-dark absolute inset-0 bg-ink" />
-          <img src={moments[9]?.image} alt="" className="handoff-emotions absolute inset-0 h-full w-full object-cover" />
-           {[moments[7], moments[9]].map((m) => m && (
-             <div key={m.id} className={`handoff-copy handoff-copy-${m.id} absolute inset-0 flex items-end`}>
-               <div className="mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
-                 <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.65rem] font-semibold uppercase text-card/90"><span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span></div>
-                 {m.eyebrow && <p className="mb-3 text-xs uppercase text-gold">{m.eyebrow}</p>}
-                 <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
-                 <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
-               </div>
-             </div>
-           ))}
-        </div>
-        {scenes.slice(7, 10)}
-      </div>
+       {scenes.slice(7, 10)}
       {scenes.slice(10)}
     </div>
   );
