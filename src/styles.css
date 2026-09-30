@@ -291,8 +291,8 @@
 }
 @keyframes caption-pass {
   0% { opacity: 0; transform: translate(88%, 95svh) rotate(8deg); }
-  24% { opacity: 1; transform: translate(78%, 40svh) rotate(7deg); }
-  31% { opacity: 1; transform: translate(68%, 35svh) rotate(5deg); }
+  24% { opacity: 1; transform: translate(78%, 20svh) rotate(7deg); }
+  31% { opacity: 1; transform: translate(68%, 18svh) rotate(5deg); }
   37% { opacity: 1; transform: translate(5%, 14svh) rotate(2deg); }
   65% { opacity: 1; transform: translate(-5%, -10svh) rotate(-1deg); }
   75% { opacity: 1; transform: translate(-10%, -19svh) rotate(-2deg); }
