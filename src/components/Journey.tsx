@@ -27,13 +27,34 @@ export function Journey() {
       setMeterVisible(activeJourney && diagnosisProgress >= 0.37);
       roadRef.current?.style.setProperty("--road-opacity", activeJourney ? "1" : "0");
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
-      // Each artwork begins its entrance at a known point in its view timeline.
-      // The dated marker waits for that entrance instead of following section edges.
+      // The dated marker follows the rendered artwork: it switches only once the
+      // graphic has actually arrived in the middle of the screen.
+      const width = window.innerWidth;
+      const centered = (el: Element | null | undefined) => {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        return Number(getComputedStyle(el).opacity) > 0.5 && Math.abs(cx - width / 2) < width * 0.12 && r.top < viewport * 0.7;
+      };
+      const shown = (el: Element | null | undefined) =>
+        !!el && Number(getComputedStyle(el).opacity) > 0.6 && el.getBoundingClientRect().top <= viewport * 0.15;
+      const seq = containerRef.current?.querySelector(".perch-sequence");
       let visibleIndex = 0;
       sectionRefs.current.forEach((section, index) => {
         if (!section) return;
-         const rect = section.getBoundingClientRect();
-         if (rect.top <= viewport * 0.55) visibleIndex = index;
+        let arrived = false;
+        if (index >= 6 && index <= 9) {
+          // Perch sequence keyframes: arrival visible 20%, guilt lands 43%, scan centered 66%, emotions 82%.
+          const r = seq?.getBoundingClientRect();
+          const progress = r ? (viewport - r.top) / (r.height + viewport) : 0;
+          arrived = progress >= [0.19, 0.41, 0.65, 0.81][index - 6]!;
+        }
+        else if (section.classList.contains("snapshot-scene")) {
+          const r = section.getBoundingClientRect();
+          arrived = centered(section.querySelector(".scene-photo")) || (viewport - r.top) / (r.height + viewport) > 0.5;
+        }
+        else arrived = shown(section.querySelector(".poster-stage"));
+        if (arrived) visibleIndex = index;
       });
       setActive(visibleIndex);
     };
