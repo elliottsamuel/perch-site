@@ -205,7 +205,7 @@ function Index() {
         </section>
 
         {/* Team */}
-         <section className="closing-chapter relative z-10 border-t border-border bg-background">
+          <section className="closing-chapter relative z-10 bg-background">
           <div className="sticky top-0 flex min-h-svh flex-col justify-center bg-background px-8 py-6 md:px-24 md:py-24">
           <p className="label-eyebrow">Who we are</p>
           <div className="mt-6 grid max-w-5xl gap-9 md:mt-14 md:grid-cols-2 md:gap-16">
@@ -227,7 +227,7 @@ function Index() {
         </section>
 
          {/* Final invitation */}
-         <section id="contact" className="contact-chapter closing-chapter relative z-20">
+         <section id="contact" className="contact-chapter closing-chapter relative z-20 bg-background">
            <div className="contact-wash pointer-events-none fixed inset-0 bg-contact-sage" aria-hidden="true" />
             <div className="contact-frame sticky top-0 flex h-svh flex-col items-center px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
                <div className="flex w-full flex-1 flex-col items-center justify-center gap-[clamp(1.75rem,5svh,3.5rem)]">
