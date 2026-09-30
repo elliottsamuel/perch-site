@@ -103,6 +103,7 @@ export function Journey() {
              ) : (
                <>
                 {m.id === "difficult-scan" && <div aria-hidden="true" className="scan-backdrop pointer-events-none sticky top-0 h-svh min-h-[600px] overflow-hidden bg-ink">
+                   <img src={moments[i + 1]?.image} alt="" className="scan-after absolute inset-0 h-full w-full object-cover" />
                    <div className="scan-dark absolute inset-0 bg-ink" />
                    <img src={moments[i - 1]?.image} alt="" className="scan-before absolute inset-0 h-full w-full object-cover" />
                 </div>}

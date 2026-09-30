@@ -276,9 +276,11 @@
   100% { opacity: 0; transform: translate(-116%, -51svh) rotate(-9deg); }
 }
 .scan-before { animation: scan-before linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
+.scan-after { animation: scan-after linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; object-position: 92% center; }
 .scan-dark { animation: scan-dark linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 @keyframes scan-before { 0%, 18% { opacity: 1; } 38%, 100% { opacity: 0; } }
 @keyframes scan-dark { 0% { opacity: 0; } 32%, 62% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes scan-after { 0%, 58% { opacity: 0; } 84%, 100% { opacity: 1; } }
 
 .guilt .poster-image, .emotions .poster-image { object-position: 88% center; }
 .wellbeing .poster-image { object-position: 80% center; }
@@ -290,7 +292,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .scan-before, .scan-dark { animation: none; }
+  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .scan-before, .scan-after, .scan-dark { animation: none; }
   .scan-dark { opacity: 1; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }
