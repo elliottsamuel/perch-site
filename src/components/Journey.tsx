@@ -44,11 +44,11 @@ export function Journey() {
         if (!section) return;
         let arrived = false;
         if (index >= 6 && index <= 9) {
-          // The scan starts moving inward at 57%; switch its date and readings
-          // immediately, then hand off as emotions begin replacing it at 76%.
+          // Lead the scan's visible entrance slightly so its date and readings
+          // switch as the artwork starts moving inward, then clear them early.
           const r = seq?.getBoundingClientRect();
           const progress = r ? (viewport - r.top) / (r.height + viewport) : 0;
-          const threshold = [0.19, 0.41, 0.57, 0.76][index - 6];
+          const threshold = [0.19, 0.41, 0.55, 0.72][index - 6];
           arrived = threshold !== undefined && progress >= threshold;
         }
         else if (section.classList.contains("snapshot-scene")) {
