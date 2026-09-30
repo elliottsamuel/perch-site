@@ -4,10 +4,10 @@ import hospital from "@/assets/journey-hospital.jpg";
 import waiting from "@/assets/journey-waiting.jpg";
 import perch from "@/assets/journey-perch.jpg";
 import home from "@/assets/journey-home.jpg";
-import guilt from "@/assets/journey-guilt.jpg";
-import emotions from "@/assets/journey-emotions.jpg";
+import guilt from "@/assets/journey-guilt-relief.jpg";
+import emotions from "@/assets/journey-emotional-freedom.jpg";
 import games from "@/assets/journey-games.jpg";
-import wellbeing from "@/assets/journey-wellbeing.jpg";
+import wellbeing from "@/assets/journey-yoga-silhouette.jpg";
 
 export type Moment = {
   id: string;
@@ -22,6 +22,8 @@ export type Moment = {
   callout?: string;
   phone?: boolean;
   color?: boolean;
+  presentation?: "poster" | "card-poster";
+  eyebrow?: string;
 };
 
 export const moments: Moment[] = [
@@ -59,13 +61,13 @@ export const moments: Moment[] = [
     id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "Perch arrives",
     line: "The family is given a phone number. For the first time in months, there is a place to pause.",
     moment: 7.5, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
-    phone: true, color: true,
+    phone: true, color: true, presentation: "poster",
   },
   {
-    id: "guilt", date: "OCT 01, 2025", day: 182, title: "Guilt",
-    line: "She hadn’t realized how much guilt she’d been carrying. She started seeing a therapist.",
-    moment: 6, baseline: 6.2, image: guilt, imageAlt: "A mother reflecting alone at her kitchen table",
-    callout: "Baseline turning for the first time", color: true,
+    id: "guilt", date: "OCT 01, 2025", day: 182, title: "Releasing Guilt",
+    line: "The first Sidari program gives her space to release the guilt she hadn’t realized she was carrying.",
+    moment: 6, baseline: 6.2, image: guilt, imageAlt: "A mother takes a relieved breath by an open window",
+    callout: "Baseline turning for the first time", color: true, presentation: "poster", eyebrow: "The first Sidari program",
   },
   {
     id: "difficult-scan", date: "DEC 12, 2025", day: 254, title: "A difficult scan result",
@@ -76,24 +78,24 @@ export const moments: Moment[] = [
   {
     id: "emotions", date: "JAN 21, 2026", day: 294, title: "Navigating Difficult Emotions",
     line: "Months of anxiety and worry finally had somewhere to go.",
-    moment: 5.5, baseline: 5.2, image: emotions, imageAlt: "A mother talking with a therapist in a calm room",
-    callout: "Baseline below its previous low", color: true,
+    moment: 5.5, baseline: 5.2, image: emotions, imageAlt: "A mother takes a peaceful walk outside the hospital",
+    callout: "Baseline below its previous low", color: true, presentation: "poster",
   },
   {
     id: "games", date: "MAR 05, 2026", day: 337, title: "Board games and books",
     line: "With the generous support of a hospital donor, the family receives board games and books designed to bring them closer. Long hours together fill with more laughter.",
     moment: 4, baseline: 3.6, image: games, imageAlt: "A family laughing over a board game in a hospital room",
-    callout: "Baseline at its lowest yet", color: true,
+    callout: "Baseline at its lowest yet", color: true, presentation: "card-poster",
   },
   {
     id: "wellbeing", date: "MAY 14, 2026", day: 407, title: "General wellbeing",
     line: "Making space for the everyday parts of feeling better.", moment: 5, baseline: 3.4,
-    image: wellbeing, imageAlt: "A woman practicing gentle yoga at sunset", color: true,
+    image: wellbeing, imageAlt: "A silhouette practicing yoga against a sunset", color: true, presentation: "poster",
   },
   {
     id: "remission", date: "AUG 03, 2026", day: 488, title: "Remission",
     line: "Going home. Healing doesn’t end here, but something new can begin.",
     moment: 2.4, baseline: 2.6, image: home, imageAlt: "A parent and child walking together beneath trees",
-    color: true,
+    color: true, presentation: "poster",
   },
 ];
