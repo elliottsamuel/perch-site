@@ -59,7 +59,7 @@ function Index() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (!introRef.current) return;
-        const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.8)));
+        const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.5)));
           introRef.current.style.setProperty("--intro-dim", String(progress));
          const viewport = window.innerHeight;
          const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -102,7 +102,7 @@ function Index() {
              <span className="text-[0.65rem] font-medium uppercase">Scroll</span>
             <ArrowDown className="h-6 w-6 animate-bounce" aria-hidden="true" />
           </a>
-           <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 bg-background" />
+           <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 bg-card" />
          </div>
         </section>
          <div aria-hidden="true" className="h-svh" />
