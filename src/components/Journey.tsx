@@ -25,9 +25,7 @@ export function Journey() {
       // The diagnosis lockup reaches its central position at 37% of its view timeline.
       const diagnosisProgress = (viewport - firstRect.top) / (firstRect.height + viewport);
       setMeterVisible(activeJourney && diagnosisProgress >= 0.37);
-       const arrivalRect = sectionRefs.current[6]?.getBoundingClientRect();
-       const roadOpacity = activeJourney && (!arrivalRect || arrivalRect.top > viewport * 0.55) ? 1 : 0;
-       roadRef.current?.style.setProperty("--road-opacity", String(roadOpacity));
+      roadRef.current?.style.setProperty("--road-opacity", activeJourney ? "1" : "0");
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
       // Each artwork begins its entrance at a known point in its view timeline.
       // The dated marker waits for that entrance instead of following section edges.
