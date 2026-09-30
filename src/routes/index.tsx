@@ -68,6 +68,7 @@ function Index() {
         const callout = clamp((evidenceProgress - 0.73) / 0.05);
         evidenceRef.current?.style.setProperty("--quote-opacity", String(quoteOpacity));
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - handoff));
+        openingRef.current?.style.setProperty("--opening-base-opacity", evidence && evidence.top <= 0 ? "1" : "0");
         openingRef.current?.style.setProperty("--green-opacity", String(handoff * (1 - story)));
         platformRef.current?.style.setProperty("--statement-opacity", String(1 - story));
         platformRef.current?.style.setProperty("--statement-rise", `${(1 - handoff) * 74}svh`);
@@ -121,6 +122,7 @@ function Index() {
          </section>
 
           <div ref={openingRef} className="opening-overlay pointer-events-none fixed inset-0 z-10" aria-hidden="true">
+            <div className="opening-base absolute inset-0 bg-card" />
             <div className="opening-green absolute inset-0 bg-opening-sage" />
           </div>
             <section ref={platformRef} className="platform-scroll pointer-events-none relative z-30">
