@@ -27,13 +27,29 @@ export function Journey() {
       setMeterVisible(activeJourney && diagnosisProgress >= 0.37);
       roadRef.current?.style.setProperty("--road-opacity", activeJourney ? "1" : "0");
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
-      // Each artwork begins its entrance at a known point in its view timeline.
-      // The dated marker waits for that entrance instead of following section edges.
+      // The dated marker follows the rendered artwork: it switches only once the
+      // graphic has actually arrived in the middle of the screen.
+      const width = window.innerWidth;
+      const centered = (el: Element | null | undefined) => {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        return Number(getComputedStyle(el).opacity) > 0.5 && Math.abs(cx - width / 2) < width * 0.12 && r.top < viewport * 0.7;
+      };
+      const shown = (el: Element | null | undefined) =>
+        !!el && Number(getComputedStyle(el).opacity) > 0.6 && el.getBoundingClientRect().top <= viewport * 0.15;
+      const seq = containerRef.current?.querySelector(".perch-sequence");
       let visibleIndex = 0;
       sectionRefs.current.forEach((section, index) => {
         if (!section) return;
-         const rect = section.getBoundingClientRect();
-         if (rect.top <= viewport * 0.55) visibleIndex = index;
+        let arrived = false;
+        if (index === 6) arrived = shown(seq?.querySelector(".sequence-arrival"));
+        else if (index === 7) arrived = shown(seq?.querySelector(".sequence-guilt"));
+        else if (index === 8) arrived = centered(seq?.querySelector(".sequence-scan-photo")) && Number(getComputedStyle(seq!.querySelector(".sequence-scan")!).opacity) > 0.5;
+        else if (index === 9) arrived = shown(seq?.querySelector(".sequence-emotions"));
+        else if (section.classList.contains("snapshot-scene")) arrived = centered(section.querySelector(".scene-photo"));
+        else arrived = shown(section.querySelector(".poster-stage"));
+        if (arrived || (index > visibleIndex && index <= 9 && index >= 6 && false)) visibleIndex = index;
       });
       setActive(visibleIndex);
     };
