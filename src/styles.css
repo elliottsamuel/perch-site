@@ -15,6 +15,7 @@
   --color-stress-elevated: var(--stress-elevated);
   --color-stress-high: var(--stress-high);
   --color-sage-deep: var(--sage-deep);
+  --color-sage-panel: var(--sage-panel);
 }
 
 /*
@@ -78,6 +79,7 @@
   --radius: 0.25rem;
   --sage: oklch(0.687 0.046 155.6);
   --sage-deep: oklch(0.38 0.044 155.6);
+  --sage-panel: oklch(0.43 0.045 155.6);
   --sage-soft: oklch(0.93 0.017 155.6);
   --gold: oklch(0.742 0.076 85.5);
   --linen: oklch(0.959 0.012 85.5);

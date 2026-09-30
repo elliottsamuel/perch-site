@@ -63,6 +63,6 @@
 - [x] Tighten the December 12 date and meter window to the scan artwork's entrance and exit.
 - [x] Lower both Long Middle readings moderately and make the Perch phone link open the device dialer.
 - [x] Verify scan timing, stress values, and phone-link behavior.
-- [ ] Move the existing research statements into a pinned, full-screen evidence card immediately after the logo.
-- [ ] Follow with a centered, framed Perch statement on a deep sage field and a downward journey callout.
-- [ ] Place the unchanged narrative after the statement, remove Skip intro, and verify the opening on phone and desktop.
+- [x] Move the existing research statements into a pinned, full-screen evidence card immediately after the logo.
+- [x] Follow with a centered, framed Perch statement on a deep sage field and a downward journey callout.
+- [x] Place the unchanged narrative after the statement, remove Skip intro, and verify the opening on phone and desktop.

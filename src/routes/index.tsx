@@ -91,7 +91,7 @@ function Index() {
         {/* Evidence */}
          <section id="evidence" className="evidence-scroll relative z-10 bg-sage-deep">
            <div className="sticky top-0 flex h-svh items-center justify-center px-4 py-5 md:px-12 md:py-10">
-             <div className="evidence-card flex max-h-full w-full max-w-5xl flex-col justify-center gap-7 overflow-y-auto border border-card/20 bg-sage-deep px-7 py-8 text-card shadow-soft md:gap-14 md:px-16 md:py-14">
+             <div className="evidence-card flex max-h-full w-full max-w-5xl flex-col justify-center gap-7 overflow-y-auto border border-card/20 bg-sage-panel px-7 py-8 text-card shadow-soft md:gap-14 md:px-16 md:py-14">
                <div>
                  <p className="font-serif text-[clamp(1.45rem,2.6vw,2.5rem)] leading-snug">Across 14 studies of 1,646 parents of children with cancer, parents’ distress was significantly linked to their child’s quality of life.</p>
                  <p className="mt-3 max-w-3xl text-[0.68rem] leading-relaxed text-sage-soft md:mt-5 md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
@@ -111,7 +111,7 @@ function Index() {
              </div>
              <a href="#journey" className="mt-8 flex flex-col items-center text-card transition-opacity hover:opacity-70 md:mt-10" aria-label="See how Perch works">
                <span className="font-serif text-xl italic md:text-2xl">See how Perch works</span>
-               <svg className="mt-1 h-12 w-12 text-gold" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 5c-2 15 2 26 23 33M25 31l10 7-11 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+               <svg className="mt-1 h-12 w-12 text-gold" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M13 5c-3 14 2 26 17 35M19 34l11 6 2-12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
              </a>
            </div>
          </section>
