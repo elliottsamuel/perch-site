@@ -153,8 +153,9 @@ function Index() {
         </section>
       </main>
 
-       <footer className="relative z-10 flex flex-col items-center gap-4 bg-background px-8 py-16">
-        <img src={logo.url} alt="Perch" className="h-auto w-40 opacity-80 md:w-52" />
+       <footer className="relative z-10 flex flex-col items-center bg-background px-8 pb-12 pt-24 text-center md:pt-32">
+        <img src={logo.url} alt="Perch" className="h-auto w-full max-w-[680px]" />
+        <p className="mt-2 font-serif text-2xl leading-snug text-muted-foreground md:mt-4 md:text-4xl">A place to rest while healing.</p>
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Perch
         </p>

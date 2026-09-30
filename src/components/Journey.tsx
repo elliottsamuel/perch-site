@@ -42,7 +42,7 @@ export function Journey() {
   if (!current) return null;
 
   return (
-    <div ref={containerRef} className="relative z-10" id="journey">
+    <div ref={containerRef} className="relative z-10 bg-ink" id="journey">
        <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-1/2 z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <span className="timeline-endpoint">APR ’25</span>
         <div className="relative flex w-full flex-1 flex-col items-center justify-between py-4">
@@ -102,12 +102,7 @@ export function Journey() {
               </div>
              ) : (
                <>
-                {m.id === "difficult-scan" && <div aria-hidden="true" className="scan-backdrop pointer-events-none sticky top-0 h-svh min-h-[600px] overflow-hidden bg-ink">
-                   <img src={moments[i + 1]?.image} alt="" className="scan-after absolute inset-0 h-full w-full object-cover" />
-                   <div className="scan-dark absolute inset-0 bg-ink" />
-                   <img src={moments[i - 1]?.image} alt="" className="scan-before absolute inset-0 h-full w-full object-cover" />
-                </div>}
-                <div className={`scene-stage sticky top-0 flex h-svh min-h-[600px] flex-col items-center justify-center py-14 pl-14 pr-3 md:pl-28 md:pr-20 ${m.id === "difficult-scan" ? "-mt-[100svh]" : ""}`}>
+                <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
                   <div className="scene-photo relative order-1 w-full max-w-5xl bg-card p-2 pb-8 shadow-2xl md:w-[90%] md:p-3 md:pb-11">
                    <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                      <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
