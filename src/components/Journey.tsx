@@ -111,8 +111,7 @@ export function Journey() {
                   <div className="scene-photo relative order-1 w-full max-w-5xl bg-card p-2 pb-8 shadow-2xl md:w-[90%] md:p-3 md:pb-11">
                    <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                      <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
-               </div>
-               </>
+                    </div>
                    <span className="absolute bottom-2 right-4 font-serif text-xs text-muted-foreground md:bottom-4 md:text-sm">{m.date}</span>
                  </div>
                   <div className="scene-caption relative z-10 order-2 -mt-7 w-[96%] max-w-2xl self-center border-l-2 border-gold bg-card px-5 py-5 text-foreground shadow-xl md:-mt-24 md:w-[66%] md:px-9 md:py-9">
@@ -124,6 +123,7 @@ export function Journey() {
                   <p className="mt-4 max-w-lg text-sm leading-relaxed md:text-lg">{m.line}</p>
                 </div>
               </div>
+               </>
             )}
           </section>
         );
