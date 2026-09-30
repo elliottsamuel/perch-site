@@ -48,7 +48,6 @@ const team = [
 ];
 
 function Index() {
-  const [openingReady, setOpeningReady] = useState(false);
   const [journeyReady, setJourneyReady] = useState(false);
   const evidenceRef = useRef<HTMLElement>(null);
   const platformRef = useRef<HTMLElement>(null);
@@ -60,15 +59,17 @@ function Index() {
     let cancelled = false;
     const load = (src: string) => new Promise<void>((resolve) => {
       const image = new Image();
-      image.onload = () => resolve();
-      image.onerror = () => resolve();
+      const timeout = window.setTimeout(resolve, 6000);
+      const done = () => { window.clearTimeout(timeout); resolve(); };
+      image.onload = done;
+      image.onerror = done;
       image.src = src;
-      if (image.complete) resolve();
+      if (image.complete) done();
     });
     const prepare = async () => {
-      await Promise.all([logo.url, road, moments[0]?.image].filter((src): src is string => Boolean(src)).map(load));
+      // The opening is text and CSS; never block scrolling on story imagery.
+      await Promise.all([road, moments[0]?.image].filter((src): src is string => Boolean(src)).map(load));
       if (cancelled) return;
-      setOpeningReady(true);
       const later = [...new Set(moments.slice(1).map((moment) => moment.image))];
       for (let index = 0; index < later.length; index += 3) {
         await Promise.all(later.slice(index, index + 3).map(load));
@@ -130,7 +131,7 @@ function Index() {
   }, []);
 
   return (
-    <div className={`min-h-screen bg-background text-foreground ${openingReady ? "" : "opening-loading"}`}>
+    <div className="min-h-screen bg-background text-foreground">
       <main>
         {/* Intro */}
           <section ref={introRef} className="intro-scroll fixed inset-0 h-svh bg-background">
@@ -140,10 +141,10 @@ function Index() {
             <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
             <p className="mx-auto mt-2 max-w-2xl font-serif text-2xl leading-snug text-muted-foreground md:mt-5 md:text-4xl">Giving caregivers a place to land</p>
           </div>
-          {openingReady ? <a href="#evidence" aria-label="Scroll to the evidence" className="absolute bottom-9 flex flex-col items-center gap-3 text-muted-foreground transition-colors hover:text-foreground">
+          <a href="#evidence" aria-label="Scroll to the evidence" className="absolute bottom-9 flex flex-col items-center gap-3 text-muted-foreground transition-colors hover:text-foreground">
              <span className="text-[0.65rem] font-medium uppercase">Scroll</span>
             <ArrowDown className="h-6 w-6 animate-bounce" aria-hidden="true" />
-          </a> : <div role="status" aria-label="Preparing the story" className="absolute bottom-9 flex h-14 items-center justify-center text-muted-foreground"><span className="loading-spinner" /></div>}
+          </a>
          </div>
         </section>
          <div aria-hidden="true" className="h-svh" />
