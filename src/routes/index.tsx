@@ -85,62 +85,46 @@ function Index() {
     let frame = 0;
     const firstStage = journeyRef.current?.querySelector<HTMLElement>(".journey-scene[data-idx='0'] .scene-stage");
     const journeyRoad = journeyRef.current?.querySelector<HTMLElement>(".journey-road");
-    let storyAbove = false;
-    let openingSettled = false;
-    let storySettled = false;
+    // Movement is native sticky scrolling and the fades run on the browser's
+    // scroll timeline. Script only handles discrete switches, the road, and
+    // fades for browsers without scroll timelines.
+    const cssDriven = typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
+    let storyAbove: boolean | null = null;
+    let linksOn: boolean | null = null;
+    let lastStory = -1;
     const update = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const viewport = window.innerHeight;
+        const unit = introRef.current?.offsetHeight || window.innerHeight; // 100svh
         const clamp = (value: number) => Math.min(1, Math.max(0, value));
-        const evidence = evidenceRef.current?.getBoundingClientRect();
-        const journeyTop = journeyRef.current?.getBoundingClientRect().top ?? viewport * 2;
-        const top = evidence ? evidence.top : viewport;
-        // Distance scrolled since the white quote section pinned to the top.
-        const pinned = -top;
-        const hold = viewport * 0.3;
-        const quoteShift = Math.max(0, pinned - hold);
-        // The sage arrives quickly while the quotes are leaving; the card keeps
-        // sliding into place after the green has finished, then the callout
-        // fades in a short beat after the card settles.
-        const green = clamp((pinned - (hold + viewport * 0.1)) / (viewport * 0.7));
-        const rise = clamp((pinned - (hold + viewport * 0.3)) / (viewport * 0.8));
-        const callout = clamp((pinned - (hold + viewport * 1.3)) / (viewport * 0.2));
-        const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
-        const statementFade = 1 - clamp((story - 0.65) / 0.35);
-        const evidenceStyle = evidenceRef.current?.style;
-        const openingStyle = openingRef.current?.style;
-        const platformStyle = platformRef.current?.style;
-        // Stop updating the quote layer after it leaves the viewport, but
-        // resume immediately if someone scrolls back into the opening.
-        if (!openingSettled || top > -viewport * 2) {
-          evidenceStyle?.setProperty("--quote-shift", `${-quoteShift}px`);
-          evidenceStyle?.setProperty("--evidence-bg-opacity", String(1 - green));
-          openingStyle?.setProperty("--opening-base-opacity", top <= 0 ? "1" : "0");
-          platformStyle?.setProperty("--statement-rise", `${(1 - rise) * 80}svh`);
-          openingSettled = top <= -viewport * 2;
-        }
-        const updateStory = !storySettled || story < 1;
-        if (updateStory) {
-          openingStyle?.setProperty("--green-opacity", String(green * statementFade));
-          platformStyle?.setProperty("--statement-opacity", String(statementFade));
-          platformStyle?.setProperty("--statement-exit", `${-story * 100}svh`);
-          platformStyle?.setProperty("--callout-opacity", String(callout * (1 - story)));
-          platformStyle?.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
-          storySettled = story >= 1;
-        }
-        // Keep changing opacity off the long journey container: inheriting a
-        // scroll-driven variable there restyles every scene on every frame.
-        if (updateStory) {
-          firstStage?.style.setProperty("--story-opacity", String(story));
+        const scrolled = window.scrollY / unit; // in svh units / 100
+        const story = clamp((scrolled - 3.15) / 0.9);
+        if (story !== lastStory) {
+          lastStory = story;
           journeyRoad?.style.setProperty("--story-opacity", String(story));
+        }
+        const links = scrolled > 2.72 && scrolled < 3.6;
+        if (links !== linksOn) {
+          linksOn = links;
+          platformRef.current?.style.setProperty("--statement-links", links ? "auto" : "none");
         }
         const shouldBeAbove = story > 0 && story < 1;
         if (shouldBeAbove !== storyAbove) {
           storyAbove = shouldBeAbove;
           if (journeyRef.current) journeyRef.current.style.zIndex = storyAbove ? "40" : "";
         }
+        if (cssDriven || scrolled > 4.4) return;
+        const pinned = scrolled >= 1;
+        const green = clamp((scrolled - 1.4) / 0.7);
+        const callout = clamp((scrolled - 2.6) / 0.2);
+        const statementFade = 1 - clamp((story - 0.65) / 0.35);
+        evidenceRef.current?.style.setProperty("--evidence-bg-opacity", pinned ? "0" : "1");
+        openingRef.current?.style.setProperty("--opening-base-opacity", pinned ? "1" : "0");
+        openingRef.current?.style.setProperty("--green-opacity", String(green * statementFade));
+        platformRef.current?.style.setProperty("--statement-opacity", String(statementFade));
+        platformRef.current?.style.setProperty("--callout-opacity", String(callout * (1 - story)));
+        firstStage?.style.setProperty("--story-opacity", String(story));
       });
     };
     update();
@@ -193,7 +177,7 @@ function Index() {
             <div className="opening-green absolute inset-0 bg-opening-sage" />
           </div>
             <section ref={platformRef} className="platform-scroll pointer-events-none relative z-30">
-            <div className="platform-frame pointer-events-none fixed inset-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
+            <div className="platform-frame pointer-events-none sticky top-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
                <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:px-10">
                   <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new company dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
              </div>
