@@ -201,14 +201,21 @@
 
 .intro-scroll { z-index: 0; }
 .intro-dim { opacity: var(--intro-dim, 0); }
+.journey-road {
+  background-repeat: repeat-y;
+  background-size: auto max(100svh, 900px);
+  background-position: center var(--road-offset, 0px);
+  background-color: var(--ink);
+  transition: opacity 500ms ease;
+}
 .journey-scene { background: var(--ink); }
 .diagnosis { background: transparent; }
-.difficult-scan { z-index: 2; background: transparent; }
+.difficult-scan { background: transparent; }
 .journey-scene { view-timeline-name: --scene; view-timeline-axis: block; }
-.snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; }
+.snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; z-index: 1; }
 .snapshot-scene + .snapshot-scene { margin-top: -90svh; }
-.poster-scene { height: 150svh; min-height: 850px; }
-.arrival-scene { height: 260svh; min-height: 1560px; background: transparent !important; z-index: 3; }
+.poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
+.arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
 .snapshot-scene + .arrival-scene { margin-top: -90svh; }
 .arrival-scene .poster-image { animation-name: arrival-fade; }
 .arrival-scene .poster-copy { animation-name: arrival-copy; }
@@ -216,15 +223,8 @@
 .poster-image { animation: poster-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
 .poster-copy { animation: poster-reveal linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
-.handoff-chapter { view-timeline-name: --handoff; view-timeline-axis: block; }
-.handoff-chapter .journey-scene { background: transparent; }
-.handoff-backdrop { z-index: 1; margin-bottom: -100svh; }
-.handoff-chapter .journey-scene { z-index: 2; }
-.handoff-copy { animation: handoff-text linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
-.handoff-copy-emotions { animation-name: handoff-text-emotions; }
-.handoff-guilt { object-position: 88% center; animation: handoff-guilt linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
-.handoff-emotions { object-position: 88% center; animation: handoff-emotions linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
-.handoff-dark { opacity: 1; animation: handoff-dark linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
+.guilt .poster-image { object-position: 88% center; }
+.emotions .poster-image { object-position: 88% center; }
 .scene-photo {
   transform: rotate(-2deg);
   animation: photo-pass linear both;
@@ -241,31 +241,17 @@
   from { transform: scale(1.12) translateY(5%); }
   to { transform: scale(1.2) translateY(-7%); }
 }
-@keyframes arrival-fade { 0%, 24% { opacity: 0; } 34%, 100% { opacity: 1; } }
+@keyframes arrival-fade { 0%, 5% { opacity: 0; } 14%, 100% { opacity: 1; } }
 @keyframes arrival-copy {
-  0%, 24% { opacity: 0; transform: translateY(0); }
-  34% { opacity: 1; transform: translateY(0); }
-  72% { opacity: 1; transform: translateY(-3rem); }
+  0%, 5% { opacity: 0; transform: translateY(2rem); }
+  14% { opacity: 1; transform: translateY(0); }
+  75% { opacity: 1; transform: translateY(-4rem); }
   100% { opacity: 1; transform: translateY(-7rem); }
 }
 @keyframes poster-reveal {
   0% { opacity: 0; transform: translateY(7rem); }
   35%, 70% { opacity: 1; transform: translateY(0); }
   100% { opacity: 1; transform: translateY(-6rem); }
-}
-@keyframes handoff-guilt { 0%, 28% { opacity: 1; } 40%, 100% { opacity: 0; } }
-@keyframes handoff-dark { 0%, 28% { opacity: 0; } 40%, 55% { opacity: 1; } 70%, 100% { opacity: 0; } }
-@keyframes handoff-emotions { 0%, 55% { opacity: 0; } 70%, 100% { opacity: 1; } }
-@keyframes handoff-text {
-  0%, 10% { opacity: 0; transform: translateY(2rem); }
-  18% { opacity: 1; transform: translateY(0); }
-  28% { opacity: 1; transform: translateY(-2rem); }
-  40%, 100% { opacity: 0; transform: translateY(-5rem); }
-}
-@keyframes handoff-text-emotions {
-  0%, 62% { opacity: 0; transform: translateY(2rem); }
-  70% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 1; transform: translateY(-7rem); }
 }
 @keyframes photo-pass {
   0% { opacity: 0; transform: translate(-80%, 95svh) rotate(-9deg) scale(.94); }
@@ -300,18 +286,15 @@
 
 .wellbeing .poster-image { object-position: 80% center; }
 @media (max-width: 767px) {
-  .handoff-guilt { object-position: 94% center; }
-  .handoff-emotions { object-position: 92% center; }
+  .guilt .poster-image { object-position: 94% center; }
+  .emotions .poster-image { object-position: 92% center; }
   .wellbeing .poster-image { object-position: 84% center; }
   .poster-copy { max-width: calc(100% - 5.75rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .handoff-guilt, .handoff-emotions, .handoff-dark, .handoff-copy { animation: none; }
-  .handoff-guilt { opacity: 0; }
-  .handoff-emotions { opacity: 1; }
-  .handoff-dark { opacity: 0; }
-  .handoff-chapter .guilt .poster-shade { opacity: 0; }
+  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage { animation: none; }
+  .journey-road { background-position: center center; transition: none; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }
 }
