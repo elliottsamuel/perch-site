@@ -208,23 +208,18 @@
 .timeline-dot-future { background: color-mix(in oklab, var(--sage) 45%, var(--background)); }
 .timeline-dot-past { background: color-mix(in oklab, var(--gold) 75%, var(--background)); }
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
-.evidence-scroll { height: 285svh; min-height: 1600px; overflow: clip; view-timeline-name: --evidence; view-timeline-axis: block; }
-.evidence-card { animation: evidence-glide linear both; animation-timeline: --evidence; animation-range: entry 0% exit 100%; }
+.evidence-scroll { height: 330svh; overflow: clip; }
+.intro-dim { opacity: var(--intro-dim, 0); }
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
-.evidence-card { position: relative; opacity: var(--quote-opacity, 0); }
-.platform-scroll { height: 100svh; view-timeline-name: --platform; view-timeline-axis: block; }
+.evidence-card { position: relative; opacity: var(--quote-opacity, 0); transform: translateY(var(--quote-shift, 0px)); }
+.platform-scroll { height: 40svh; }
 .opening-base { opacity: var(--opening-base-opacity, 0); }
 .opening-green { opacity: var(--green-opacity, 0); }
 .platform-frame { opacity: var(--statement-opacity, 0); }
 .platform-link { opacity: var(--callout-opacity, 0); pointer-events: var(--statement-links, none); }
-.platform-card { transform: translateY(var(--statement-rise, 74svh)); }
-.journey-entrance { opacity: var(--story-opacity, 0); }
+.platform-card { transform: translateY(var(--statement-rise, 80svh)); }
+.journey-entrance { opacity: var(--story-opacity, 0); z-index: var(--story-z, auto); }
 .closing-chapter { min-height: 155svh; }
-@keyframes evidence-glide {
-  0%, 14% { transform: translateY(8svh); }
-  26%, 48% { transform: translateY(0); }
-  72%, 100% { transform: translateY(-110svh); }
-}
 .journey-road {
   background-repeat: repeat-y;
   background-size: max(100%, 640px) auto;
@@ -426,7 +421,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .evidence-card { animation: none; transform: none; }
   .platform-card { transform: none; }
   .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .sequence-poster, .sequence-scan-road, .sequence-scan, .sequence-scan-photo, .sequence-scan-caption { animation: none; }
   .arrival-scene .poster-stage { animation: none; opacity: 1; }

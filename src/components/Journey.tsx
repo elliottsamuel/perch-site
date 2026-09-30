@@ -25,7 +25,10 @@ export function Journey() {
       // The diagnosis lockup reaches its central position at 37% of its view timeline.
       const diagnosisProgress = (viewport - firstRect.top) / (firstRect.height + viewport);
       setMeterVisible(activeJourney && diagnosisProgress >= 0.37);
-      roadRef.current?.style.setProperty("--road-opacity", activeJourney ? "1" : "0");
+      // The road is present as soon as the story starts fading in over the
+      // opening, so the entrance is one continuous fade instead of a pop.
+      const roadVisible = firstRect.top < viewport && lastRect.bottom > viewport * 0.45;
+      roadRef.current?.style.setProperty("--road-opacity", roadVisible ? "1" : "0");
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
       // The dated marker follows the rendered artwork: it switches only once the
       // graphic has actually arrived in the middle of the screen.

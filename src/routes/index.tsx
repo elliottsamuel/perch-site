@@ -51,6 +51,7 @@ function Index() {
   const platformRef = useRef<HTMLElement>(null);
   const openingRef = useRef<HTMLDivElement>(null);
   const journeyRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -61,20 +62,32 @@ function Index() {
         const clamp = (value: number) => Math.min(1, Math.max(0, value));
         const evidence = evidenceRef.current?.getBoundingClientRect();
         const journeyTop = journeyRef.current?.getBoundingClientRect().top ?? viewport * 2;
-        const evidenceProgress = evidence ? (viewport - evidence.top) / (evidence.height + viewport) : 0;
-        const handoff = clamp((evidenceProgress - 0.58) / 0.14);
-        const quoteOpacity = evidence ? clamp((viewport - evidence.top) / (viewport * 0.5)) : 0;
+        const top = evidence ? evidence.top : viewport;
+        // Distance scrolled since the white quote section pinned to the top.
+        const pinned = -top;
+        const hold = viewport * 0.3;
+        const enter = clamp((viewport - top) / viewport);
+        const quoteOpacity = clamp((viewport - top) / (viewport * 0.85));
+        const quoteShift = Math.max(0, pinned - hold);
+        // Quotes are about halfway off screen when the sage starts; the box only
+        // rises once they have left, and both finish together at mid-screen.
+        const green = clamp((pinned - (hold + viewport * 0.6)) / (viewport * 1.0));
+        const rise = clamp((pinned - (hold + viewport * 0.9)) / (viewport * 0.7));
+        const callout = clamp((pinned - (hold + viewport * 1.65)) / (viewport * 0.2));
         const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
-        const callout = clamp((evidenceProgress - 0.73) / 0.05);
+        const statementFade = 1 - clamp((story - 0.65) / 0.35);
+        introRef.current?.style.setProperty("--intro-dim", String(enter * 0.28));
         evidenceRef.current?.style.setProperty("--quote-opacity", String(quoteOpacity));
-        evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - handoff));
-        openingRef.current?.style.setProperty("--opening-base-opacity", evidence && evidence.top <= 0 ? "1" : "0");
-        openingRef.current?.style.setProperty("--green-opacity", String(handoff * (1 - story)));
-        platformRef.current?.style.setProperty("--statement-opacity", String(1 - story));
-        platformRef.current?.style.setProperty("--statement-rise", `${(1 - handoff) * 74}svh`);
+        evidenceRef.current?.style.setProperty("--quote-shift", `${-quoteShift}px`);
+        evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - green));
+        openingRef.current?.style.setProperty("--opening-base-opacity", top <= 0 ? "1" : "0");
+        openingRef.current?.style.setProperty("--green-opacity", String(green * statementFade));
+        platformRef.current?.style.setProperty("--statement-opacity", String(statementFade));
+        platformRef.current?.style.setProperty("--statement-rise", `${(1 - rise) * 80}svh`);
         platformRef.current?.style.setProperty("--callout-opacity", String(callout * (1 - story)));
         platformRef.current?.style.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
         journeyRef.current?.style.setProperty("--story-opacity", String(story));
+        journeyRef.current?.style.setProperty("--story-z", story > 0 && story < 1 ? "40" : "auto");
       });
     };
     update();
@@ -91,7 +104,8 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <main>
         {/* Intro */}
-          <section className="intro-scroll fixed inset-0 h-svh bg-background">
+          <section ref={introRef} className="intro-scroll fixed inset-0 h-svh bg-background">
+          <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 z-10 bg-ink" />
           <div className="intro-frame flex h-svh flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
           <div className="w-full max-w-4xl">
             <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
@@ -114,7 +128,7 @@ function Index() {
                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
                </div>
                 <div>
-                   <p className="font-serif text-2xl leading-snug md:text-4xl">Across 54 trials, including caregivers was what made the difference in keeping patients out of the hospital after discharge.</p>
+                   <p className="font-serif text-2xl leading-snug md:text-4xl">Across 54 trials, preparing and supporting caregivers was what made the difference in keeping patients out of the hospital after discharge.</p>
                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy, K., et al. (2022). Caregiver Engagement Enhances Outcomes Among Randomized Control Trials of Transitional Care Interventions. Medical Care.</p>
                </div>
              </div>
@@ -137,7 +151,7 @@ function Index() {
            </div>
          </section>
 
-          <div ref={journeyRef} className="journey-entrance"><Journey /></div>
+          <div ref={journeyRef} className="journey-entrance relative"><Journey /></div>
 
         {/* Where we are */}
           <section id="after-journey" className="closing-chapter relative z-10 bg-background">
