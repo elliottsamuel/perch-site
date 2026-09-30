@@ -156,7 +156,7 @@ function Index() {
        <footer className="relative z-10 flex flex-col items-center bg-background px-8 pb-12 pt-24 text-center md:pt-32">
         <img src={logo.url} alt="Perch" className="h-auto w-full max-w-[680px]" />
         <p className="mt-2 font-serif text-2xl leading-snug text-muted-foreground md:mt-4 md:text-4xl">Giving caregivers a place to land</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="mt-16 text-xs text-muted-foreground md:mt-24">
           © {new Date().getFullYear()} Perch
         </p>
       </footer>

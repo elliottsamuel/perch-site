@@ -11,4 +11,4 @@
 
 - Keep the illustrative journey’s moments and generated scene image mappings in `src/components/journey-data.ts` so the dated timeline and scene presentation stay synchronized.
 - Keep journey motion in `src/styles.css` on each scene’s view timeline, and preload priority poster images from the index route head; this keeps the scroll choreography synchronized while reducing image arrival delay.
-- Use a single sticky image backdrop for the guilt-to-scan-to-emotions handoff, with transparent scenes above it; this prevents duplicate poster images and sliding background panels.
+- Use a single sticky image backdrop for the guilt-to-scan-to-emotions handoff, with transparent scenes above it and no negative overlap into Perch; this keeps poster transitions consistent while preventing duplicate images.
