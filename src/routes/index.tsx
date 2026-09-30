@@ -134,7 +134,7 @@ function Index() {
         }
         // Keep changing opacity off the long journey container: inheriting a
         // scroll-driven variable there restyles every scene on every frame.
-        if (!storySettled || story < 1 || journeyTop > -viewport) {
+        if (!storySettled || story < 1) {
           firstStage?.style.setProperty("--story-opacity", String(story));
           journeyRoad?.style.setProperty("--story-opacity", String(story));
         }
