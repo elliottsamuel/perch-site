@@ -209,22 +209,19 @@
 .intro-dim { opacity: var(--intro-dim, 0); }
 .evidence-scroll { height: 185svh; min-height: 1050px; view-timeline-name: --evidence; view-timeline-axis: block; }
 .evidence-card { animation: evidence-glide linear both; animation-timeline: --evidence; animation-range: entry 0% exit 100%; }
-.evidence-frame { animation: evidence-out linear both; animation-timeline: --evidence; animation-range: entry 0% exit 100%; }
+.evidence-frame { opacity: var(--evidence-opacity, 1); }
 .platform-scroll { height: 180svh; min-height: 1050px; view-timeline-name: --platform; view-timeline-axis: block; }
 .opening-green { opacity: var(--green-opacity, 0); }
 .platform-frame { opacity: var(--statement-opacity, 0); }
-.platform-link { pointer-events: var(--statement-links, none); }
+.platform-link { opacity: var(--callout-opacity, 0); pointer-events: var(--statement-links, none); }
 .platform-card { animation: platform-settle linear both; animation-timeline: --platform; animation-range: entry 0% exit 100%; }
 .journey-entrance { opacity: var(--story-opacity, 0); }
+.closing-chapter { min-height: 155svh; }
 @keyframes evidence-glide {
   0%, 28% { transform: translateY(10svh); opacity: 0; }
   40% { transform: translateY(0); opacity: 1; }
   68% { transform: translateY(0); opacity: 1; }
   100% { transform: translateY(-10svh); opacity: 1; }
-}
-@keyframes evidence-out {
-  0%, 76% { opacity: 1; }
-  92%, 100% { opacity: 0; }
 }
 @keyframes platform-settle {
   0%, 26% { transform: translateY(8svh); }
@@ -431,7 +428,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .evidence-card, .evidence-frame, .platform-card { animation: none; transform: none; }
+  .evidence-card, .platform-card { animation: none; transform: none; }
   .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .sequence-poster, .sequence-scan-road, .sequence-scan, .sequence-scan-photo, .sequence-scan-caption { animation: none; }
   .arrival-scene .poster-stage { animation: none; opacity: 1; }
   .journey-road { background-position: center center; }

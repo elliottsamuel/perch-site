@@ -69,3 +69,6 @@
 - [x] Restore the original light research presentation and fade its background into deep sage.
 - [x] Center a square white Perch statement with a simple downward callout; fade the story in over it.
 - [x] Verify the opening sequence and link on phone and desktop.
+- [x] Replace research statements and fade their light background away before its edge moves.
+- [x] Refine the square statement and delayed two-line callout.
+- [x] Briefly pin Where we are and Who we are; verify both viewport sizes.
