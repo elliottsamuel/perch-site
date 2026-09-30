@@ -254,22 +254,22 @@
   to { transform: scale(1.2) translateY(-7%); }
 }
 @keyframes road-perch-fade {
-  0%, 5% { opacity: 0; }
-  14%, 65% { opacity: 1; }
-  74%, 100% { opacity: 0; }
+  0%, 15% { opacity: 0; }
+  30%, 65% { opacity: 1; }
+  78%, 100% { opacity: 0; }
 }
 @keyframes road-guilt-fade {
-  0%, 40% { opacity: 0; }
-  49%, 53% { opacity: 1; }
-  61%, 100% { opacity: 0; }
+  0%, 15% { opacity: 0; }
+  35%, 58% { opacity: 1; }
+  79%, 100% { opacity: 0; }
 }
 @keyframes road-emotions-fade {
-  0%, 40% { opacity: 0; }
-  50%, 100% { opacity: 1; }
+  0%, 15% { opacity: 0; }
+  38%, 100% { opacity: 1; }
 }
 @keyframes arrival-copy {
-  0%, 5% { opacity: 0; transform: translateY(2rem); }
-  14% { opacity: 1; transform: translateY(0); }
+  0%, 15% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(0); }
   75% { opacity: 1; transform: translateY(-4rem); }
   100% { opacity: 1; transform: translateY(-7rem); }
 }
