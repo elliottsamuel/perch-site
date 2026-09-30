@@ -45,3 +45,6 @@
 - [x] Smooth the repeating road join so its center markings do not bunch at the seam.
 - [x] Fade between the road and Perch, guilt, difficult scan, and emotions without incoming poster slides.
 - [x] Increase biography text size slightly and verify the transitions on phone and desktop.
+- [x] Sync the timeline and stress readings to visible artwork, not scene boundaries; remove the meter footer note.
+- [x] Remove the doubled road stripe and align poster-to-poster handoffs with the later scenes.
+- [x] Update scan and program wording, then verify on mobile and desktop.

@@ -14,19 +14,6 @@ export function Journey() {
   const roadRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset["idx"]));
-        });
-      },
-      { rootMargin: "-40% 0px -40% 0px", threshold: 0 },
-    );
-    sectionRefs.current.forEach((el) => { if (el) observer.observe(el); });
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const updateVisibility = () => {
       const first = sectionRefs.current[0];
       const last = sectionRefs.current[sectionRefs.current.length - 1];
@@ -42,9 +29,25 @@ export function Journey() {
       const emotionsRect = sectionRefs.current[9]?.getBoundingClientRect();
       // Keep the same road underneath the three fade handoffs, through the
       // point where the emotions poster has completely covered the frame.
-      const onRoad = firstRect.top < viewport && Boolean(emotionsRect && emotionsRect.top > -viewport * 0.5);
+      const arrivalRect = sectionRefs.current[6]?.getBoundingClientRect();
+      const guiltRect = sectionRefs.current[7]?.getBoundingClientRect();
+      // Once the Perch poster is opaque, keep the road out of its handoff to guilt.
+      // Restore it beneath the difficult scan after guilt has cleared the frame.
+      const betweenPosters = Boolean(arrivalRect && guiltRect && arrivalRect.top < -viewport * 0.2 && guiltRect.bottom > viewport * 0.5);
+      const onRoad = firstRect.top < viewport && Boolean(emotionsRect && emotionsRect.top > -viewport * 0.5) && !betweenPosters;
       setRoadVisible(onRoad);
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
+      // Each artwork begins its entrance at a known point in its view timeline.
+      // The dated marker waits for that entrance instead of following section edges.
+      let visibleIndex = 0;
+      sectionRefs.current.forEach((section, index) => {
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        const progress = (viewport - rect.top) / (rect.height + viewport);
+        const entrance = section.classList.contains("arrival-scene") ? 0.23 : section.classList.contains("poster-scene") ? 0.32 : 0.25;
+        if (progress >= entrance) visibleIndex = index;
+      });
+      setActive(visibleIndex);
     };
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
@@ -135,7 +138,6 @@ export function Journey() {
       <Meters
         momentValue={current.moment}
         baselineValue={current.baseline}
-        {...(current.callout ? { callout: current.callout } : {})}
         visible={meterVisible}
       />
 

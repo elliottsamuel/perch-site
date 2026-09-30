@@ -66,21 +66,21 @@ export const moments: Moment[] = [
   },
   {
     id: "guilt", date: "OCT 01, 2025", day: 182, title: "Releasing Guilt",
-    line: "The first Perch program gives her space to release the guilt she hadn’t realized she was carrying.",
+    line: "The first Perch program gives Mom space to release the guilt she hadn’t realized she was carrying.",
     moment: 6, baseline: 6.2, image: guilt, imageAlt: "A mother takes a relieved breath by an open window",
     callout: "Baseline turning for the first time", color: true, presentation: "poster", eyebrow: "The first Perch program",
   },
   {
     id: "difficult-scan", date: "DEC 12, 2025", day: 254, title: "A difficult scan result",
-    line: "The news they had been bracing for.", moment: 9.5, baseline: 6.5,
+    line: "The news they were afraid to receive.", moment: 9.5, baseline: 6.5,
     image: testing, imageAlt: "A parent and child holding hands",
     callout: "Baseline holding steadier", color: true,
   },
   {
     id: "emotions", date: "JAN 21, 2026", day: 294, title: "Navigating Difficult Emotions",
-    line: "Months of anxiety and worry finally had somewhere to go.",
+    line: "Months of anxiety and worry finally have somewhere to go.",
     moment: 5.5, baseline: 5.2, image: emotions, imageAlt: "A mother takes a peaceful walk outside the hospital",
-    callout: "Baseline below its previous low", color: true, presentation: "poster",
+    callout: "Baseline below its previous low", color: true, presentation: "poster", eyebrow: "The second Perch program",
   },
   {
     id: "games", date: "MAR 05, 2026", day: 337, title: "Board games and books",
@@ -91,7 +91,7 @@ export const moments: Moment[] = [
   {
     id: "wellbeing", date: "MAY 14, 2026", day: 407, title: "General wellbeing",
     line: "Making space for the everyday parts of feeling better.", moment: 5, baseline: 3.4,
-    eyebrow: "A Perch program",
+    eyebrow: "The third Perch program",
     image: wellbeing, imageAlt: "A silhouette practicing yoga against a sunset", color: true, presentation: "poster",
   },
   {
