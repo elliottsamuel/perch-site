@@ -89,5 +89,5 @@
 - [x] Center the final invitation lockup and prioritize opening visuals before its scroll cue.
 - [x] Load later scenes in the background, signal readiness at the statement, and shorten its scroll hold.
 - [x] Verify opening and final frame on phone and desktop.
-- [ ] Remove the unnecessary opening wait and make the later loading cue quieter.
-- [ ] Check immediate scrolling while story images are delayed.
+- [x] Remove the unnecessary opening wait and make the later loading cue quieter.
+- [x] Check immediate scrolling while story images are delayed.
