@@ -102,3 +102,4 @@
 - [x] Restore original snapshot vertical travel, retain sideways fades, and rename Day 488 to Discharge.
 - [x] Mirror each snapshot image and label entrance on exit, including the scan, without a long sideways sweep.
 - [x] Replace the Releasing Guilt and Navigating Difficult Emotions imagery with more grounded caregiver moments.
+- [x] Soften both program images to calm, emotionally present caregiver moments and shift all story labels slightly left.

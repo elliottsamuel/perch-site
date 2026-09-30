@@ -490,7 +490,7 @@
   .guilt .poster-image { object-position: 40% center; }
   .emotions .poster-image { object-position: 70% center; }
   .wellbeing .poster-image { object-position: 84% center; }
-  .poster-copy { max-width: calc(100% - 5.75rem); }
+  .poster-copy { max-width: calc(100% - 3.5rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
