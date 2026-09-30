@@ -9,7 +9,7 @@ import { ArrowDown } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    links: moments.filter((m) => ["perch-arrives", "games"].includes(m.id)).map((m) => ({ rel: "preload", as: "image", href: m.image })),
+    links: moments.map((m) => ({ rel: "preload", as: "image", href: m.image })),
     meta: [
       { title: "Perch — Supporting the emotional journey of healing" },
       {
@@ -103,7 +103,7 @@ function Index() {
                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy, K., et al. (2022). Caregiver Engagement Enhances Outcomes Among Randomized Control Trials of Transitional Care Interventions. Medical Care.</p>
                </div>
              </div>
-              <p className="mt-20 border-t border-border pt-12 font-serif text-3xl leading-snug text-ink md:mt-28 md:pt-16 md:text-5xl"><span className="text-gold">Perch</span> is a new platform dedicated to helping caretakers navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
+               <p className="mt-20 border-t border-border pt-12 font-serif text-3xl leading-snug text-ink md:mt-28 md:pt-16 md:text-5xl"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-sage">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
           </div>
         </section>
 

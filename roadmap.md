@@ -26,3 +26,7 @@
 - [x] Keep snapshots in the side margins until they reach the lower quarter, then center, drift upward, and leave near the upper quarter.
 - [x] Remove the moving scan background and duplicate emotions image during the guilt handoff.
 - [x] Repeat the large Perch logo and tagline at the bottom, and verify both viewport sizes.
+- [ ] Darken the fixed opening without an incoming panel; quicken snapshot convergence and fade near the upper quarter.
+- [ ] Show Day 1, preload scene imagery, and give surgery its own photograph.
+- [ ] Fade Perch into place; keep guilt and emotions text anchored during the dark scan handoff; highlight caretakers.
+- [ ] Verify the transitions on phone and desktop.

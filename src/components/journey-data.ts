@@ -2,6 +2,7 @@ import diagnosis from "@/assets/journey-diagnosis.jpg";
 import testing from "@/assets/journey-testing.jpg";
 import hospital from "@/assets/journey-hospital.jpg";
 import waiting from "@/assets/journey-waiting.jpg";
+import surgery from "@/assets/journey-surgery.jpg";
 import perch from "@/assets/journey-perch.jpg";
 import home from "@/assets/journey-home.jpg";
 import guilt from "@/assets/journey-guilt-relief.jpg";
@@ -50,7 +51,7 @@ export const moments: Moment[] = [
   {
     id: "surgery", date: "MAY 12, 2025", day: 40, title: "Surgery",
     line: "Hours in a waiting room that will not end.", moment: 10, baseline: 7.6,
-    image: waiting, imageAlt: "An empty hospital waiting room in afternoon light",
+    image: surgery, imageAlt: "A parent holding a child's toy outside an operating room",
   },
   {
     id: "treatment", date: "JUL 09, 2025", day: 98, title: "The long middle",
