@@ -206,7 +206,7 @@
 .difficult-scan { z-index: 2; background: transparent; }
 .journey-scene { view-timeline-name: --scene; view-timeline-axis: block; }
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; }
-.snapshot-scene + .snapshot-scene { margin-top: -160svh; }
+.snapshot-scene + .snapshot-scene { margin-top: -105svh; }
 .poster-scene { height: 150svh; min-height: 850px; }
 .arrival-scene { height: 165svh; min-height: 950px; background: var(--sage) !important; }
 .poster-stage { isolation: isolate; }
