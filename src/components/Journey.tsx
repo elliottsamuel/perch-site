@@ -63,7 +63,7 @@ export function Journey() {
       <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
         <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
       </div>
-      {m.eyebrow && <p className="mb-3 font-sans text-xs uppercase text-gold">{m.eyebrow}</p>}
+      {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
       <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
       <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
       {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
@@ -88,7 +88,7 @@ export function Journey() {
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
                 <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
              </div>
-              {m.eyebrow && <p className="mb-3 font-sans text-xs uppercase text-gold">{m.eyebrow}</p>}
+              {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
               <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
               {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
@@ -121,16 +121,15 @@ export function Journey() {
       <span ref={(el) => { sectionRefs.current[7] = el; }} className="sequence-marker marker-guilt" aria-hidden="true" />
       <span ref={(el) => { sectionRefs.current[8] = el; }} className="sequence-marker marker-scan" aria-hidden="true" />
       <span ref={(el) => { sectionRefs.current[9] = el; }} className="sequence-marker marker-emotions" aria-hidden="true" />
-      <div className="sequence-stage sticky top-0 h-svh min-h-[600px] overflow-hidden bg-ink">
-        <div className="sequence-road absolute inset-0" style={{ backgroundImage: `url(${road})` }} />
+      <div className="sequence-stage sticky top-0 h-svh min-h-[600px] overflow-hidden">
 
-        <div className="sequence-poster sequence-emotions absolute inset-0 flex items-end overflow-hidden">
+        <div className="sequence-poster sequence-emotions emotions absolute inset-0 flex items-end overflow-hidden">
           <img src={emotions.image} alt={emotions.imageAlt} width={1536} height={1024} loading="eager" className="poster-image absolute inset-0 h-full w-full object-cover" />
           <div className="poster-shade absolute inset-0" />
           {posterCopy(emotions)}
         </div>
 
-        <div className="sequence-poster sequence-guilt absolute inset-0 flex items-end overflow-hidden">
+        <div className="sequence-poster sequence-guilt guilt absolute inset-0 flex items-end overflow-hidden">
           <img src={guilt.image} alt={guilt.imageAlt} width={1536} height={1024} loading="eager" className="poster-image absolute inset-0 h-full w-full object-cover" />
           <div className="poster-shade absolute inset-0" />
           {posterCopy(guilt)}
@@ -142,7 +141,6 @@ export function Journey() {
           {posterCopy(arrival)}
         </div>
 
-        <div className="sequence-scan-road absolute inset-0" style={{ backgroundImage: `url(${road})` }} />
         <div className="sequence-scan absolute inset-0">
           <div className="sequence-scan-photo absolute left-[12%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-2xl md:left-[12%] md:w-[76%] md:p-3 md:pb-11">
             <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="eager" className="h-full w-full object-cover" /></div>
