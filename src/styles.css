@@ -212,7 +212,7 @@
 .evidence-card { animation: evidence-glide linear both; animation-timeline: --evidence; animation-range: entry 0% exit 100%; }
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
 .evidence-card { position: relative; opacity: var(--quote-opacity, 0); }
-.platform-scroll { height: 145svh; view-timeline-name: --platform; view-timeline-axis: block; }
+.platform-scroll { height: 100svh; view-timeline-name: --platform; view-timeline-axis: block; }
 .opening-base { opacity: var(--opening-base-opacity, 0); }
 .opening-green { opacity: var(--green-opacity, 0); }
 .platform-frame { opacity: var(--statement-opacity, 0); }
