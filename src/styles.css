@@ -206,18 +206,17 @@
 .difficult-scan { z-index: 2; background: transparent; }
 .journey-scene { view-timeline-name: --scene; view-timeline-axis: block; }
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; }
-.snapshot-scene + .snapshot-scene { margin-top: -68svh; }
+.snapshot-scene + .snapshot-scene { margin-top: -90svh; }
 .poster-scene { height: 150svh; min-height: 850px; }
-.arrival-scene { height: 225svh; min-height: 1350px; background: transparent !important; z-index: 3; }
+.arrival-scene { height: 260svh; min-height: 1560px; background: transparent !important; z-index: 3; }
 .snapshot-scene + .arrival-scene { margin-top: -90svh; }
 .arrival-scene .poster-image { animation-name: arrival-fade; }
-.arrival-scene .poster-stage { animation: arrival-out linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .arrival-scene .poster-copy { animation-name: arrival-copy; }
 .poster-stage { isolation: isolate; }
 .poster-image { animation: poster-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
 .poster-copy { animation: poster-reveal linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
-.handoff-chapter { view-timeline-name: --handoff; view-timeline-axis: block; margin-top: -90svh; }
+.handoff-chapter { view-timeline-name: --handoff; view-timeline-axis: block; }
 .handoff-chapter .journey-scene { background: transparent; }
 .handoff-backdrop { z-index: 1; margin-bottom: -100svh; }
 .handoff-chapter .journey-scene { z-index: 2; }
@@ -242,12 +241,11 @@
   from { transform: scale(1.12) translateY(5%); }
   to { transform: scale(1.2) translateY(-7%); }
 }
-@keyframes arrival-fade { 0%, 31% { opacity: 0; } 43%, 100% { opacity: 1; } }
-@keyframes arrival-out { 0%, 55% { opacity: 1; } 69%, 100% { opacity: 0; } }
+@keyframes arrival-fade { 0%, 24% { opacity: 0; } 34%, 100% { opacity: 1; } }
 @keyframes arrival-copy {
-  0%, 31% { opacity: 0; transform: translateY(0); }
-  43% { opacity: 1; transform: translateY(0); }
-  69% { opacity: 1; transform: translateY(-3rem); }
+  0%, 24% { opacity: 0; transform: translateY(0); }
+  34% { opacity: 1; transform: translateY(0); }
+  72% { opacity: 1; transform: translateY(-3rem); }
   100% { opacity: 1; transform: translateY(-7rem); }
 }
 @keyframes poster-reveal {
