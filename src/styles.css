@@ -208,7 +208,7 @@
 .poster-stage { isolation: isolate; }
 .poster-image { animation: poster-drift linear both; animation-timeline: view(); animation-range: cover; }
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
-.poster-copy { animation: poster-reveal linear both; animation-timeline: view(); animation-range: cover; }
+.poster-active .poster-copy { animation: poster-reveal 1.1s ease-out both; }
 .poster-card { max-width: 570px; }
 .scene-photo {
   transform: rotate(-3deg);
@@ -231,9 +231,8 @@
   to { transform: scale(1.17) translateY(-2%); }
 }
 @keyframes poster-reveal {
-  0%, 14% { opacity: 0; transform: translateY(3rem); }
-  38%, 82% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-2rem); }
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes photo-pass {
   0% { transform: translateY(7%) rotate(-6deg) scale(0.91); }
@@ -251,7 +250,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-frame, .scene-photo, .scene-caption, .poster-image, .poster-copy { animation: none; }
+  .intro-frame, .scene-photo, .scene-caption, .poster-image, .poster-active .poster-copy { animation: none; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }
 }

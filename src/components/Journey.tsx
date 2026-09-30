@@ -83,14 +83,14 @@ export function Journey() {
             key={m.id}
             data-idx={i}
             ref={(el) => { sectionRefs.current[i] = el; }}
-            className={`journey-scene relative isolate overflow-clip bg-ink ${poster ? "poster-scene" : "snapshot-scene"} ${m.id === "perch-arrives" ? "arrival-scene" : ""}`}
+            className={`journey-scene relative isolate overflow-clip bg-ink ${poster ? `poster-scene ${active === i ? "poster-active" : ""}` : "snapshot-scene"} ${m.id === "perch-arrives" ? "arrival-scene" : ""}`}
             aria-label={`${m.date}: ${m.title}`}
           >
             {poster ? (
               <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
                 <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
                 <div className="poster-shade absolute inset-0" />
-                <div className={`poster-copy relative z-10 mb-28 ml-20 mr-5 max-w-2xl text-card md:mb-24 md:ml-36 lg:ml-48 ${m.presentation === "card-poster" ? "poster-card border-l-2 border-gold bg-card/95 px-5 py-6 text-foreground shadow-xl backdrop-blur-sm md:px-9 md:py-9" : ""}`}>
+                <div className={`poster-copy relative z-10 mb-36 ml-20 mr-5 max-w-2xl text-card md:mb-24 md:ml-36 lg:ml-48 ${m.presentation === "card-poster" ? "poster-card border-l-2 border-gold bg-card/95 px-5 py-6 text-foreground shadow-xl backdrop-blur-sm md:px-9 md:py-9" : ""}`}>
                   <div className={`mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase ${m.presentation === "card-poster" ? "text-muted-foreground" : "text-card/90"}`}>
                     <span>Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
                   </div>
