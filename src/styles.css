@@ -247,13 +247,13 @@
   to { transform: translateY(-80%); }
 }
 
-.guilt .poster-image, .emotions .poster-image { object-position: 70% center; }
-.wellbeing .poster-image { object-position: 72% center; }
+.guilt .poster-image, .emotions .poster-image { object-position: 88% center; }
+.wellbeing .poster-image { object-position: 80% center; }
 .games .poster-card { animation-range: entry 0% exit 100%; }
 @media (max-width: 767px) {
-  .guilt .poster-image { object-position: 72% center; }
-  .emotions .poster-image { object-position: 74% center; }
-  .wellbeing .poster-image { object-position: 76% center; }
+  .guilt .poster-image { object-position: 94% center; }
+  .emotions .poster-image { object-position: 92% center; }
+  .wellbeing .poster-image { object-position: 84% center; }
   .poster-copy { max-width: calc(100% - 5.75rem); }
 }
 
