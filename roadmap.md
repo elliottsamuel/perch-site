@@ -101,3 +101,4 @@
 - [x] Remove the left journey timeline and labels, bring snapshots left, soften their inward entrances with opacity, and fade the skip badge as Perch appears.
 - [x] Restore original snapshot vertical travel, retain sideways fades, and rename Day 488 to Discharge.
 - [x] Mirror each snapshot image and label entrance on exit, including the scan, without a long sideways sweep.
+- [x] Replace the Releasing Guilt and Navigating Difficult Emotions imagery with more grounded caregiver moments.
