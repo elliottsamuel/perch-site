@@ -45,11 +45,14 @@ export function Journey() {
         let arrived = false;
         if (index === 6) arrived = shown(seq?.querySelector(".sequence-arrival"));
         else if (index === 7) arrived = shown(seq?.querySelector(".sequence-guilt"));
-        else if (index === 8) arrived = centered(seq?.querySelector(".sequence-scan-photo")) && Number(getComputedStyle(seq!.querySelector(".sequence-scan")!).opacity) > 0.5;
+        else if (index === 8) { const scanEl = seq?.querySelector(".sequence-scan"); arrived = centered(seq?.querySelector(".sequence-scan-photo")) && !!scanEl && Number(getComputedStyle(scanEl).opacity) > 0.5; }
         else if (index === 9) arrived = shown(seq?.querySelector(".sequence-emotions"));
-        else if (section.classList.contains("snapshot-scene")) arrived = centered(section.querySelector(".scene-photo"));
+        else if (section.classList.contains("snapshot-scene")) {
+          const r = section.getBoundingClientRect();
+          arrived = centered(section.querySelector(".scene-photo")) || (viewport - r.top) / (r.height + viewport) > 0.5;
+        }
         else arrived = shown(section.querySelector(".poster-stage"));
-        if (arrived || (index > visibleIndex && index <= 9 && index >= 6 && false)) visibleIndex = index;
+        if (arrived) visibleIndex = index;
       });
       setActive(visibleIndex);
     };
