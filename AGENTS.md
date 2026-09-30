@@ -16,4 +16,4 @@
 - Keep the closing Where we are and Who we are content in sticky full-height chapters so each pauses briefly during scrolling without changing the journey choreography.
 - Keep the final call invitation in its own sticky full-height chapter after the bios, with the phone number as its primary focal point, so the ending slides over the bios and rests in place.
 - Preload only opening-critical images in the index head, then load remaining journey imagery in small background batches without gating the opening scroll; this preserves bandwidth and keeps the introduction immediately usable.
-- Drive the opening quotes and intro dim with the evidence view timeline, and fade only the first story scene and road rather than the whole journey; this keeps first-swipe content visible before hydration and avoids full-story repaints.
+- Move the opening quotes and statement card with native sticky scrolling and run its fades on the root scroll timeline (script only as fallback); scripted scroll transforms lag the finger on phones and caused the choppiness.
