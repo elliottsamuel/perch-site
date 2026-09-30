@@ -52,7 +52,7 @@ export function Journey() {
           // switch as the artwork starts moving inward, then clear them early.
           const r = seq?.getBoundingClientRect();
           const progress = r ? (viewport - r.top) / (r.height + viewport) : 0;
-          const threshold = [0.19, 0.41, 0.55, 0.72][index - 6];
+          const threshold = [0.19, 0.41, 0.55, 0.68][index - 6];
           arrived = threshold !== undefined && progress >= threshold;
         }
         else if (section.classList.contains("snapshot-scene")) {
@@ -201,7 +201,7 @@ export function Journey() {
               size="icon"
               className={`relative z-10 grid h-5 w-5 place-items-center rounded-full p-0 transition-transform duration-300 hover:scale-125 hover:bg-transparent ${i === active ? "scale-125" : ""}`}
             >
-               <span className={`block rounded-full transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 bg-gold/75" : "h-2 w-2 bg-sage/45"}`} />
+               <span className={`block rounded-full transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 timeline-dot-past" : "h-2 w-2 timeline-dot-future"}`} />
                {i === active && !m.presentation && <span className="absolute left-6 whitespace-nowrap bg-sage px-1.5 py-1 font-sans text-[0.6rem] font-medium text-card md:left-9">{m.date}</span>}
             </Button>
           ))}

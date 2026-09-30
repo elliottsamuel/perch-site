@@ -199,6 +199,8 @@
 }
 
 .intro-scroll { z-index: 0; }
+.timeline-dot-future { background: color-mix(in oklab, var(--sage) 45%, var(--background)); }
+.timeline-dot-past { background: color-mix(in oklab, var(--gold) 75%, var(--background)); }
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
 .intro-dim { opacity: var(--intro-dim, 0); }
 .journey-road {
