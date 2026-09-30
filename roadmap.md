@@ -79,5 +79,5 @@
 - [x] Overlap the quotes’ exit, sage fade, and statement rise; bring in the callout quickly and enter the story on the next swipe.
 - [x] Verify the revised sequence on phone and desktop.
 - [x] 81. Opening resequence: intro dims, slower quote fade, short hold, quotes exit before box rises with sage; story fades in over statement (fix pop); refine second quote wording
-- [ ] Replace platform with company, overlap the quotes' exit with the sage and statement entrance, make the callout white, and lift the statement as the story fades in.
-- [ ] Verify the opening handoff on phone and desktop.
+- [x] Replace platform with company, overlap the quotes' exit with the sage and statement entrance, make the callout white, and lift the statement as the story fades in.
+- [x] Verify the opening handoff on phone and desktop.
