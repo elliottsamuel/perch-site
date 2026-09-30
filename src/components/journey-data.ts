@@ -22,7 +22,7 @@ export type Moment = {
   callout?: string;
   phone?: boolean;
   color?: boolean;
-  presentation?: "poster" | "card-poster";
+  presentation?: "poster";
   eyebrow?: string;
 };
 
@@ -85,7 +85,7 @@ export const moments: Moment[] = [
     id: "games", date: "MAR 05, 2026", day: 337, title: "Board games and books",
     line: "With the generous support of a hospital donor, the family receives board games and books designed to bring them closer. Long hours together fill with more laughter.",
     moment: 4, baseline: 3.6, image: games, imageAlt: "A family laughing over a board game in a hospital room",
-    callout: "Baseline at its lowest yet", color: true, presentation: "card-poster",
+    callout: "Baseline at its lowest yet", color: true, presentation: "poster",
   },
   {
     id: "wellbeing", date: "MAY 14, 2026", day: 407, title: "General wellbeing",
