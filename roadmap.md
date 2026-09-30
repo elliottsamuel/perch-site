@@ -56,4 +56,4 @@
 - [x] Verify date and meter changes on phone and desktop.
 57. - [x] Shorten the long-middle secondary copy and ensure the Perch number is directly callable.
 58. - [x] Trigger the difficult-scan date and stress readings as its graphic comes into frame, without changing transitions.
-59. - [ ] Verify the scan timing and phone link on phone and desktop.
+59. - [x] Verify the scan timing and phone link on phone and desktop.
