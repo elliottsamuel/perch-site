@@ -83,4 +83,4 @@
 - [x] Verify the opening handoff on phone and desktop.
 - [x] Shorten the first study quote and slightly reduce biography body text.
 - [x] Replace the old contact area and oversized footer with a pinned, full-screen call invitation led by the Perch phone number.
-- [ ] Verify the final frame and callable number on phone and desktop.
+- [x] Verify the final frame and callable number on phone and desktop.
