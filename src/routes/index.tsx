@@ -66,13 +66,13 @@ function Index() {
          const evidenceBottom = evidenceRef.current?.getBoundingClientRect().bottom ?? viewport * 2;
          const platformTop = platformRef.current?.getBoundingClientRect().top ?? viewport * 2;
          const journeyTop = journeyRef.current?.getBoundingClientRect().top ?? viewport * 2;
-          const green = clamp((viewport * 1.5 - evidenceBottom) / (viewport * 0.48));
-         const statement = clamp((viewport * 0.8 - platformTop) / (viewport * 0.65));
+         const handoff = clamp((viewport * 1.12 - evidenceBottom) / (viewport * 0.7));
          const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
           const callout = clamp((-platformTop - viewport * 0.15) / (viewport * 0.2));
-          evidenceRef.current?.style.setProperty("--evidence-opacity", String(1 - green));
-         openingRef.current?.style.setProperty("--green-opacity", String(green * (1 - story)));
-         platformRef.current?.style.setProperty("--statement-opacity", String(statement * (1 - story)));
+          evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - handoff));
+         openingRef.current?.style.setProperty("--green-opacity", String(handoff * (1 - story)));
+         platformRef.current?.style.setProperty("--statement-opacity", String(1 - story));
+         platformRef.current?.style.setProperty("--statement-rise", `${(1 - handoff) * 110}svh`);
           platformRef.current?.style.setProperty("--callout-opacity", String(callout * (1 - story)));
           platformRef.current?.style.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
          journeyRef.current?.style.setProperty("--story-opacity", String(story));
@@ -109,10 +109,10 @@ function Index() {
 
         {/* Evidence */}
           <section id="evidence" ref={evidenceRef} className="evidence-scroll relative z-10">
-            <div className="evidence-frame sticky top-0 flex h-svh items-center justify-center bg-card px-8 py-8 md:px-24 md:py-12">
+            <div className="evidence-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
               <div className="evidence-card mx-auto flex max-h-full w-full max-w-4xl flex-col justify-center gap-14 overflow-y-auto text-foreground md:gap-20">
                <div>
-                   <p className="font-serif text-2xl leading-snug md:text-4xl">When parents of children with cancer struggle emotionally, their children's quality of life suffers too. (1,646 parents, 14 studies)</p>
+                   <p className="font-serif text-2xl leading-snug md:text-4xl">Across 14 studies of 1,646 parents of children with cancer, when parents struggled emotionally, their children’s quality of life suffered too.</p>
                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
                </div>
                 <div>
