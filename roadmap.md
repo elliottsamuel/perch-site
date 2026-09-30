@@ -48,6 +48,6 @@
 - [x] Sync the timeline and stress readings to visible artwork, not scene boundaries; remove the meter footer note.
 - [x] Remove the doubled road stripe and align poster-to-poster handoffs with the later scenes.
 - [x] Update scan and program wording, then verify on mobile and desktop.
-51. - [ ] Fade the road away only after Perch Arrives is fixed in place.
-52. - [ ] Let Releasing Guilt push Perch upward, then hold Guilt while the road returns over it for the scan.
-53. - [ ] Fade the road away to reveal Navigating Difficult Emotions already in place; update scan copy and verify both sizes.
+51. - [x] Fade the road away only after Perch Arrives is fixed in place.
+52. - [x] Let Releasing Guilt push Perch upward, then hold Guilt while the road returns over it for the scan.
+53. - [x] Fade the road away to reveal Navigating Difficult Emotions already in place; update scan copy and verify both sizes.
