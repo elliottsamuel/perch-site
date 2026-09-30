@@ -199,10 +199,17 @@
   text-shadow: 0 1px 5px var(--ink);
 }
 
+.intro-scroll { view-timeline-name: --intro; }
+.intro-frame { animation: intro-dim linear both; animation-timeline: --intro; animation-range: contain 0% contain 100%; }
 .journey-scene:nth-of-type(even) { background: var(--foreground); }
 .journey-scene:nth-of-type(odd) { background: color-mix(in oklab, var(--ink) 88%, var(--sage)); }
-.arrival-scene { background: var(--sage) !important; min-height: 170svh; }
-.arrival-scene .scene-stage { position: sticky; top: 0; min-height: 100svh; }
+.poster-scene { height: 155svh; min-height: 950px; }
+.arrival-scene { height: 180svh; min-height: 1080px; background: var(--sage) !important; }
+.poster-stage { isolation: isolate; }
+.poster-image { animation: poster-drift linear both; animation-timeline: view(); animation-range: cover; }
+.poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
+.poster-copy { animation: poster-reveal linear both; animation-timeline: view(); animation-range: cover; }
+.poster-card { max-width: 570px; }
 .scene-photo {
   transform: rotate(-3deg);
   animation: photo-pass linear both;
@@ -215,33 +222,36 @@
   animation-timeline: view();
   animation-range: cover;
 }
-.arrival-active .scene-photo {
-  animation: arrival-breathe 4s ease-in-out infinite alternate;
+@keyframes intro-dim {
+  0%, 35% { filter: brightness(1); }
+  100% { filter: brightness(0); }
 }
-.arrival-active .scene-caption { animation: arrival-reveal 1.2s ease-out both; }
+@keyframes poster-drift {
+  from { transform: scale(1.09) translateY(2%); }
+  to { transform: scale(1.17) translateY(-2%); }
+}
+@keyframes poster-reveal {
+  0%, 14% { opacity: 0; transform: translateY(3rem); }
+  38%, 82% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-2rem); }
+}
 @keyframes photo-pass {
-  from { transform: translateY(6%) rotate(-7deg) scale(0.96); }
-  to { transform: translateY(-6%) rotate(2deg) scale(1.02); }
+  0% { transform: translateY(7%) rotate(-6deg) scale(0.91); }
+  50% { transform: translateY(0) rotate(-2deg) scale(1.035); }
+  100% { transform: translateY(-7%) rotate(2deg) scale(0.92); }
 }
 @keyframes photo-pass-reverse {
-  from { transform: translateY(6%) rotate(7deg) scale(0.96); }
-  to { transform: translateY(-6%) rotate(-2deg) scale(1.02); }
+  0% { transform: translateY(7%) rotate(6deg) scale(0.91); }
+  50% { transform: translateY(0) rotate(2deg) scale(1.035); }
+  100% { transform: translateY(-7%) rotate(-2deg) scale(0.92); }
 }
 @keyframes caption-pass {
-  from { transform: translateY(3%); }
-  to { transform: translateY(-3%); }
-}
-@keyframes arrival-breathe {
-  from { transform: translateY(0) rotate(-2deg) scale(0.98); }
-  to { transform: translateY(-1.5%) rotate(1deg) scale(1.025); }
-}
-@keyframes arrival-reveal {
-  from { opacity: 0; transform: translateY(2rem); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(9%); }
+  to { transform: translateY(-9%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-photo, .scene-caption, .arrival-active .scene-photo, .arrival-active .scene-caption { animation: none; }
+  .intro-frame, .scene-photo, .scene-caption, .poster-image, .poster-copy { animation: none; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }
 }
