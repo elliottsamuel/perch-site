@@ -166,7 +166,7 @@ function Index() {
                </div>
              </div>
             </div>
-            <div className="evidence-second relative h-[170svh]">
+            <div className="evidence-second relative z-10 -mt-[100svh] h-[270svh]">
              <div className="evidence-frame evidence-second-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
                    <p className="font-serif text-2xl leading-snug md:text-4xl">Across 54 trials, preparing and supporting caregivers was what made the difference in keeping patients out of the hospital after discharge.</p>
@@ -174,7 +174,6 @@ function Index() {
                </div>
              </div>
             </div>
-           </div>
          </section>
 
           <div ref={openingRef} className="opening-overlay pointer-events-none fixed inset-0 z-10" aria-hidden="true">
