@@ -65,9 +65,9 @@ export const moments: Moment[] = [
   },
   {
     id: "guilt", date: "OCT 01, 2025", day: 182, title: "Releasing Guilt",
-    line: "The first Sadari program gives her space to release the guilt she hadn’t realized she was carrying.",
+    line: "The first Perch program gives her space to release the guilt she hadn’t realized she was carrying.",
     moment: 6, baseline: 6.2, image: guilt, imageAlt: "A mother takes a relieved breath by an open window",
-    callout: "Baseline turning for the first time", color: true, presentation: "poster", eyebrow: "The first Sadari program",
+    callout: "Baseline turning for the first time", color: true, presentation: "poster", eyebrow: "The first Perch program",
   },
   {
     id: "difficult-scan", date: "DEC 12, 2025", day: 254, title: "A difficult scan result",
@@ -90,7 +90,7 @@ export const moments: Moment[] = [
   {
     id: "wellbeing", date: "MAY 14, 2026", day: 407, title: "General wellbeing",
     line: "Making space for the everyday parts of feeling better.", moment: 5, baseline: 3.4,
-    eyebrow: "The Sadari program",
+    eyebrow: "A Perch program",
     image: wellbeing, imageAlt: "A silhouette practicing yoga against a sunset", color: true, presentation: "poster",
   },
   {

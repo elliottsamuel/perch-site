@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Journey } from "@/components/Journey";
+import { moments } from "@/components/journey-data";
 import logo from "@/assets/perch-logo.png.asset.json";
 import christina from "@/assets/christina.jpg.asset.json";
 import elliott from "@/assets/elliott.jpg.asset.json";
@@ -8,6 +9,7 @@ import { ArrowDown } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: moments.filter((m) => ["perch-arrives", "games"].includes(m.id)).map((m) => ({ rel: "preload", as: "image", href: m.image })),
     meta: [
       { title: "Perch — Supporting the emotional journey of healing" },
       {
@@ -101,7 +103,7 @@ function Index() {
                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy, K., et al. (2022). Caregiver Engagement Enhances Outcomes Among Randomized Control Trials of Transitional Care Interventions. Medical Care.</p>
                </div>
              </div>
-              <p className="mt-20 border-t border-border pt-12 font-serif text-3xl leading-snug text-ink md:mt-28 md:pt-16 md:text-5xl"><span className="text-gold">Perch</span> is a new platform dedicated to helping caretakers navigate the emotional journey of caring for a loved one.</p>
+              <p className="mt-20 border-t border-border pt-12 font-serif text-3xl leading-snug text-ink md:mt-28 md:pt-16 md:text-5xl"><span className="text-gold">Perch</span> is a new platform dedicated to helping caretakers <span className="text-sage">navigate the emotional journey</span> of caring for a loved one.</p>
           </div>
         </section>
 
@@ -152,7 +154,7 @@ function Index() {
       </main>
 
        <footer className="relative z-10 flex flex-col items-center gap-4 bg-background px-8 py-16">
-        <img src={logo.url} alt="Perch" className="h-5 w-auto opacity-80" />
+        <img src={logo.url} alt="Perch" className="h-auto w-40 opacity-80 md:w-52" />
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Perch
         </p>
