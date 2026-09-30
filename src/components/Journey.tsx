@@ -8,6 +8,8 @@ export function Journey() {
   const [active, setActive] = useState(0);
   const [inJourney, setInJourney] = useState(false);
   const [meterVisible, setMeterVisible] = useState(false);
+  const [skipDimmed, setSkipDimmed] = useState(false);
+  const skipStart = useRef<number | null>(null);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const roadRef = useRef<HTMLDivElement | null>(null);
@@ -22,6 +24,8 @@ export function Journey() {
       const lastRect = last.getBoundingClientRect();
       const activeJourney = firstRect.top <= viewport * 0.55 && lastRect.bottom > viewport * 0.45;
       setInJourney(activeJourney);
+      if (activeJourney && skipStart.current === null) skipStart.current = window.scrollY;
+      if (skipStart.current !== null && window.scrollY - skipStart.current > viewport * 1.5) setSkipDimmed(true);
       // The diagnosis lockup reaches its central position at 37% of its view timeline.
       const diagnosisProgress = (viewport - firstRect.top) / (firstRect.height + viewport);
       setMeterVisible(activeJourney && diagnosisProgress >= 0.37);
@@ -182,7 +186,7 @@ export function Journey() {
        <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-[45%] z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <span className="timeline-endpoint">APR ’25</span>
         <div className="relative flex w-full flex-1 flex-col items-center justify-between py-4">
-          <div className="absolute inset-y-5 left-1/2 w-px -translate-x-1/2 bg-card/50" />
+          <div className="absolute inset-y-5 left-1/2 w-px -translate-x-1/2 bg-sage/35" />
           <div className="absolute left-1/2 top-5 w-px -translate-x-1/2 bg-gold transition-[height] duration-500" style={{ height: `calc((100% - 2.5rem) * ${active / (moments.length - 1)})` }} />
           {moments.map((m, i) => (
             <Button
@@ -197,8 +201,8 @@ export function Journey() {
               size="icon"
               className={`relative z-10 grid h-5 w-5 place-items-center rounded-full p-0 transition-transform duration-300 hover:scale-125 hover:bg-transparent ${i === active ? "scale-125" : ""}`}
             >
-               <span className={`block rounded-full transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 bg-gold/75" : "h-2 w-2 bg-card/70"}`} />
-               {i === active && !m.presentation && <span className="absolute left-6 whitespace-nowrap bg-ink/90 px-1.5 py-1 font-sans text-[0.6rem] font-medium text-card md:left-9">{m.date}</span>}
+               <span className={`block rounded-full transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 bg-gold/75" : "h-2 w-2 bg-sage/45"}`} />
+               {i === active && !m.presentation && <span className="absolute left-6 whitespace-nowrap bg-sage px-1.5 py-1 font-sans text-[0.6rem] font-medium text-card md:left-9">{m.date}</span>}
             </Button>
           ))}
         </div>
@@ -208,8 +212,8 @@ export function Journey() {
       <button
         type="button"
         onClick={() => document.getElementById("after-journey")?.scrollIntoView({ behavior: "auto", block: "start" })}
-        tabIndex={inJourney ? 0 : -1}
-        className={`fixed left-1/2 z-40 -translate-x-1/2 rounded-full border border-border bg-card/95 px-4 py-2 font-sans text-xs font-medium text-foreground shadow-soft backdrop-blur-md transition-all duration-500 md:bottom-6 ${meterVisible ? "bottom-[8.5rem]" : "bottom-5"} ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        tabIndex={inJourney && active < 6 ? 0 : -1}
+        className={`fixed left-1/2 z-40 -translate-x-1/2 rounded-full border border-border bg-card/95 px-4 py-2 font-sans text-xs font-medium text-foreground shadow-soft backdrop-blur-md transition-all duration-500 md:bottom-6 ${meterVisible ? "bottom-[7.25rem]" : "bottom-5"} ${inJourney && active < 6 ? (skipDimmed ? "opacity-40 hover:opacity-100" : "opacity-100") : "pointer-events-none opacity-0"}`}
       >
         Skip intro
       </button>
