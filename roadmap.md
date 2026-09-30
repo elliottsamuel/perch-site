@@ -72,3 +72,6 @@
 - [x] Replace research statements and fade their light background away before its edge moves.
 - [x] Refine the square statement and delayed two-line callout.
 - [x] Briefly pin Where we are and Who we are; verify both viewport sizes.
+- [x] Update the first research quote and make it appear by the time its light section reaches mid-screen.
+- [x] Hold the research quotes longer, then move them upward without a visible background edge while the lighter sage appears.
+- [x] Lift the statement box from below during the color transition, refine its text size, and verify phone and desktop.
