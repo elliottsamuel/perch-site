@@ -76,38 +76,51 @@ export function Journey() {
         visible={inJourney}
       />
 
-      {moments.map((m, i) => (
-        <section
-          key={m.id}
-          data-idx={i}
-          ref={(el) => { sectionRefs.current[i] = el; }}
-           className={`journey-scene relative isolate overflow-clip bg-ink ${m.id === "perch-arrives" ? `arrival-scene ${active === i ? "arrival-active" : ""}` : ""}`}
-          aria-label={`${m.date}: ${m.title}`}
-        >
-           <div className="scene-stage relative flex min-h-[112svh] flex-col justify-center gap-8 py-20 pl-20 pr-7 md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-center md:gap-12 md:pl-36 md:pr-16 lg:pl-48 lg:pr-24">
-             <div className="scene-caption relative z-10 order-2 w-full max-w-xl self-start border-l-2 border-gold bg-card px-5 py-6 text-foreground shadow-xl md:order-1 md:px-8 md:py-9">
-               <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
-                 {i > 0 && <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>}
-                 <span>{m.date}</span>
-               </div>
-               <h2 className="text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{m.title}</h2>
-               <p className="mt-5 max-w-lg text-sm leading-relaxed md:text-lg">{m.line}</p>
-               {m.phone && (
-                 <div className="mt-7 border-t border-border pt-6">
-                   <a href="tel:+18335673724" className="font-serif text-xl text-foreground underline decoration-gold underline-offset-8 md:text-3xl">(833) 56-PERCH</a>
-                   <p className="mt-3 text-xs text-muted-foreground">(833) 567-3724 — Try it. Call now.</p>
-                 </div>
-               )}
-             </div>
-             <div className="scene-photo relative order-1 w-full max-w-3xl justify-self-center bg-card p-2 pb-9 shadow-2xl md:order-2 md:p-3 md:pb-12">
-               <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
-                 <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
-               </div>
-               <span className="absolute bottom-3 right-4 font-serif text-xs text-muted-foreground md:bottom-4 md:text-sm">{m.date}</span>
-             </div>
-          </div>
-        </section>
-      ))}
+      {moments.map((m, i) => {
+        const poster = Boolean(m.presentation);
+        return (
+          <section
+            key={m.id}
+            data-idx={i}
+            ref={(el) => { sectionRefs.current[i] = el; }}
+            className={`journey-scene relative isolate overflow-clip bg-ink ${poster ? "poster-scene" : "snapshot-scene"} ${m.id === "perch-arrives" ? "arrival-scene" : ""}`}
+            aria-label={`${m.date}: ${m.title}`}
+          >
+            {poster ? (
+              <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
+                <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
+                <div className="poster-shade absolute inset-0" />
+                <div className={`poster-copy relative z-10 mb-28 ml-20 mr-5 max-w-2xl text-card md:mb-24 md:ml-36 lg:ml-48 ${m.presentation === "card-poster" ? "poster-card border-l-2 border-gold bg-card/95 px-5 py-6 text-foreground shadow-xl backdrop-blur-sm md:px-9 md:py-9" : ""}`}>
+                  <div className={`mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase ${m.presentation === "card-poster" ? "text-muted-foreground" : "text-card/90"}`}>
+                    <span>Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
+                  </div>
+                  {m.eyebrow && <p className={`mb-3 font-sans text-xs uppercase ${m.presentation === "card-poster" ? "text-sage" : "text-gold"}`}>{m.eyebrow}</p>}
+                  <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
+                  <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
+                  {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85">(833) 567-3724 — Try it. Call now.</p></div>}
+                </div>
+              </div>
+            ) : (
+              <div className="scene-stage relative flex min-h-[94svh] flex-col justify-center gap-5 py-12 pl-20 pr-5 md:grid md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] md:items-center md:gap-8 md:pl-36 md:pr-10 lg:pl-48 lg:pr-16">
+                <div className="scene-caption relative z-10 order-2 w-full max-w-xl self-start border-l-2 border-gold bg-card px-5 py-5 text-foreground shadow-xl md:order-1 md:-mr-12 md:px-8 md:py-8">
+                  <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
+                    {i > 0 && <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>}
+                    <span>{m.date}</span>
+                  </div>
+                  <h2 className="text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{m.title}</h2>
+                  <p className="mt-4 max-w-lg text-sm leading-relaxed md:text-lg">{m.line}</p>
+                </div>
+                <div className="scene-photo relative order-1 w-full max-w-5xl justify-self-center bg-card p-2 pb-8 shadow-2xl md:order-2 md:p-3 md:pb-11">
+                  <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
+                    <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
+                  </div>
+                  <span className="absolute bottom-2 right-4 font-serif text-xs text-muted-foreground md:bottom-4 md:text-sm">{m.date}</span>
+                </div>
+              </div>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }
