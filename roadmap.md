@@ -14,6 +14,6 @@
 14. - [x] Fix mobile poster framing, clickable phone number, Sadari spelling and program labels, and remission copy.
 15. - [x] Replace the evidence copy exactly with both statements, citations, and Perch statement.
 16. - [x] Verify mobile and desktop scroll, framing, and interactions.
-- [ ] Keep the Perch opening fixed behind a dark-brown fade into the first snapshot, without covering later content.
-- [ ] Rework snapshot motion as centered opposing slide-ins, subtle rotation, and quick exits; make the difficult scan bridge the two poster scenes.
-- [ ] Remove the board-games card treatment, refine the evidence emphasis and punctuation, and verify biography visibility.
+- [x] Keep the Perch opening fixed behind a dark-brown fade into the first snapshot, without covering later content.
+- [x] Rework snapshot motion as centered opposing slide-ins, subtle rotation, and quick exits; make the difficult scan bridge the two poster scenes.
+- [x] Remove the board-games card treatment, refine the evidence emphasis and punctuation, and verify biography visibility.

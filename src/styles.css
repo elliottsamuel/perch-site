@@ -255,8 +255,8 @@
 }
 .scan-before { animation: scan-before linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .scan-after { animation: scan-after linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
-@keyframes scan-before { 0%, 20% { opacity: .65; } 48%, 100% { opacity: 0; } }
-@keyframes scan-after { 0%, 48% { opacity: 0; } 80%, 100% { opacity: .65; } }
+@keyframes scan-before { 0%, 20% { opacity: .6; } 48%, 100% { opacity: 0; } }
+@keyframes scan-after { 0%, 48% { opacity: 0; } 80%, 100% { opacity: .6; } }
 
 .guilt .poster-image, .emotions .poster-image { object-position: 88% center; }
 .wellbeing .poster-image { object-position: 80% center; }

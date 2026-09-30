@@ -112,7 +112,6 @@ export function Journey() {
                    <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                      <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
                     </div>
-                   <span className="absolute bottom-2 right-4 font-serif text-xs text-muted-foreground md:bottom-4 md:text-sm">{m.date}</span>
                  </div>
                   <div className="scene-caption relative z-10 order-2 -mt-7 w-[96%] max-w-2xl self-center border-l-2 border-gold bg-card px-5 py-5 text-foreground shadow-xl md:-mt-24 md:w-[66%] md:px-9 md:py-9">
                   <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
