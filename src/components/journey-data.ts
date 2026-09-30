@@ -72,7 +72,7 @@ export const moments: Moment[] = [
   },
   {
     id: "difficult-scan", date: "DEC 12, 2025", day: 254, title: "A difficult scan result",
-    line: "The news they were afraid of.", moment: 9.5, baseline: 6.5,
+    line: "The news they were afraid of.", moment: 6.3, baseline: 6.5,
     image: testing, imageAlt: "A parent and child holding hands",
     callout: "Baseline holding steadier", color: true,
   },
