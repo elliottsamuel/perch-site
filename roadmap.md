@@ -37,4 +37,4 @@
 - [x] Hold the Perch arrival in frame longer and match all poster-to-poster transitions to the board-games-to-wellbeing handoff.
 - [x] Remove snapshot gaps by synchronizing each outgoing scene with the next incoming scene.
 - [x] Add more space between the closing lockup and copyright line.
-- [ ] Verify the revised handoffs on phone and desktop.
+- [x] Verify the revised handoffs on phone and desktop.
