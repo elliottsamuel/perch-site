@@ -69,10 +69,9 @@ function Index() {
         const enter = clamp((viewport - top) / viewport);
         const quoteOpacity = clamp((viewport - top) / (viewport * 0.85));
         const quoteShift = Math.max(0, pinned - hold);
-        // Quotes are about halfway off screen when the sage starts; the box only
-        // rises once they have left, and both finish together at mid-screen.
-        const green = clamp((pinned - (hold + viewport * 0.6)) / (viewport * 1.0));
-        const rise = clamp((pinned - (hold + viewport * 0.9)) / (viewport * 0.7));
+        // The sage and company card arrive while the quotes are still leaving.
+        const green = clamp((pinned - (hold + viewport * 0.35)) / (viewport * 0.8));
+        const rise = clamp((pinned - (hold + viewport * 0.35)) / (viewport * 0.8));
         const callout = clamp((pinned - (hold + viewport * 1.65)) / (viewport * 0.2));
         const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
@@ -84,6 +83,7 @@ function Index() {
         openingRef.current?.style.setProperty("--green-opacity", String(green * statementFade));
         platformRef.current?.style.setProperty("--statement-opacity", String(statementFade));
         platformRef.current?.style.setProperty("--statement-rise", `${(1 - rise) * 80}svh`);
+        platformRef.current?.style.setProperty("--statement-exit", `${-story * 100}svh`);
         platformRef.current?.style.setProperty("--callout-opacity", String(callout * (1 - story)));
         platformRef.current?.style.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
         journeyRef.current?.style.setProperty("--story-opacity", String(story));
@@ -142,11 +142,11 @@ function Index() {
             <section ref={platformRef} className="platform-scroll pointer-events-none relative z-30">
             <div className="platform-frame pointer-events-none fixed inset-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
                <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:px-10">
-                 <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
+                  <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new company dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
              </div>
-               <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-ink transition-opacity hover:opacity-70" aria-label="See how Perch works">
+                <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-primary-foreground transition-opacity hover:opacity-70" aria-label="See how Perch works">
                  <span className="font-serif text-center text-xl leading-tight md:text-2xl">See how<br />Perch works</span>
-                 <ArrowDown className="h-10 w-6 stroke-[1.25] text-ink" aria-hidden="true" />
+                  <ArrowDown className="h-10 w-6 stroke-[1.25]" aria-hidden="true" />
              </a>
            </div>
          </section>
