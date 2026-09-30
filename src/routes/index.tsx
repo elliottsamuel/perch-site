@@ -48,6 +48,10 @@ const team = [
 
 function Index() {
   const introRef = useRef<HTMLDivElement>(null);
+  const evidenceRef = useRef<HTMLElement>(null);
+  const platformRef = useRef<HTMLElement>(null);
+  const openingRef = useRef<HTMLDivElement>(null);
+  const journeyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -57,6 +61,18 @@ function Index() {
         if (!introRef.current) return;
         const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.8)));
           introRef.current.style.setProperty("--intro-dim", String(progress));
+         const viewport = window.innerHeight;
+         const clamp = (value: number) => Math.min(1, Math.max(0, value));
+         const evidenceBottom = evidenceRef.current?.getBoundingClientRect().bottom ?? viewport * 2;
+         const platformTop = platformRef.current?.getBoundingClientRect().top ?? viewport * 2;
+         const journeyTop = journeyRef.current?.getBoundingClientRect().top ?? viewport * 2;
+         const green = clamp((viewport * 0.7 - evidenceBottom) / (viewport * 0.7));
+         const statement = clamp((viewport * 0.8 - platformTop) / (viewport * 0.65));
+         const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
+         openingRef.current?.style.setProperty("--green-opacity", String(green * (1 - story)));
+         platformRef.current?.style.setProperty("--statement-opacity", String(statement * (1 - story)));
+         platformRef.current?.style.setProperty("--statement-links", statement > 0.5 && story < 0.5 ? "auto" : "none");
+         journeyRef.current?.style.setProperty("--story-opacity", String(story));
       });
     };
     update();
@@ -89,34 +105,37 @@ function Index() {
          <div aria-hidden="true" className="h-svh" />
 
         {/* Evidence */}
-         <section id="evidence" className="evidence-scroll relative z-10 bg-sage-deep">
-           <div className="sticky top-0 flex h-svh items-center justify-center px-4 py-5 md:px-12 md:py-10">
-             <div className="evidence-card flex max-h-full w-full max-w-5xl flex-col justify-center gap-7 overflow-y-auto border border-card/20 bg-sage-panel px-7 py-8 text-card shadow-soft md:gap-14 md:px-16 md:py-14">
+          <section id="evidence" ref={evidenceRef} className="evidence-scroll relative z-10">
+            <div className="evidence-frame sticky top-0 flex h-svh items-center justify-center bg-card px-8 py-8 md:px-24 md:py-12">
+              <div className="evidence-card mx-auto flex max-h-full w-full max-w-4xl flex-col justify-center gap-14 overflow-y-auto text-foreground md:gap-20">
                <div>
-                 <p className="font-serif text-[clamp(1.45rem,2.6vw,2.5rem)] leading-snug">Across 14 studies of 1,646 parents of children with cancer, parents’ distress was significantly linked to their child’s quality of life.</p>
-                 <p className="mt-3 max-w-3xl text-[0.68rem] leading-relaxed text-sage-soft md:mt-5 md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
+                  <p className="font-serif text-2xl leading-snug md:text-4xl">Across 14 studies of 1,646 parents of children with cancer, parents’ distress was significantly linked to their child’s quality of life.</p>
+                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
                </div>
-               <div className="border-t border-card/25 pt-7 md:pt-12">
-                 <p className="font-serif text-[clamp(1.45rem,2.6vw,2.5rem)] leading-snug">Across 54 randomized trials and more than 31,000 patients, care-transition programs that engaged caregivers reduced rehospitalizations. Programs that didn’t showed no meaningful reduction.</p>
-                 <p className="mt-3 max-w-3xl text-[0.68rem] leading-relaxed text-sage-soft md:mt-5 md:text-sm">Levoy, K., et al. (2022). Caregiver Engagement Enhances Outcomes Among Randomized Control Trials of Transitional Care Interventions. Medical Care.</p>
+                <div>
+                  <p className="font-serif text-2xl leading-snug md:text-4xl">Across 54 randomized trials and more than 31,000 patients, care-transition programs that engaged caregivers reduced rehospitalizations. Programs that didn’t showed no meaningful reduction.</p>
+                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy, K., et al. (2022). Caregiver Engagement Enhances Outcomes Among Randomized Control Trials of Transitional Care Interventions. Medical Care.</p>
                </div>
              </div>
            </div>
          </section>
 
-         <section className="platform-scroll relative z-10 bg-sage-deep">
-           <div className="sticky top-0 flex h-svh flex-col items-center justify-center px-5 py-8 md:px-12">
-             <div className="platform-card w-full max-w-4xl border border-gold/50 bg-linen px-7 py-9 shadow-soft md:px-16 md:py-16">
-               <p className="font-serif text-[clamp(1.9rem,4.2vw,3.6rem)] leading-snug text-ink"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
+          <div ref={openingRef} className="opening-overlay pointer-events-none fixed inset-0 z-10" aria-hidden="true">
+            <div className="opening-green absolute inset-0 bg-sage-deep" />
+          </div>
+          <section ref={platformRef} className="platform-scroll relative z-10">
+            <div className="platform-frame pointer-events-none fixed inset-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
+              <div className="platform-card flex aspect-square w-[min(90vw,52svh,620px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:px-12">
+                <p className="font-serif text-[clamp(1.5rem,3vw,3rem)] leading-[1.13] text-ink"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
              </div>
-             <a href="#journey" className="mt-8 flex flex-col items-center text-card transition-opacity hover:opacity-70 md:mt-10" aria-label="See how Perch works">
-               <span className="font-serif text-xl italic md:text-2xl">See how Perch works</span>
-               <svg className="mt-1 h-12 w-12 text-gold" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M13 5c-3 14 2 26 17 35M19 34l11 6 2-12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[12%] flex flex-col items-center gap-1 text-card transition-opacity hover:opacity-70" aria-label="See how Perch works">
+                <span className="font-serif text-xl md:text-2xl">See how Perch works</span>
+                <ArrowDown className="h-8 w-8 text-gold" aria-hidden="true" />
              </a>
            </div>
          </section>
 
-         <Journey />
+          <div ref={journeyRef} className="journey-entrance"><Journey /></div>
 
         {/* Where we are */}
           <section id="after-journey" className="relative z-10 bg-background px-8 py-28 md:px-24 md:py-36">
