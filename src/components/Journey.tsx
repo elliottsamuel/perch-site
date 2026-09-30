@@ -69,9 +69,9 @@ export function Journey() {
       >
         {poster ? (
           <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
-            {!(["guilt", "emotions"].includes(m.id)) && <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="eager" fetchPriority={m.id === "perch-arrives" ? "high" : "auto"} className="poster-image absolute inset-0 h-full w-full object-cover" />}
-             {!(m.id === "guilt" || m.id === "emotions") && <div className="poster-shade absolute inset-0" />}
-             {!(m.id === "guilt" || m.id === "emotions") && <div className="poster-copy relative z-10 mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
+             <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="eager" fetchPriority={m.id === "perch-arrives" ? "high" : "auto"} className="poster-image absolute inset-0 h-full w-full object-cover" />
+              <div className="poster-shade absolute inset-0" />
+              <div className="poster-copy relative z-10 mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
                 <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
              </div>
@@ -79,7 +79,7 @@ export function Journey() {
               <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
               {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
-            </div>}
+             </div>
           </div>
         ) : (
           <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
