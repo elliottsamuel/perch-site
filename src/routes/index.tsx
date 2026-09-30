@@ -174,8 +174,8 @@ function Index() {
                   <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new company dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
              </div>
                  {journeyReady ? <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-primary-foreground transition-opacity hover:opacity-70" aria-label="See how Perch works">
-                 <span className="font-serif text-center text-xl leading-tight md:text-2xl">See how<br />Perch works</span>
-                  <ArrowDown className="h-10 w-6 stroke-[1.25]" aria-hidden="true" />
+                  <span className="ready-content flex flex-col items-center gap-2"><span className="font-serif text-center text-xl leading-tight md:text-2xl">See how<br />Perch works</span>
+                   <ArrowDown className="h-10 w-6 stroke-[1.25]" aria-hidden="true" /></span>
               </a> : <div role="status" aria-label="Preparing the journey" className="platform-link absolute bottom-[7%] flex h-20 items-center justify-center text-primary-foreground"><span className="loading-spinner" /></div>}
            </div>
          </section>
