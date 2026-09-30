@@ -227,7 +227,7 @@ function Index() {
         </section>
 
          {/* Final invitation */}
-         <section id="contact" className="contact-chapter closing-chapter relative z-20">
+         <section id="contact" className="contact-chapter closing-chapter relative z-20 bg-background">
            <div className="contact-wash pointer-events-none fixed inset-0 bg-contact-sage" aria-hidden="true" />
             <div className="contact-frame sticky top-0 flex h-svh flex-col items-center px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
                <div className="flex w-full flex-1 flex-col items-center justify-center gap-[clamp(1.75rem,5svh,3.5rem)]">
