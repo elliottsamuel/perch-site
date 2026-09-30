@@ -15,6 +15,7 @@
   --color-stress-elevated: var(--stress-elevated);
   --color-stress-high: var(--stress-high);
   --color-sage-deep: var(--sage-deep);
+  --color-opening-sage: var(--opening-sage);
   --color-sage-panel: var(--sage-panel);
 }
 
@@ -79,6 +80,7 @@
   --radius: 0.25rem;
   --sage: oklch(0.687 0.046 155.6);
   --sage-deep: oklch(0.38 0.044 155.6);
+  --opening-sage: oklch(0.69 0.035 155.6);
   --sage-panel: oklch(0.43 0.045 155.6);
   --sage-soft: oklch(0.93 0.017 155.6);
   --gold: oklch(0.742 0.076 85.5);
@@ -207,25 +209,22 @@
 .timeline-dot-past { background: color-mix(in oklab, var(--gold) 75%, var(--background)); }
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
 .intro-dim { opacity: var(--intro-dim, 0); }
-.evidence-scroll { height: 185svh; min-height: 1050px; view-timeline-name: --evidence; view-timeline-axis: block; }
+.evidence-scroll { height: 210svh; min-height: 1200px; view-timeline-name: --evidence; view-timeline-axis: block; }
 .evidence-card { animation: evidence-glide linear both; animation-timeline: --evidence; animation-range: entry 0% exit 100%; }
-.evidence-frame { opacity: var(--evidence-opacity, 1); }
+.evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
+.evidence-card { position: relative; }
 .platform-scroll { height: 180svh; min-height: 1050px; view-timeline-name: --platform; view-timeline-axis: block; }
 .opening-green { opacity: var(--green-opacity, 0); }
 .platform-frame { opacity: var(--statement-opacity, 0); }
 .platform-link { opacity: var(--callout-opacity, 0); pointer-events: var(--statement-links, none); }
-.platform-card { animation: platform-settle linear both; animation-timeline: --platform; animation-range: entry 0% exit 100%; }
+.platform-card { transform: translateY(var(--statement-rise, 74svh)); }
 .journey-entrance { opacity: var(--story-opacity, 0); }
 .closing-chapter { min-height: 155svh; }
 @keyframes evidence-glide {
-  0%, 28% { transform: translateY(10svh); opacity: 0; }
-  40% { transform: translateY(0); opacity: 1; }
-  68% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-10svh); opacity: 1; }
-}
-@keyframes platform-settle {
-  0%, 26% { transform: translateY(8svh); }
-  42%, 100% { transform: translateY(0); }
+  0% { transform: translateY(8svh); opacity: 0; }
+  12% { opacity: 1; }
+  18%, 61% { transform: translateY(0); opacity: 1; }
+  84%, 100% { transform: translateY(-18svh); opacity: 1; }
 }
 .journey-road {
   background-repeat: repeat-y;
@@ -428,7 +427,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .evidence-card, .platform-card { animation: none; transform: none; }
+  .evidence-card { animation: none; transform: none; }
+  .platform-card { transform: none; }
   .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .sequence-poster, .sequence-scan-road, .sequence-scan, .sequence-scan-photo, .sequence-scan-caption { animation: none; }
   .arrival-scene .poster-stage { animation: none; opacity: 1; }
   .journey-road { background-position: center center; }
