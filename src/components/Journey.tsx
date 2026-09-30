@@ -39,9 +39,10 @@ export function Journey() {
       // The diagnosis lockup reaches its central position at 37% of its view timeline.
       const diagnosisProgress = (viewport - firstRect.top) / (firstRect.height + viewport);
       setMeterVisible(activeJourney && diagnosisProgress >= 0.37);
-      const scanRect = sectionRefs.current[8]?.getBoundingClientRect();
-      const arrivalRect = sectionRefs.current[6]?.getBoundingClientRect();
-      const onRoad = (firstRect.top < viewport && (arrivalRect?.top ?? 0) > 0) || Boolean(scanRect && scanRect.top < viewport && scanRect.bottom > 0);
+      const emotionsRect = sectionRefs.current[9]?.getBoundingClientRect();
+      // Keep the same road underneath the three fade handoffs, through the
+      // point where the emotions poster has completely covered the frame.
+      const onRoad = firstRect.top < viewport && Boolean(emotionsRect && emotionsRect.top > -viewport * 0.5);
       setRoadVisible(onRoad);
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
     };
