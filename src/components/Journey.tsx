@@ -38,7 +38,10 @@ export function Journey() {
       // opening, so the entrance is one continuous fade instead of a pop.
       const roadVisible = firstRect.top < viewport && lastRect.bottom > viewport * 0.45;
       roadRef.current?.style.setProperty("--road-opacity", roadVisible ? "1" : "0");
-      if (roadVisible) roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
+      // The fixed repeating image repaints on every background-position change.
+      // Keep it still during the expensive opening crossfade, then resume the
+      // existing parallax once the first story frame has fully arrived.
+      if (roadVisible && firstRect.top <= 0) roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
       // The dated marker follows the rendered artwork: it switches only once the
       // graphic has actually arrived in the middle of the screen.
       const width = window.innerWidth;

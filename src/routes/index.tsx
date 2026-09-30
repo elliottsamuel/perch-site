@@ -87,8 +87,9 @@ function Index() {
     const journeyRoad = journeyRef.current?.querySelector<HTMLElement>(".journey-road");
     let storyAbove = false;
     const update = () => {
-      cancelAnimationFrame(frame);
+      if (frame) return;
       frame = requestAnimationFrame(() => {
+        frame = 0;
         const viewport = window.innerHeight;
         const clamp = (value: number) => Math.min(1, Math.max(0, value));
         const evidence = evidenceRef.current?.getBoundingClientRect();
