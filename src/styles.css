@@ -206,7 +206,7 @@
   background-size: auto max(100svh, 900px);
   background-position: center var(--road-offset, 0px);
   background-color: var(--ink);
-  transition: opacity 500ms ease;
+  opacity: var(--road-opacity, 0);
 }
 .journey-scene { background: var(--ink); }
 .diagnosis { background: transparent; }
@@ -225,6 +225,8 @@
   animation-range: entry 0% exit 100%;
 }
 .arrival-scene + .guilt { margin-top: -100svh; }
+.guilt + .difficult-scan { margin-top: -100svh; }
+.difficult-scan + .emotions { margin-top: -100svh; }
 .poster-stage { isolation: isolate; }
 .poster-image { animation: poster-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
@@ -304,7 +306,7 @@
 @media (prefers-reduced-motion: reduce) {
   .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage { animation: none; }
   .arrival-scene .poster-stage { animation: none; opacity: 1; }
-  .journey-road { background-position: center center; transition: none; }
+  .journey-road { background-position: center center; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }
 }

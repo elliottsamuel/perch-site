@@ -8,7 +8,7 @@ export function Journey() {
   const [active, setActive] = useState(0);
   const [inJourney, setInJourney] = useState(false);
   const [meterVisible, setMeterVisible] = useState(false);
-  const [roadVisible, setRoadVisible] = useState(false);
+  const [roadAbovePosters, setRoadAbovePosters] = useState(false);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const roadRef = useRef<HTMLDivElement | null>(null);
@@ -26,16 +26,23 @@ export function Journey() {
       // The diagnosis lockup reaches its central position at 37% of its view timeline.
       const diagnosisProgress = (viewport - firstRect.top) / (firstRect.height + viewport);
       setMeterVisible(activeJourney && diagnosisProgress >= 0.37);
-      const emotionsRect = sectionRefs.current[9]?.getBoundingClientRect();
-      // Keep the same road underneath the three fade handoffs, through the
-      // point where the emotions poster has completely covered the frame.
       const arrivalRect = sectionRefs.current[6]?.getBoundingClientRect();
-      const guiltRect = sectionRefs.current[7]?.getBoundingClientRect();
-      // Once the Perch poster is opaque, keep the road out of its handoff to guilt.
-      // Restore it beneath the difficult scan after guilt has cleared the frame.
-      const betweenPosters = Boolean(arrivalRect && guiltRect && arrivalRect.top < -viewport * 0.2 && guiltRect.bottom > viewport * 0.5);
-      const onRoad = firstRect.top < viewport && Boolean(emotionsRect && emotionsRect.top > -viewport * 0.5) && !betweenPosters;
-      setRoadVisible(onRoad);
+       const scanRect = sectionRefs.current[8]?.getBoundingClientRect();
+       const sceneProgress = (rect: DOMRect | undefined) => rect ? (viewport - rect.top) / (rect.height + viewport) : 0;
+       const arrivalProgress = sceneProgress(arrivalRect);
+       const scanProgress = sceneProgress(scanRect);
+       const mix = (value: number, start: number, end: number) => Math.max(0, Math.min(1, (value - start) / (end - start)));
+
+       // The road begins behind the snapshots, fades away once Perch is fixed,
+       // then returns above Guilt for the scan before revealing Emotions beneath it.
+       let roadOpacity = activeJourney ? 1 : 0;
+       if (arrivalProgress >= 0.12) roadOpacity = 1 - mix(arrivalProgress, 0.12, 0.3);
+       if (scanProgress >= 0.02) roadOpacity = mix(scanProgress, 0.02, 0.22);
+       if (scanProgress >= 0.58) roadOpacity = 1 - mix(scanProgress, 0.58, 0.76);
+       if (scanProgress >= 0.76) roadOpacity = 0;
+       const roadIsAbove = scanProgress >= 0.02 && scanProgress < 0.76;
+       setRoadAbovePosters(roadIsAbove);
+       roadRef.current?.style.setProperty("--road-opacity", roadOpacity.toFixed(3));
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
       // Each artwork begins its entrance at a known point in its view timeline.
       // The dated marker waits for that entrance instead of following section edges.
@@ -108,7 +115,7 @@ export function Journey() {
 
   return (
       <div ref={containerRef} className="relative z-10" id="journey">
-       <div ref={roadRef} aria-hidden="true" className={`journey-road pointer-events-none fixed inset-0 z-0 ${roadVisible ? "opacity-100" : "opacity-0"}`} style={{ backgroundImage: `url(${road})` }} />
+       <div ref={roadRef} aria-hidden="true" className={`journey-road pointer-events-none fixed inset-0 ${roadAbovePosters ? "z-[3]" : "z-0"}`} style={{ backgroundImage: `url(${road})` }} />
        <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-1/2 z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <span className="timeline-endpoint">APR ’25</span>
         <div className="relative flex w-full flex-1 flex-col items-center justify-between py-4">

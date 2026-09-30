@@ -11,4 +11,4 @@
 
 - Keep the illustrative journey’s moments and generated scene image mappings in `src/components/journey-data.ts` so the dated timeline and scene presentation stay synchronized.
 - Keep journey motion in `src/styles.css` on each scene’s view timeline, and preload priority poster images from the index route head; this keeps the scroll choreography synchronized while reducing image arrival delay.
-- Use the repeating overhead road behind snapshot scenes and the difficult scan; keep Perch, guilt, emotions, games, and wellbeing as regular sticky poster scenes so their upward handoffs remain consistent.
+- Use the repeating road behind snapshots; fade it away for Perch, let Guilt push Perch upward, fade the road over Guilt for the scan, then fade it away to reveal Emotions already fixed in place; later posters use regular upward handoffs.
