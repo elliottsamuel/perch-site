@@ -106,7 +106,7 @@ export function Journey() {
       >
         {poster ? (
           <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
-             <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="eager" fetchPriority={m.id === "perch-arrives" ? "high" : "auto"} className="poster-image absolute inset-0 h-full w-full object-cover" />
+              <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
               <div className="poster-shade absolute inset-0" />
               <div className="poster-copy relative z-10 mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
               <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
@@ -122,7 +122,7 @@ export function Journey() {
           <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
             <div className="scene-photo absolute left-[12%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:left-[12%] md:w-[76%] md:p-3 md:pb-11">
               <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
-                 <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="eager" className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
+                  <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
               </div>
             </div>
             <div className="scene-caption absolute left-[15%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[28%] md:top-[56%] md:w-[55%] md:px-9 md:py-9">
@@ -148,26 +148,26 @@ export function Journey() {
       <div className="sequence-stage sticky top-0 h-svh min-h-[600px] overflow-hidden">
 
         <div className="sequence-poster sequence-emotions emotions absolute inset-0 flex items-end overflow-hidden">
-          <img src={emotions.image} alt={emotions.imageAlt} width={1536} height={1024} loading="eager" className="poster-image absolute inset-0 h-full w-full object-cover" />
+           <img src={emotions.image} alt={emotions.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
           <div className="poster-shade absolute inset-0" />
           {posterCopy(emotions)}
         </div>
 
         <div className="sequence-poster sequence-guilt guilt absolute inset-0 flex items-end overflow-hidden">
-          <img src={guilt.image} alt={guilt.imageAlt} width={1536} height={1024} loading="eager" className="poster-image absolute inset-0 h-full w-full object-cover" />
+           <img src={guilt.image} alt={guilt.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
           <div className="poster-shade absolute inset-0" />
           {posterCopy(guilt)}
         </div>
 
         <div className="sequence-poster sequence-arrival absolute inset-0 flex items-end overflow-hidden">
-          <img src={arrival.image} alt={arrival.imageAlt} width={1536} height={1024} loading="eager" fetchPriority="high" className="poster-image absolute inset-0 h-full w-full object-cover" />
+           <img src={arrival.image} alt={arrival.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
           <div className="poster-shade absolute inset-0" />
           {posterCopy(arrival)}
         </div>
 
         <div className="sequence-scan absolute inset-0">
           <div className="sequence-scan-photo absolute left-[12%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:left-[12%] md:w-[76%] md:p-3 md:pb-11">
-            <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="eager" className="h-full w-full object-cover" /></div>
+             <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="lazy" className="h-full w-full object-cover" /></div>
           </div>
           <div className="sequence-scan-caption absolute left-[15%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[28%] md:top-[55%] md:w-[55%] md:px-9 md:py-9">
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground"><span className="bg-sage-soft px-2.5 py-1 text-ink">Day {scan.day}</span><span>{scan.date}</span></div>
