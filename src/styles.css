@@ -220,7 +220,7 @@
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
 .evidence-card { position: relative; opacity: 1; transform: translate3d(0, var(--quote-shift, 0px), 0); animation: quotes-in linear both; animation-timeline: --evidence-intro; animation-range: entry 0% entry 50%; }
 @keyframes intro-dim-in { from { opacity: 0; } to { opacity: .28; } }
-@keyframes quotes-in { from { opacity: .35; } to { opacity: 1; } }
+@keyframes quotes-in { from { opacity: .65; } to { opacity: 1; } }
 .platform-scroll { height: 20svh; }
 .opening-base { opacity: var(--opening-base-opacity, 0); }
 .opening-green { opacity: var(--green-opacity, 0); }
