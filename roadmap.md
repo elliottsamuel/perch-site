@@ -34,3 +34,7 @@
 - [x] Fade Perch in without sliding or an immediate exit; drift text across the poster and handoff scenes.
 - [x] Add badges to all poster day labels and replace both taglines with “Giving caregivers a place to land”.
 - [x] Verify the revised scenes on phone and desktop.
+- [ ] Hold the Perch arrival in frame longer and match all poster-to-poster transitions to the board-games-to-wellbeing handoff.
+- [ ] Remove snapshot gaps by synchronizing each outgoing scene with the next incoming scene.
+- [ ] Add more space between the closing lockup and copyright line.
+- [ ] Verify the revised handoffs on phone and desktop.
