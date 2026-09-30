@@ -66,7 +66,7 @@ function Index() {
          const evidenceBottom = evidenceRef.current?.getBoundingClientRect().bottom ?? viewport * 2;
          const platformTop = platformRef.current?.getBoundingClientRect().top ?? viewport * 2;
          const journeyTop = journeyRef.current?.getBoundingClientRect().top ?? viewport * 2;
-         const handoff = clamp((viewport * 1.12 - evidenceBottom) / (viewport * 0.7));
+         const handoff = clamp((viewport * 1.87 - evidenceBottom) / (viewport * 0.7));
          const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
           const callout = clamp((-platformTop - viewport * 0.15) / (viewport * 0.2));
           evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - handoff));

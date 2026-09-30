@@ -209,7 +209,7 @@
 .timeline-dot-past { background: color-mix(in oklab, var(--gold) 75%, var(--background)); }
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
 .intro-dim { opacity: var(--intro-dim, 0); }
-.evidence-scroll { height: 210svh; min-height: 1200px; view-timeline-name: --evidence; view-timeline-axis: block; }
+.evidence-scroll { height: 285svh; min-height: 1600px; view-timeline-name: --evidence; view-timeline-axis: block; }
 .evidence-card { animation: evidence-glide linear both; animation-timeline: --evidence; animation-range: entry 0% exit 100%; }
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
 .evidence-card { position: relative; }
@@ -222,10 +222,10 @@
 .closing-chapter { min-height: 155svh; }
 @keyframes evidence-glide {
   0% { transform: translateY(-35svh); opacity: 0; }
-  10% { opacity: 1; }
-  18% { transform: translateY(-35svh); opacity: 1; }
-  32%, 61% { transform: translateY(0); opacity: 1; }
-  84%, 100% { transform: translateY(-18svh); opacity: 1; }
+  8% { opacity: 1; }
+  14% { transform: translateY(-35svh); opacity: 1; }
+  26%, 48% { transform: translateY(0); opacity: 1; }
+  72%, 100% { transform: translateY(-18svh); opacity: 1; }
 }
 .journey-road {
   background-repeat: repeat-y;
