@@ -208,13 +208,14 @@
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; }
 .snapshot-scene + .snapshot-scene { margin-top: -105svh; }
 .poster-scene { height: 150svh; min-height: 850px; }
-.arrival-scene { height: 165svh; min-height: 950px; background: var(--sage) !important; }
+.arrival-scene { height: 165svh; min-height: 950px; background: transparent !important; z-index: 3; }
 .arrival-scene .poster-image { animation-name: arrival-fade; }
+.arrival-scene .poster-stage { animation: arrival-out linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .poster-stage { isolation: isolate; }
 .poster-image { animation: poster-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
 .poster-copy { animation: poster-reveal linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
-.handoff-chapter { view-timeline-name: --handoff; view-timeline-axis: block; }
+.handoff-chapter { view-timeline-name: --handoff; view-timeline-axis: block; margin-top: -100svh; }
 .handoff-chapter .journey-scene { background: transparent; }
 .handoff-backdrop { z-index: 1; margin-bottom: -100svh; }
 .handoff-chapter .journey-scene { z-index: 2; }
@@ -240,6 +241,7 @@
   to { transform: scale(1.2) translateY(-7%); }
 }
 @keyframes arrival-fade { 0%, 20% { opacity: 0; } 40%, 100% { opacity: 1; } }
+@keyframes arrival-out { 0%, 68% { opacity: 1; } 85%, 100% { opacity: 0; } }
 @keyframes poster-reveal {
   0% { opacity: 0; transform: translateY(7rem); }
   35%, 70% { opacity: 1; transform: translateY(0); }
