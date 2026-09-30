@@ -112,16 +112,13 @@ function Index() {
         const evidenceStyle = evidenceRef.current?.style;
         const openingStyle = openingRef.current?.style;
         const platformStyle = platformRef.current?.style;
-        // Only update the few composited layers while they are actually moving.
-        // Avoid restyling the sticky section and full-screen overlays on every
-        // scroll event in the much longer journey below them.
+        // Stop updating the quote layer after it leaves the viewport, but
+        // resume immediately if someone scrolls back into the opening.
         if (!openingSettled || top > -viewport * 2) {
-          evidenceStyle?.setProperty("--quote-shift", `${-Math.min(quoteShift, viewport * 2)}px`);
+          evidenceStyle?.setProperty("--quote-shift", `${-quoteShift}px`);
           evidenceStyle?.setProperty("--evidence-bg-opacity", String(1 - green));
           openingStyle?.setProperty("--opening-base-opacity", top <= 0 ? "1" : "0");
-          openingStyle?.setProperty("--green-opacity", String(green * statementFade));
           platformStyle?.setProperty("--statement-rise", `${(1 - rise) * 80}svh`);
-          platformStyle?.setProperty("--callout-opacity", String(callout * (1 - story)));
           openingSettled = top <= -viewport * 2;
         }
         const updateStory = !storySettled || story < 1;
