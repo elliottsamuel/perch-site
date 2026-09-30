@@ -70,7 +70,7 @@ function Index() {
          const statement = clamp((viewport * 0.8 - platformTop) / (viewport * 0.65));
          const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
          openingRef.current?.style.setProperty("--green-opacity", String(green * (1 - story)));
-         openingRef.current?.style.setProperty("--statement-opacity", String(statement * (1 - story)));
+         platformRef.current?.style.setProperty("--statement-opacity", String(statement * (1 - story)));
          journeyRef.current?.style.setProperty("--story-opacity", String(story));
       });
     };
