@@ -205,15 +205,6 @@ export function Journey() {
         <span className="timeline-endpoint">AUG ’26</span>
       </nav>
 
-      <button
-        type="button"
-        onClick={() => document.getElementById("after-journey")?.scrollIntoView({ behavior: "auto", block: "start" })}
-        tabIndex={inJourney && active < 2 ? 0 : -1}
-        className={`fixed left-1/2 z-40 -translate-x-1/2 rounded-full border border-border bg-card/95 px-4 py-2 font-sans text-xs font-medium text-foreground shadow-soft backdrop-blur-md transition-all duration-500 md:bottom-6 ${meterVisible ? "bottom-[7.25rem]" : "bottom-5"} ${inJourney && active < 2 ? "opacity-100" : "pointer-events-none opacity-0"}`}
-      >
-        Skip intro
-      </button>
-
       <Meters
         momentValue={current.moment}
         baselineValue={current.baseline}
