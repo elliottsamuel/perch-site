@@ -17,3 +17,6 @@
 - [x] Keep the Perch opening fixed behind a dark-brown fade into the first snapshot, without covering later content.
 - [x] Rework snapshot motion as centered opposing slide-ins, subtle rotation, and quick exits; make the difficult scan bridge the two poster scenes.
 - [x] Remove the board-games card treatment, refine the evidence emphasis and punctuation, and verify biography visibility.
+- [x] Retune snapshot entrance, drift, and exit to the middle half of the viewport; bridge guilt, scan, and emotions with a dark fade.
+- [x] Preload priority scene images and refine poster text placement, Perch program copy, evidence emphasis, and footer logo.
+- [x] Verify the full story on phone and desktop.

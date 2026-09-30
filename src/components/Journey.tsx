@@ -88,9 +88,9 @@ export function Journey() {
           >
             {poster ? (
               <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
-                 <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
+                 <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="eager" fetchPriority={m.id === "perch-arrives" ? "high" : "auto"} className="poster-image absolute inset-0 h-full w-full object-cover" />
                 <div className="poster-shade absolute inset-0" />
-                  <div className="poster-copy relative z-10 mb-36 ml-20 mr-5 max-w-2xl text-card md:mb-24 md:ml-36 lg:ml-48">
+                  <div className="poster-copy relative z-10 mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
                    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
                     <span>Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
                   </div>
@@ -102,10 +102,9 @@ export function Journey() {
               </div>
              ) : (
                <>
-                {m.id === "difficult-scan" && <div aria-hidden="true" className="scan-backdrop absolute inset-0">
+                {m.id === "difficult-scan" && <div aria-hidden="true" className="scan-backdrop pointer-events-none absolute inset-0 bg-ink">
                   <img src={moments[i - 1]?.image} alt="" className="scan-before absolute inset-0 h-full w-full object-cover" />
-                  <img src={moments[i + 1]?.image} alt="" className="scan-after absolute inset-0 h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-ink/75" />
+                  <div className="scan-dark absolute inset-0 bg-ink" />
                 </div>}
                 <div className="scene-stage relative flex min-h-svh flex-col items-center justify-center py-14 pl-14 pr-3 md:pl-28 md:pr-20">
                   <div className="scene-photo relative order-1 w-full max-w-5xl bg-card p-2 pb-8 shadow-2xl md:w-[90%] md:p-3 md:pb-11">
