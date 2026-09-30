@@ -421,7 +421,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .evidence-card { animation: none; transform: none; }
   .platform-card { transform: none; }
   .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .sequence-poster, .sequence-scan-road, .sequence-scan, .sequence-scan-photo, .sequence-scan-caption { animation: none; }
   .arrival-scene .poster-stage { animation: none; opacity: 1; }

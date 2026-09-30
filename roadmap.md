@@ -78,3 +78,4 @@
 - [x] Keep the opening frame unchanged while the fully opaque research panel rises and its quotes fade in by mid-screen.
 - [x] Overlap the quotes’ exit, sage fade, and statement rise; bring in the callout quickly and enter the story on the next swipe.
 - [x] Verify the revised sequence on phone and desktop.
+- [ ] 81. Opening resequence: intro dims, slower quote fade, short hold, quotes exit before box rises with sage; story fades in over statement (fix pop); refine second quote wording
