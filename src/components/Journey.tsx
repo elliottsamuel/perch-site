@@ -27,11 +27,11 @@ export function Journey() {
         return;
       }
       const dayTwo = sectionRefs.current[1]?.getBoundingClientRect();
-      const perchMarker = sectionRefs.current[6]?.getBoundingClientRect();
-      // Fade the shortcut as soon as Perch enters the viewport.
+      const perchScene = document.querySelector<HTMLElement>(".perch-sequence")?.getBoundingClientRect();
+      // Perch starts appearing at 13% of its view timeline and settles at 20%.
       const dayTwoLeaving = Boolean(dayTwo && (viewport - dayTwo.top) / (dayTwo.height + viewport) >= 0.65);
-      const perchDistance = perchMarker ? Math.min(1, Math.max(0, (perchMarker.top - viewport * 0.65) / (viewport * 0.35))) : 0;
-      const skipOpacity = dayTwoLeaving ? perchDistance : 0;
+      const perchProgress = perchScene ? (viewport - perchScene.top) / (perchScene.height + viewport) : 0;
+      const skipOpacity = dayTwoLeaving ? Math.min(1, Math.max(0, (0.2 - perchProgress) / 0.07)) : 0;
       skipRef.current?.style.setProperty("--skip-opacity", String(skipOpacity));
       setShowSkip(skipOpacity > 0.01);
 
