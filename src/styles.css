@@ -206,7 +206,8 @@
   background-size: auto max(100svh, 900px);
   background-position: center var(--road-offset, 0px);
   background-color: var(--ink);
-  transition: opacity 500ms ease;
+  opacity: var(--road-opacity, 0);
+  transition: opacity 350ms linear;
 }
 .journey-scene { background: var(--ink); }
 .diagnosis { background: transparent; }
@@ -224,7 +225,47 @@
   animation-timeline: --scene;
   animation-range: entry 0% exit 100%;
 }
-.arrival-scene + .guilt { margin-top: -100svh; }
+.perch-sequence {
+  height: 700svh;
+  min-height: 4200px;
+  view-timeline-name: --perch-sequence;
+  view-timeline-axis: block;
+  z-index: 2;
+}
+.sequence-marker { position: absolute; left: 0; height: 1px; width: 1px; }
+.marker-arrival { top: 9%; }
+.marker-guilt { top: 29%; }
+.marker-scan { top: 55%; }
+.marker-emotions { top: 79%; }
+.sequence-road,
+.sequence-scan-road {
+  background-repeat: repeat-y;
+  background-size: auto max(100svh, 900px);
+  background-position: center var(--road-offset, 0px);
+  background-color: var(--ink);
+}
+.sequence-poster,
+.sequence-scan-road,
+.sequence-scan,
+.sequence-poster .poster-copy,
+.sequence-poster .poster-image {
+  animation-timeline: --perch-sequence;
+  animation-range: entry 0% exit 100%;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+.sequence-emotions { z-index: 1; animation-name: sequence-emotions; }
+.sequence-guilt { z-index: 2; animation-name: sequence-guilt; }
+.sequence-arrival { z-index: 3; animation-name: sequence-arrival; }
+.sequence-road { z-index: 0; }
+.sequence-scan-road { z-index: 4; animation-name: sequence-scan-road; }
+.sequence-scan { z-index: 5; animation: sequence-scan linear both; animation-timeline: --perch-sequence; animation-range: entry 0% exit 100%; }
+.sequence-poster .poster-image { animation-name: sequence-image-drift; }
+.sequence-arrival .poster-copy { animation-name: sequence-arrival-copy; }
+.sequence-guilt .poster-copy { animation-name: sequence-guilt-copy; }
+.sequence-emotions .poster-copy { animation-name: sequence-emotions-copy; }
+.sequence-scan-photo { animation: sequence-scan-photo linear both; animation-timeline: --perch-sequence; animation-range: entry 0% exit 100%; }
+.sequence-scan-caption { animation: sequence-scan-caption linear both; animation-timeline: --perch-sequence; animation-range: entry 0% exit 100%; }
 .poster-stage { isolation: isolate; }
 .poster-image { animation: poster-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
@@ -261,6 +302,60 @@
   0% { opacity: 0; transform: translateY(7rem); }
   35%, 70% { opacity: 1; transform: translateY(0); }
   100% { opacity: 1; transform: translateY(-6rem); }
+}
+@keyframes sequence-image-drift {
+  from { transform: scale(1.08) translateY(3%); }
+  to { transform: scale(1.16) translateY(-5%); }
+}
+@keyframes sequence-arrival {
+  0%, 10% { opacity: 0; transform: translateY(0); }
+  18%, 31% { opacity: 1; transform: translateY(0); }
+  43%, 100% { opacity: 1; transform: translateY(-100%); }
+}
+@keyframes sequence-arrival-copy {
+  0%, 10% { opacity: 0; transform: translateY(0); }
+  18% { opacity: 1; transform: translateY(0); }
+  31% { opacity: 1; transform: translateY(-2rem); }
+  43%, 100% { opacity: 1; transform: translateY(-7rem); }
+}
+@keyframes sequence-guilt {
+  0%, 31% { opacity: 1; transform: translateY(100%); }
+  43%, 76% { opacity: 1; transform: translateY(0); }
+  84%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes sequence-guilt-copy {
+  0%, 31% { opacity: 1; transform: translateY(5rem); }
+  43% { opacity: 1; transform: translateY(0); }
+  62%, 100% { opacity: 1; transform: translateY(-4rem); }
+}
+@keyframes sequence-scan-road {
+  0%, 51% { opacity: 0; }
+  61%, 76% { opacity: 1; }
+  84%, 100% { opacity: 0; }
+}
+@keyframes sequence-scan {
+  0%, 57% { opacity: 0; }
+  64%, 76% { opacity: 1; }
+  82%, 100% { opacity: 0; }
+}
+@keyframes sequence-scan-photo {
+  0%, 57% { transform: translateX(-85%) rotate(-7deg); }
+  66%, 76% { transform: translateX(-4%) rotate(-2deg); }
+  82%, 100% { transform: translateX(85%) rotate(6deg); }
+}
+@keyframes sequence-scan-caption {
+  0%, 57% { transform: translateX(90%) rotate(7deg); }
+  66%, 76% { transform: translateX(4%) rotate(2deg); }
+  82%, 100% { transform: translateX(-90%) rotate(-6deg); }
+}
+@keyframes sequence-emotions {
+  0%, 76% { opacity: 0; }
+  84%, 100% { opacity: 1; }
+}
+@keyframes sequence-emotions-copy {
+  0%, 76% { opacity: 1; transform: translateY(2rem); }
+  84% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(-7rem); }
 }
 @keyframes photo-pass {
   0% { opacity: 0; transform: translate(-80%, 95svh) rotate(-9deg) scale(.94); }
@@ -302,9 +397,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage { animation: none; }
+  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .sequence-poster, .sequence-scan-road, .sequence-scan, .sequence-scan-photo, .sequence-scan-caption { animation: none; }
   .arrival-scene .poster-stage { animation: none; opacity: 1; }
-  .journey-road { background-position: center center; transition: none; }
+  .journey-road { background-position: center center; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }
 }
