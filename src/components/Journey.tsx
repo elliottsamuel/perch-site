@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { moments } from "./journey-data";
 import { Meters } from "./Meters";
 import { Button } from "@/components/ui/button";
-import road from "@/assets/journey-river.jpg";
+import road from "@/assets/journey-river-sparse.jpg";
 
 export function Journey() {
   const [active, setActive] = useState(0);
@@ -117,12 +117,12 @@ export function Journey() {
           </div>
         ) : (
           <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
-            <div className="scene-photo absolute left-[12%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-2xl md:left-[12%] md:w-[76%] md:p-3 md:pb-11">
+            <div className="scene-photo absolute left-[12%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:left-[12%] md:w-[76%] md:p-3 md:pb-11">
               <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                  <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="eager" className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
               </div>
             </div>
-            <div className="scene-caption absolute left-[15%] top-[55%] z-10 w-[80%] max-w-2xl border-l-2 border-gold bg-card px-5 py-5 text-foreground shadow-xl md:left-[28%] md:top-[56%] md:w-[55%] md:px-9 md:py-9">
+            <div className="scene-caption absolute left-[15%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[28%] md:top-[56%] md:w-[55%] md:px-9 md:py-9">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
                  <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>
                 <span>{m.date}</span>
@@ -163,10 +163,10 @@ export function Journey() {
         </div>
 
         <div className="sequence-scan absolute inset-0">
-          <div className="sequence-scan-photo absolute left-[12%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-2xl md:left-[12%] md:w-[76%] md:p-3 md:pb-11">
+          <div className="sequence-scan-photo absolute left-[12%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:left-[12%] md:w-[76%] md:p-3 md:pb-11">
             <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="eager" className="h-full w-full object-cover" /></div>
           </div>
-          <div className="sequence-scan-caption absolute left-[15%] top-[52%] z-10 w-[80%] max-w-2xl border-l-2 border-gold bg-card px-5 py-5 text-foreground shadow-xl md:left-[28%] md:top-[55%] md:w-[55%] md:px-9 md:py-9">
+          <div className="sequence-scan-caption absolute left-[15%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[28%] md:top-[55%] md:w-[55%] md:px-9 md:py-9">
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground"><span className="bg-sage-soft px-2.5 py-1 text-ink">Day {scan.day}</span><span>{scan.date}</span></div>
             <h2 className="text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{scan.title}</h2>
             <p className="mt-4 max-w-lg text-sm leading-relaxed md:text-lg">{scan.line}</p>
@@ -204,6 +204,15 @@ export function Journey() {
         </div>
         <span className="timeline-endpoint">AUG ’26</span>
       </nav>
+
+      <button
+        type="button"
+        onClick={() => document.getElementById("after-journey")?.scrollIntoView({ behavior: "auto", block: "start" })}
+        tabIndex={inJourney ? 0 : -1}
+        className={`fixed left-1/2 z-40 -translate-x-1/2 rounded-full border border-border bg-card/95 px-4 py-2 font-sans text-xs font-medium text-foreground shadow-soft backdrop-blur-md transition-all duration-500 md:bottom-6 ${meterVisible ? "bottom-[8.5rem]" : "bottom-5"} ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      >
+        Skip intro
+      </button>
 
       <Meters
         momentValue={current.moment}

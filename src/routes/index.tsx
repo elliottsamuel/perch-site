@@ -83,7 +83,7 @@ function Index() {
              <span className="text-[0.65rem] font-medium uppercase">Scroll</span>
             <ArrowDown className="h-6 w-6 animate-bounce" aria-hidden="true" />
           </a>
-           <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 bg-ink" />
+           <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 bg-background" />
          </div>
         </section>
          <div aria-hidden="true" className="h-svh" />
@@ -91,7 +91,7 @@ function Index() {
         <Journey />
 
         {/* Evidence */}
-         <section className="relative z-10 border-y border-border bg-card px-8 py-24 md:px-24 md:py-36">
+         <section id="after-journey" className="relative z-10 scroll-mt-0 border-y border-border bg-card px-8 py-24 md:px-24 md:py-36">
            <div className="mx-auto max-w-4xl">
              <div className="space-y-14 md:space-y-20">
                <div>
