@@ -97,3 +97,4 @@
 - [x] Bring in the opening invitation immediately after the square settles, add a Day 2–Perch skip, and trim the timeline rail.
 - [x] Credit Perch in the board-games copy, refine the closing copy and delayed fade, and center the three-line call invitation with its prompt.
 - [x] Round the Day 154 shortcut, time it to the Day 2 exit, shorten the bios hold, and blend the closing backgrounds without hard seams.
+- [x] Give each opening evidence quote its own vertically centered sticky frame and pause before the existing statement transition.
