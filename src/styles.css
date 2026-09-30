@@ -202,7 +202,7 @@
 .intro-scroll { z-index: 0; }
 .intro-dim { opacity: var(--intro-dim, 0); }
 .journey-scene { background: var(--ink); }
-.diagnosis { background: transparent; }
+.diagnosis { background: var(--ink); }
 .difficult-scan { background: var(--ink); }
 .journey-scene { view-timeline-name: --scene; view-timeline-axis: block; }
 .poster-scene { height: 150svh; min-height: 850px; }
@@ -243,22 +243,22 @@
   30%, 100% { filter: brightness(1); }
 }
 @keyframes photo-pass {
-  0%, 32% { transform: translate(-110%, 12%) rotate(-8deg) scale(.96); }
+  0%, 27% { transform: translate(-110%, 12%) rotate(-8deg) scale(.96); }
   42% { transform: translate(-5%, 3%) rotate(-3deg) scale(1); }
   58% { transform: translate(5%, -4%) rotate(-1deg) scale(1.03); }
-  68%, 100% { transform: translate(125%, -15%) rotate(7deg) scale(.97); }
+  73%, 100% { transform: translate(125%, -15%) rotate(7deg) scale(.97); }
 }
 @keyframes photo-pass-reverse {
-  0%, 32% { transform: translate(-110%, 12%) rotate(8deg) scale(.96); }
+  0%, 27% { transform: translate(-110%, 12%) rotate(8deg) scale(.96); }
   42% { transform: translate(-5%, 3%) rotate(3deg) scale(1); }
   58% { transform: translate(5%, -4%) rotate(1deg) scale(1.03); }
-  68%, 100% { transform: translate(125%, -15%) rotate(-7deg) scale(.97); }
+  73%, 100% { transform: translate(125%, -15%) rotate(-7deg) scale(.97); }
 }
 @keyframes caption-pass {
-  0%, 32% { transform: translate(115%, 18%) rotate(6deg); }
+  0%, 27% { transform: translate(115%, 18%) rotate(6deg); }
   42% { transform: translate(5%, 4%) rotate(2deg); }
   58% { transform: translate(-5%, -4%) rotate(-1deg); }
-  68%, 100% { transform: translate(-120%, -18%) rotate(-7deg); }
+  73%, 100% { transform: translate(-120%, -18%) rotate(-7deg); }
 }
 .scan-before { animation: scan-before linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .scan-dark { animation: scan-dark linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
