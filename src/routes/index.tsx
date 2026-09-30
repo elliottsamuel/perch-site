@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Journey } from "@/components/Journey";
 import logo from "@/assets/perch-logo.png.asset.json";
@@ -44,12 +45,34 @@ const team = [
 ];
 
 function Index() {
+  const introRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!introRef.current) return;
+        const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.8)));
+        introRef.current.style.setProperty("--intro-brightness", String(1 - progress));
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main>
         {/* Intro */}
          <section className="intro-scroll sticky top-0 h-svh bg-ink">
-          <div className="intro-frame flex h-svh flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
+          <div ref={introRef} className="intro-frame flex h-svh flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
           <div className="w-full max-w-4xl">
             <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
             <p className="mx-auto mt-2 max-w-2xl font-serif text-2xl leading-snug text-muted-foreground md:mt-5 md:text-4xl">A place to rest while healing.</p>
