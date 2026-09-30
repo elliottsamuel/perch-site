@@ -6,7 +6,7 @@
 - [x] Reframe dated scenes as animated photo snapshots with day badges and a lingering Perch arrival.
 - [x] Replace later journey imagery, reorder board games, and make stress colors reflect intensity.
 - [x] Verify desktop and mobile scroll, controls, and narrative exit.
-- [ ] Tighten the photo narrative with a pinned opening fade and layered motion.
-- [ ] Give Perch and key later milestones immersive full-screen poster scenes.
-- [ ] Update program naming and imagery for relief, emotional freedom, and sunset yoga.
-- [ ] Verify the revised story on phone and desktop.
+- [x] Tighten the photo narrative with a pinned opening fade and layered motion.
+- [x] Give Perch and key later milestones immersive full-screen poster scenes.
+- [x] Update program naming and imagery for relief, emotional freedom, and sunset yoga.
+- [x] Verify the revised story on phone and desktop.
