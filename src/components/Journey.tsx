@@ -43,10 +43,12 @@ export function Journey() {
       sectionRefs.current.forEach((section, index) => {
         if (!section) return;
         let arrived = false;
-        if (index === 6) arrived = shown(seq?.querySelector(".sequence-arrival"));
-        else if (index === 7) arrived = shown(seq?.querySelector(".sequence-guilt"));
-        else if (index === 8) { const scanEl = seq?.querySelector(".sequence-scan"); arrived = centered(seq?.querySelector(".sequence-scan-photo")) && !!scanEl && Number(getComputedStyle(scanEl).opacity) > 0.5; }
-        else if (index === 9) arrived = shown(seq?.querySelector(".sequence-emotions"));
+        if (index >= 6 && index <= 9) {
+          // Perch sequence keyframes: arrival visible 20%, guilt lands 43%, scan centered 66%, emotions 82%.
+          const r = seq?.getBoundingClientRect();
+          const progress = r ? (viewport - r.top) / (r.height + viewport) : 0;
+          arrived = progress >= [0.19, 0.41, 0.65, 0.81][index - 6]!;
+        }
         else if (section.classList.contains("snapshot-scene")) {
           const r = section.getBoundingClientRect();
           arrived = centered(section.querySelector(".scene-photo")) || (viewport - r.top) / (r.height + viewport) > 0.5;
