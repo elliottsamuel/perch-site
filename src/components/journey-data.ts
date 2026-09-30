@@ -5,7 +5,7 @@ import waiting from "@/assets/journey-waiting.jpg";
 import surgery from "@/assets/journey-surgery.jpg";
 import perch from "@/assets/journey-perch.jpg";
 import home from "@/assets/journey-home.jpg";
-import guilt from "@/assets/journey-guilt-upright.jpg";
+import guilt from "@/assets/journey-guilt-ease.jpg";
 import emotions from "@/assets/journey-emotions-earbuds.jpg";
 import games from "@/assets/journey-games.jpg";
 import wellbeing from "@/assets/journey-yoga-silhouette.jpg";
@@ -67,7 +67,7 @@ export const moments: Moment[] = [
   {
     id: "guilt", date: "OCT 01, 2025", day: 182, title: "Releasing Guilt",
     line: "The first Perch program gives Mom space to release the guilt she hadn’t realized she was carrying.",
-    moment: 5.8, baseline: 6.2, image: guilt, imageAlt: "A mother sits upright and calmly with her child beside a hospital bed",
+    moment: 5.8, baseline: 6.2, image: guilt, imageAlt: "A mother sits upright and at ease with a cup of tea by a hospital lounge window",
     callout: "Baseline turning for the first time", color: true, presentation: "poster", eyebrow: "The first Perch program",
   },
   {
