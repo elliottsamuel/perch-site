@@ -95,7 +95,7 @@ export const moments: Moment[] = [
     image: wellbeing, imageAlt: "A silhouette practicing yoga against a sunset", color: true, presentation: "poster",
   },
   {
-    id: "remission", date: "AUG 03, 2026", day: 488, title: "Remission",
+    id: "remission", date: "AUG 03, 2026", day: 488, title: "Discharge",
     line: "Going home, stronger together after all they have been through.",
     moment: 2.3, baseline: 2.6, image: home, imageAlt: "A parent and child walking together beneath trees",
     color: true, presentation: "poster",
