@@ -98,3 +98,4 @@
 - [x] Credit Perch in the board-games copy, refine the closing copy and delayed fade, and center the three-line call invitation with its prompt.
 - [x] Round the Day 154 shortcut, time it to the Day 2 exit, shorten the bios hold, and blend the closing backgrounds without hard seams.
 - [x] Give each opening evidence quote its own vertically centered sticky frame and pause before the existing statement transition.
+- [x] Remove the left journey timeline and labels, bring snapshots left, soften their inward entrances with opacity, and fade the skip badge as Perch appears.
