@@ -69,10 +69,12 @@ function Index() {
         const enter = clamp((viewport - top) / viewport);
         const quoteOpacity = clamp((viewport - top) / (viewport * 0.85));
         const quoteShift = Math.max(0, pinned - hold);
-        // The sage and company card arrive while the quotes are still leaving.
-        const green = clamp((pinned - (hold + viewport * 0.35)) / (viewport * 0.8));
-        const rise = clamp((pinned - (hold + viewport * 0.35)) / (viewport * 0.8));
-        const callout = clamp((pinned - (hold + viewport * 1.65)) / (viewport * 0.2));
+        // The sage arrives quickly while the quotes are leaving; the card keeps
+        // sliding into place after the green has finished, then the callout
+        // fades in a short beat after the card settles.
+        const green = clamp((pinned - (hold + viewport * 0.1)) / (viewport * 0.7));
+        const rise = clamp((pinned - (hold + viewport * 0.3)) / (viewport * 0.8));
+        const callout = clamp((pinned - (hold + viewport * 1.3)) / (viewport * 0.2));
         const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
         introRef.current?.style.setProperty("--intro-dim", String(enter * 0.28));
