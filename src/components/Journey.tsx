@@ -63,7 +63,7 @@ export function Journey() {
               <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
               {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
-            </div>
+            </div>}
           </div>
         ) : (
           <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
