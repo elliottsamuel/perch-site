@@ -104,3 +104,4 @@
 - [x] Replace the Releasing Guilt and Navigating Difficult Emotions imagery with more grounded caregiver moments.
 - [x] Soften both program images to calm, emotionally present caregiver moments and shift all story labels slightly left.
 - [x] Give the Releasing Guilt mother a more upright, self-possessed posture and add subtle earbuds to the Navigating Difficult Emotions mother.
+- [x] Replace Releasing Guilt image with a new, at-ease scene (mother upright with tea by a hospital lounge window)

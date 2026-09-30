@@ -362,7 +362,7 @@
 .poster-image { animation: poster-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
 .poster-copy { animation: poster-reveal linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
-.guilt .poster-image { object-position: 38% center; }
+.guilt .poster-image { object-position: 60% center; }
 .emotions .poster-image { object-position: 70% center; }
 .scene-photo {
   transform: rotate(-2deg);
@@ -487,7 +487,7 @@
 
 .wellbeing .poster-image { object-position: 80% center; }
 @media (max-width: 767px) {
-  .guilt .poster-image { object-position: 40% center; }
+  .guilt .poster-image { object-position: 58% center; }
   .emotions .poster-image { object-position: 70% center; }
   .wellbeing .poster-image { object-position: 84% center; }
   .poster-copy { max-width: calc(100% - 3.5rem); }
