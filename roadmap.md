@@ -81,3 +81,6 @@
 - [x] 81. Opening resequence: intro dims, slower quote fade, short hold, quotes exit before box rises with sage; story fades in over statement (fix pop); refine second quote wording
 - [x] Replace platform with company, overlap the quotes' exit with the sage and statement entrance, make the callout white, and lift the statement as the story fades in.
 - [x] Verify the opening handoff on phone and desktop.
+- [x] Shorten the first study quote and slightly reduce biography body text.
+- [x] Replace the old contact area and oversized footer with a pinned, full-screen call invitation led by the Perch phone number.
+- [ ] Verify the final frame and callable number on phone and desktop.

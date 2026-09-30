@@ -14,3 +14,4 @@
 - Use the repeating road behind snapshots; fade it away for Perch, let Guilt push Perch upward, fade the road over Guilt for the scan, then fade it away to reveal Emotions already fixed in place; later posters use regular upward handoffs.
 - Keep the evidence and platform statement ahead of the journey in the index route; their sticky scroll chapters introduce the unchanged narrative without a skip control.
 - Keep the closing Where we are and Who we are content in sticky full-height chapters so each pauses briefly during scrolling without changing the journey choreography.
+- Keep the final call invitation in its own sticky full-height chapter after the bios, with the phone number as its primary focal point, so the ending slides over the bios and rests in place.
