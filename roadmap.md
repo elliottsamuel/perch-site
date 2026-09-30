@@ -10,3 +10,7 @@
 - [x] Give Perch and key later milestones immersive full-screen poster scenes.
 - [x] Update program naming and imagery for relief, emotional freedom, and sunset yoga.
 - [x] Verify the revised story on phone and desktop.
+13. - [x] Keep the opening pinned while it darkens into the first scene; strengthen centered photo/label parallax and Perch arrival motion.
+14. - [x] Fix mobile poster framing, clickable phone number, Sadari spelling and program labels, and remission copy.
+15. - [x] Replace the evidence copy exactly with both statements, citations, and Perch statement.
+16. - [x] Verify mobile and desktop scroll, framing, and interactions.
