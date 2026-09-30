@@ -66,7 +66,7 @@ export function Journey() {
   if (!arrival || !guilt || !scan || !emotions) return null;
 
   const posterCopy = (m: typeof arrival) => (
-    <div className="poster-copy relative z-10 mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
+    <div className="poster-copy relative z-10 mb-36 ml-9 mr-5 max-w-2xl text-card md:mb-24 md:ml-20 lg:ml-28">
       <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
         <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
       </div>
@@ -91,7 +91,7 @@ export function Journey() {
           <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
               <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
               <div className="poster-shade absolute inset-0" />
-              <div className="poster-copy relative z-10 mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
+              <div className="poster-copy relative z-10 mb-36 ml-9 mr-5 max-w-2xl text-card md:mb-24 md:ml-20 lg:ml-28">
               <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
                 <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
              </div>
@@ -108,7 +108,7 @@ export function Journey() {
                   <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
               </div>
             </div>
-            <div className="scene-caption absolute left-[12%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[23%] md:top-[56%] md:w-[55%] md:px-9 md:py-9">
+            <div className="scene-caption absolute left-[8%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[17%] md:top-[56%] md:w-[55%] md:px-9 md:py-9">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
                  <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>
                 <span>{m.date}</span>
@@ -149,7 +149,7 @@ export function Journey() {
           <div className="sequence-scan-photo absolute left-[7%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:left-[7%] md:w-[76%] md:p-3 md:pb-11">
              <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="lazy" className="h-full w-full object-cover" /></div>
           </div>
-          <div className="sequence-scan-caption absolute left-[12%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[23%] md:top-[55%] md:w-[55%] md:px-9 md:py-9">
+          <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[17%] md:top-[55%] md:w-[55%] md:px-9 md:py-9">
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground"><span className="bg-sage-soft px-2.5 py-1 text-ink">Day {scan.day}</span><span>{scan.date}</span></div>
             <h2 className="text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{scan.title}</h2>
             <p className="mt-4 max-w-lg text-sm leading-relaxed md:text-lg">{scan.line}</p>
