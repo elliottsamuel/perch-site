@@ -15,3 +15,4 @@
 - Keep the evidence and platform statement ahead of the journey in the index route; their sticky scroll chapters introduce the unchanged narrative without a skip control.
 - Keep the closing Where we are and Who we are content in sticky full-height chapters so each pauses briefly during scrolling without changing the journey choreography.
 - Keep the final call invitation in its own sticky full-height chapter after the bios, with the phone number as its primary focal point, so the ending slides over the bios and rests in place.
+- Preload only opening-critical images in the index head, then load remaining journey imagery in small background batches; this preserves bandwidth for the first scroll transition.
