@@ -215,7 +215,8 @@
 .poster-copy { animation: poster-reveal linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .handoff-chapter { view-timeline-name: --handoff; view-timeline-axis: block; }
 .handoff-chapter .journey-scene { background: transparent; }
-.handoff-backdrop { margin-bottom: -100svh; }
+.handoff-backdrop { z-index: 1; margin-bottom: -100svh; }
+.handoff-chapter .journey-scene { z-index: 2; }
 .handoff-guilt { object-position: 88% center; animation: handoff-guilt linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
 .handoff-emotions { object-position: 88% center; animation: handoff-emotions linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
 .handoff-dark { opacity: 1; animation: handoff-dark linear both; animation-timeline: --handoff; animation-range: entry 0% exit 100%; }
