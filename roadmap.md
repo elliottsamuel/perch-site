@@ -60,3 +60,6 @@
 - [x] Lower both waiting scores moderately.
 - [x] Raise the timeline slightly between the top edge and stress meter.
 - [x] Switch December 12 and its stress readings as the scan artwork enters from the sides; verify phone and desktop.
+- [x] Tighten the December 12 date and meter window to the scan artwork's entrance and exit.
+- [x] Lower both Long Middle readings moderately and make the Perch phone link open the device dialer.
+- [x] Verify scan timing, stress values, and phone-link behavior.

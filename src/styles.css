@@ -260,6 +260,8 @@
 .sequence-road { z-index: 0; }
 .sequence-scan-road { z-index: 4; animation-name: sequence-scan-road; }
 .sequence-scan { z-index: 5; animation: sequence-scan linear both; animation-timeline: --perch-sequence; animation-range: entry 0% exit 100%; }
+.sequence-scan { pointer-events: none; }
+.sequence-arrival a[href^="tel:"] { pointer-events: auto; }
 .sequence-poster .poster-image { animation-name: sequence-image-drift; }
 .sequence-poster, .sequence-poster .poster-image, .sequence-poster .poster-copy { will-change: transform, opacity; backface-visibility: hidden; }
 .sequence-arrival .poster-copy { animation-name: sequence-arrival-copy; }
