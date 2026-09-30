@@ -452,8 +452,9 @@
   100% { opacity: 1; transform: translateY(-7rem); }
 }
 @keyframes photo-pass {
-  0%, 24% { opacity: 0; transform: translate(-27%, 38svh) rotate(-7deg) scale(.96); }
-  31% { opacity: .45; transform: translate(-21%, 30svh) rotate(-5deg) scale(.98); }
+  0% { opacity: 0; transform: translate(-27%, 95svh) rotate(-7deg) scale(.96); }
+  24% { opacity: 0; transform: translate(-27%, 40svh) rotate(-7deg) scale(.96); }
+  31% { opacity: .45; transform: translate(-21%, 35svh) rotate(-5deg) scale(.98); }
   37% { opacity: 1; transform: translate(-5%, 14svh) rotate(-3deg) scale(1); }
   65% { opacity: 1; transform: translate(5%, -10svh) rotate(-1deg) scale(1.03); }
   75% { opacity: 1; transform: translate(10%, -19svh) rotate(0deg) scale(1.03); }
@@ -461,8 +462,9 @@
   100% { opacity: 0; transform: translate(112%, -36svh) rotate(9deg) scale(.95); }
 }
 @keyframes photo-pass-reverse {
-  0%, 24% { opacity: 0; transform: translate(-27%, 38svh) rotate(7deg) scale(.96); }
-  31% { opacity: .45; transform: translate(-21%, 30svh) rotate(5deg) scale(.98); }
+  0% { opacity: 0; transform: translate(-27%, 95svh) rotate(7deg) scale(.96); }
+  24% { opacity: 0; transform: translate(-27%, 40svh) rotate(7deg) scale(.96); }
+  31% { opacity: .45; transform: translate(-21%, 35svh) rotate(5deg) scale(.98); }
   37% { opacity: 1; transform: translate(-5%, 14svh) rotate(3deg) scale(1); }
   65% { opacity: 1; transform: translate(5%, -10svh) rotate(1deg) scale(1.03); }
   75% { opacity: 1; transform: translate(10%, -19svh) rotate(0deg) scale(1.03); }
@@ -470,7 +472,8 @@
   100% { opacity: 0; transform: translate(112%, -36svh) rotate(-9deg) scale(.95); }
 }
 @keyframes caption-pass {
-  0%, 24% { opacity: 0; transform: translate(29%, 24svh) rotate(7deg); }
+  0% { opacity: 0; transform: translate(29%, 95svh) rotate(7deg); }
+  24% { opacity: 0; transform: translate(29%, 20svh) rotate(7deg); }
   31% { opacity: .45; transform: translate(23%, 18svh) rotate(5deg); }
   37% { opacity: 1; transform: translate(5%, 14svh) rotate(2deg); }
   65% { opacity: 1; transform: translate(-5%, -10svh) rotate(-1deg); }
