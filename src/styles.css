@@ -241,7 +241,7 @@
   to { transform: scale(1.2) translateY(-7%); }
 }
 @keyframes arrival-fade { 0%, 20% { opacity: 0; } 40%, 100% { opacity: 1; } }
-@keyframes arrival-out { 0%, 68% { opacity: 1; } 85%, 100% { opacity: 0; } }
+@keyframes arrival-out { 0%, 42% { opacity: 1; } 65%, 100% { opacity: 0; } }
 @keyframes poster-reveal {
   0% { opacity: 0; transform: translateY(7rem); }
   35%, 70% { opacity: 1; transform: translateY(0); }
@@ -250,7 +250,7 @@
 @keyframes handoff-guilt { 0%, 28% { opacity: 1; } 40%, 100% { opacity: 0; } }
 @keyframes handoff-dark { 0%, 28% { opacity: 0; } 40%, 55% { opacity: 1; } 70%, 100% { opacity: 0; } }
 @keyframes handoff-emotions { 0%, 55% { opacity: 0; } 70%, 100% { opacity: 1; } }
-@keyframes handoff-text { 0%, 28% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes handoff-text { 0%, 10% { opacity: 0; } 18%, 28% { opacity: 1; } 40%, 100% { opacity: 0; } }
 @keyframes handoff-text-emotions { 0%, 62% { opacity: 0; } 70%, 100% { opacity: 1; } }
 @keyframes photo-pass {
   0% { opacity: 0; transform: translate(-80%, 95svh) rotate(-9deg) scale(.94); }
