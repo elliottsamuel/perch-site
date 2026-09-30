@@ -55,7 +55,7 @@ export const moments: Moment[] = [
   },
   {
     id: "treatment", date: "JUL 09, 2025", day: 98, title: "The long middle",
-    line: "Appointments, treatments, and the ordinary life that has to keep going around them.", moment: 8.4, baseline: 8.4,
+    line: "Appointments, treatments, and everything else.", moment: 8.4, baseline: 8.4,
     image: hospital, imageAlt: "A quiet hospital room with a parent beside the bed",
   },
   {
