@@ -37,17 +37,15 @@ export function Journey() {
       const onRoad = firstRect.top < viewport && Boolean(emotionsRect && emotionsRect.top > -viewport * 0.5) && !betweenPosters;
       setRoadVisible(onRoad);
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
-      // The timeline follows the artwork rather than the much taller scene sections.
-      // Keep the prior date until the incoming artwork is visibly in frame.
+      // Each artwork begins its entrance at a known point in its view timeline.
+      // The dated marker waits for that entrance instead of following section edges.
       let visibleIndex = 0;
       sectionRefs.current.forEach((section, index) => {
         if (!section) return;
-        const poster = section.classList.contains("poster-scene");
-        const graphic = section.querySelector<HTMLElement>(poster ? ".poster-copy" : ".scene-caption");
-        const stage = poster ? section.querySelector<HTMLElement>(".poster-stage") : null;
-        if (!graphic || Number.parseFloat(getComputedStyle(graphic).opacity) < 0.35 || (stage && Number.parseFloat(getComputedStyle(stage).opacity) < 0.35)) return;
-        const rect = graphic.getBoundingClientRect();
-        if (rect.bottom > viewport * 0.18 && rect.top < viewport * 0.75) visibleIndex = index;
+        const rect = section.getBoundingClientRect();
+        const progress = (viewport - rect.top) / (rect.height + viewport);
+        const entrance = section.classList.contains("arrival-scene") ? 0.23 : section.classList.contains("poster-scene") ? 0.32 : 0.25;
+        if (progress >= entrance) visibleIndex = index;
       });
       setActive(visibleIndex);
     };
