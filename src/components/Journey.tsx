@@ -6,6 +6,7 @@ import road from "@/assets/journey-river-sparse.jpg";
 export function Journey() {
   const [active, setActive] = useState(0);
   const [inJourney, setInJourney] = useState(false);
+  const [showSkip, setShowSkip] = useState(false);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const roadRef = useRef<HTMLDivElement | null>(null);
@@ -23,11 +24,18 @@ export function Journey() {
       // every scene or repainting the fixed road while the opening animates.
       if (firstRect.top > viewport || lastRect.bottom < 0) {
         setInJourney(false);
+        setShowSkip(false);
         roadRef.current?.style.setProperty("--road-opacity", "0");
         return;
       }
       const activeJourney = firstRect.top <= viewport * 0.55 && lastRect.bottom > viewport * 0.45;
       setInJourney(activeJourney);
+      const dayTwo = sectionRefs.current[1]?.getBoundingClientRect();
+      const perchMarker = sectionRefs.current[6]?.getBoundingClientRect();
+      // Offer the shortcut as Day 2 leaves, then remove it as Perch arrives.
+      setShowSkip(Boolean(dayTwo && perchMarker &&
+        (viewport - dayTwo.top) / (dayTwo.height + viewport) >= 0.68 &&
+        perchMarker.top > viewport * 0.45));
 
       // The road is present as soon as the story starts fading in over the
       // opening, so the entrance is one continuous fade instead of a pop.
@@ -197,8 +205,8 @@ export function Journey() {
       <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-1/2 z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <span className="timeline-endpoint">APR ’25</span>
         <div className="relative flex w-full flex-1 flex-col items-center justify-between py-4">
-          <div className="absolute inset-y-5 left-1/2 w-px -translate-x-1/2 bg-sage/35" />
-          <div className="absolute left-1/2 top-5 w-px -translate-x-1/2 bg-gold transition-[height] duration-500" style={{ height: `calc((100% - 2.5rem) * ${active / (moments.length - 1)})` }} />
+           <div className="absolute inset-y-[26px] left-1/2 w-px -translate-x-1/2 bg-sage/35" />
+           <div className="absolute left-1/2 top-[26px] w-px -translate-x-1/2 bg-gold transition-[height] duration-500" style={{ height: `calc((100% - 3.25rem) * ${active / (moments.length - 1)})` }} />
           {moments.map((m, i) => (
             <Button
               key={m.id}
@@ -219,6 +227,16 @@ export function Journey() {
         </div>
         <span className="timeline-endpoint">AUG ’26</span>
       </nav>
+       <Button
+         type="button"
+         variant="secondary"
+         tabIndex={showSkip ? 0 : -1}
+         aria-hidden={!showSkip}
+         onClick={() => sectionRefs.current[6]?.scrollIntoView({ behavior: "smooth", block: "start" })}
+         className={`fixed bottom-7 left-1/2 z-30 h-9 -translate-x-1/2 rounded-sm border border-border px-4 font-sans text-xs shadow-soft transition-opacity duration-500 md:bottom-10 ${showSkip ? "opacity-100" : "pointer-events-none opacity-0"}`}
+       >
+         Skip to Day 154
+       </Button>
 
        {scenes.slice(0, 6)}
        {perchSequence}

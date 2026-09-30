@@ -17,3 +17,4 @@
 - Keep the final call invitation in its own sticky full-height chapter after the bios, with the phone number as its primary focal point, so the ending slides over the bios and rests in place.
 - Preload only opening-critical images in the index head, then load remaining journey imagery in small background batches without gating the opening scroll; this preserves bandwidth and keeps the introduction immediately usable.
 - Move the opening quotes and statement card with native sticky scrolling and run its fades on the root scroll timeline (script only as fallback); scripted scroll transforms lag the finger on phones and caused the choppiness.
+- Keep the Day 154 shortcut tied to Day 2 departure and Perch arrival within Journey’s existing scroll observer, so it fades with the story and never lingers beyond Perch.

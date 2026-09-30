@@ -84,7 +84,7 @@ export const moments: Moment[] = [
   },
   {
     id: "games", date: "MAR 05, 2026", day: 337, title: "Board games and books",
-    line: "With the generous support of a hospital donor, the family receives board games and books designed to bring them closer. Long hours together fill with more laughter.",
+    line: "With the generous support of a hospital donor, the family receives a delivery facilitated by Perch: board games and books designed to bring them closer. Long hours together fill with more laughter.",
     moment: 3.3, baseline: 3.6, image: games, imageAlt: "A family laughing over a board game in a hospital room",
     callout: "Baseline at its lowest yet", color: true, presentation: "poster",
   },
