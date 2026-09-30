@@ -20,6 +20,6 @@
 - [x] Retune snapshot entrance, drift, and exit to the middle half of the viewport; bridge guilt, scan, and emotions with a dark fade.
 - [x] Preload priority scene images and refine poster text placement, Perch program copy, evidence emphasis, and footer logo.
 - [x] Verify the full story on phone and desktop.
-- [ ] Retune snapshot passes so they rise visibly from the bottom margins, meet in-frame, drift, and separate near the top.
-- [ ] Remove the moving intro layer and rebuild the guilt-to-scan-to-emotions handoff as image fades with a seamless reveal.
-- [ ] Update evidence emphasis and verify the revised choreography on phone and desktop.
+- [x] Retune snapshot passes so they rise visibly from the bottom margins, meet in-frame, drift, and separate near the top.
+- [x] Remove the moving intro layer and rebuild the guilt-to-scan-to-emotions handoff as image fades with a seamless reveal.
+- [x] Update evidence emphasis and verify the revised choreography on phone and desktop.
