@@ -233,10 +233,10 @@
   z-index: 2;
 }
 .sequence-marker { position: absolute; left: 0; height: 1px; width: 1px; }
-.marker-arrival { top: 8.5%; }
-.marker-guilt { top: 29%; }
-.marker-scan { top: 58.5%; }
-.marker-emotions { top: 80.5%; }
+.marker-arrival { top: 13%; }
+.marker-guilt { top: 36%; }
+.marker-scan { top: 66.7%; }
+.marker-emotions { top: 85%; }
 .sequence-road,
 .sequence-scan-road {
   background-repeat: repeat-y;
@@ -261,6 +261,7 @@
 .sequence-scan-road { z-index: 4; animation-name: sequence-scan-road; }
 .sequence-scan { z-index: 5; animation: sequence-scan linear both; animation-timeline: --perch-sequence; animation-range: entry 0% exit 100%; }
 .sequence-poster .poster-image { animation-name: sequence-image-drift; }
+.sequence-poster, .sequence-poster .poster-image, .sequence-poster .poster-copy { will-change: transform, opacity; backface-visibility: hidden; }
 .sequence-arrival .poster-copy { animation-name: sequence-arrival-copy; }
 .sequence-guilt .poster-copy { animation-name: sequence-guilt-copy; }
 .sequence-emotions .poster-copy { animation-name: sequence-emotions-copy; }
@@ -340,12 +341,14 @@
 }
 @keyframes sequence-scan-photo {
   0%, 57% { transform: translateX(-85%) rotate(-7deg); }
-  66%, 76% { transform: translateX(-4%) rotate(-2deg); }
+  66% { transform: translate(-6%, 5svh) rotate(-2deg); }
+  76% { transform: translate(2%, -5svh) rotate(-1deg); }
   82%, 100% { transform: translateX(85%) rotate(6deg); }
 }
 @keyframes sequence-scan-caption {
   0%, 57% { transform: translateX(90%) rotate(7deg); }
-  66%, 76% { transform: translateX(4%) rotate(2deg); }
+  66% { transform: translate(6%, 5svh) rotate(2deg); }
+  76% { transform: translate(-2%, -5svh) rotate(1deg); }
   82%, 100% { transform: translateX(-90%) rotate(-6deg); }
 }
 @keyframes sequence-emotions {
