@@ -126,7 +126,7 @@ function Index() {
             <div className="evidence-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
               <div className="evidence-card mx-auto flex max-h-full w-full max-w-4xl flex-col justify-center gap-14 overflow-y-auto text-foreground md:gap-20">
                <div>
-                   <p className="font-serif text-2xl leading-snug md:text-4xl">Across 14 studies of 1,646 parents of children with cancer, when parents struggled emotionally, their children’s quality of life suffered too.</p>
+                    <p className="font-serif text-2xl leading-snug md:text-4xl">Across 14 studies of 1,646 parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
                </div>
                 <div>
@@ -182,7 +182,7 @@ function Index() {
                   className="h-24 w-24 rounded-full object-cover grayscale md:h-40 md:w-40"
                 />
                 <h3 className="mt-3 text-2xl md:mt-7">{p.name}</h3>
-                 <p className="mt-1 max-w-md text-base leading-relaxed text-muted-foreground md:mt-4">
+                  <p className="mt-1 max-w-md text-[0.9375rem] leading-relaxed text-muted-foreground md:mt-4">
                   {p.bio}
                 </p>
               </div>
@@ -191,27 +191,24 @@ function Index() {
           </div>
         </section>
 
-        {/* Contact */}
-        <section
-          id="contact"
-           className="relative z-10 border-t border-border bg-card px-8 py-28 text-center md:py-40"
-        >
-          <a
-            href="#contact"
-            className="inline-block border border-sage px-10 py-4 font-serif text-lg text-sage transition-colors duration-500 hover:bg-sage hover:text-primary-foreground"
-          >
-            Get in touch
-          </a>
-        </section>
+         {/* Final invitation */}
+         <section id="contact" className="closing-chapter relative z-20 bg-card">
+           <div className="sticky top-0 flex h-svh flex-col items-center justify-center bg-card px-6 py-16 text-center">
+             <div className="flex w-full max-w-2xl flex-col items-center">
+               <img src={logo.url} alt="Perch" className="h-auto w-full max-w-[220px] md:max-w-[300px]" />
+               <p className="mt-1 font-serif text-base leading-snug text-muted-foreground md:mt-2 md:text-xl">Giving caregivers a place to land</p>
+               <p className="mt-14 font-serif text-2xl leading-tight text-foreground md:mt-20 md:text-3xl">Leave us a message with your thoughts.</p>
+               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">(And your contact info if you’d like to stay in touch.)</p>
+               <ArrowDown className="mt-7 h-8 w-8 stroke-[1.25] text-sage md:mt-9" aria-hidden="true" />
+               <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="mt-5 touch-manipulation whitespace-nowrap font-serif text-[clamp(2.1rem,5vw,4rem)] leading-none text-sage underline decoration-gold decoration-1 underline-offset-8 transition-colors hover:text-sage-deep focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-sage">
+                 (833) 56-PERCH
+               </a>
+               <p className="mt-5 text-xs uppercase text-muted-foreground">Tap to call</p>
+             </div>
+             <p className="absolute bottom-6 text-xs text-muted-foreground md:bottom-10">© {new Date().getFullYear()} Perch</p>
+           </div>
+         </section>
       </main>
-
-       <footer className="relative z-10 flex flex-col items-center bg-background px-8 pb-12 pt-24 text-center md:pt-32">
-        <img src={logo.url} alt="Perch" className="h-auto w-full max-w-[680px]" />
-        <p className="mt-2 font-serif text-2xl leading-snug text-muted-foreground md:mt-4 md:text-4xl">Giving caregivers a place to land</p>
-        <p className="mt-16 text-xs text-muted-foreground md:mt-24">
-          © {new Date().getFullYear()} Perch
-        </p>
-      </footer>
     </div>
   );
 }
