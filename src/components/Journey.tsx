@@ -14,19 +14,6 @@ export function Journey() {
   const roadRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset["idx"]));
-        });
-      },
-      { rootMargin: "-40% 0px -40% 0px", threshold: 0 },
-    );
-    sectionRefs.current.forEach((el) => { if (el) observer.observe(el); });
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const updateVisibility = () => {
       const first = sectionRefs.current[0];
       const last = sectionRefs.current[sectionRefs.current.length - 1];
@@ -45,6 +32,17 @@ export function Journey() {
       const onRoad = firstRect.top < viewport && Boolean(emotionsRect && emotionsRect.top > -viewport * 0.5);
       setRoadVisible(onRoad);
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
+      // The timeline follows the artwork rather than the much taller scene sections.
+      // Keep the prior date until the incoming artwork is visibly in frame.
+      let visibleIndex = 0;
+      sectionRefs.current.forEach((section, index) => {
+        if (!section) return;
+        const graphic = section.querySelector<HTMLElement>(section.classList.contains("poster-scene") ? ".poster-stage" : ".scene-photo");
+        if (!graphic || Number.parseFloat(getComputedStyle(graphic).opacity) < 0.35) return;
+        const rect = graphic.getBoundingClientRect();
+        if (rect.bottom > viewport * 0.18 && rect.top < viewport * 0.75) visibleIndex = index;
+      });
+      setActive(visibleIndex);
     };
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
@@ -135,7 +133,6 @@ export function Journey() {
       <Meters
         momentValue={current.moment}
         baselineValue={current.baseline}
-        {...(current.callout ? { callout: current.callout } : {})}
         visible={meterVisible}
       />
 

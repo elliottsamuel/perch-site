@@ -17,10 +17,9 @@ function Bar({ label, value, onInfo }: { label: string; value: number; onInfo: (
   );
 }
 
-export function Meters({ momentValue, baselineValue, callout, visible }: {
+export function Meters({ momentValue, baselineValue, visible }: {
   momentValue: number;
   baselineValue: number;
-  callout?: string;
   visible: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -56,7 +55,6 @@ export function Meters({ momentValue, baselineValue, callout, visible }: {
         <Button type="button" variant="ghost" size="icon" aria-label="About the stress meter" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="h-7 w-7 text-muted-foreground hover:text-foreground"><Info /></Button>
       </div>
         <div className="flex gap-6"><Bar label="In the moment" value={momentValue} onInfo={() => setOpen(true)} /><Bar label="Baseline" value={baselineValue} onInfo={() => setOpen(true)} /></div>
-      {callout && <p className="mt-2 text-[0.7rem] text-muted-foreground">{callout}</p>}
     </div>
   );
 }
