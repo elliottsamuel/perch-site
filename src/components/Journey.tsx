@@ -29,7 +29,12 @@ export function Journey() {
       const emotionsRect = sectionRefs.current[9]?.getBoundingClientRect();
       // Keep the same road underneath the three fade handoffs, through the
       // point where the emotions poster has completely covered the frame.
-      const onRoad = firstRect.top < viewport && Boolean(emotionsRect && emotionsRect.top > -viewport * 0.5);
+      const arrivalRect = sectionRefs.current[6]?.getBoundingClientRect();
+      const guiltRect = sectionRefs.current[7]?.getBoundingClientRect();
+      // Once the Perch poster is opaque, keep the road out of its handoff to guilt.
+      // Restore it beneath the difficult scan after guilt has cleared the frame.
+      const betweenPosters = Boolean(arrivalRect && guiltRect && arrivalRect.top < -viewport * 0.2 && guiltRect.bottom > viewport * 0.5);
+      const onRoad = firstRect.top < viewport && Boolean(emotionsRect && emotionsRect.top > -viewport * 0.5) && !betweenPosters;
       setRoadVisible(onRoad);
       roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
       // The timeline follows the artwork rather than the much taller scene sections.
@@ -37,8 +42,10 @@ export function Journey() {
       let visibleIndex = 0;
       sectionRefs.current.forEach((section, index) => {
         if (!section) return;
-        const graphic = section.querySelector<HTMLElement>(section.classList.contains("poster-scene") ? ".poster-stage" : ".scene-photo");
-        if (!graphic || Number.parseFloat(getComputedStyle(graphic).opacity) < 0.35) return;
+        const poster = section.classList.contains("poster-scene");
+        const graphic = section.querySelector<HTMLElement>(poster ? ".poster-copy" : ".scene-caption");
+        const stage = poster ? section.querySelector<HTMLElement>(".poster-stage") : null;
+        if (!graphic || Number.parseFloat(getComputedStyle(graphic).opacity) < 0.35 || (stage && Number.parseFloat(getComputedStyle(stage).opacity) < 0.35)) return;
         const rect = graphic.getBoundingClientRect();
         if (rect.bottom > viewport * 0.18 && rect.top < viewport * 0.75) visibleIndex = index;
       });
