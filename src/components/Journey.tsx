@@ -62,7 +62,7 @@ export function Journey() {
               className={`relative z-10 grid h-5 w-5 place-items-center rounded-full p-0 transition-transform duration-300 hover:scale-125 hover:bg-transparent ${i === active ? "scale-125" : ""}`}
             >
                <span className={`block rounded-full transition-all duration-300 ${i === active ? "h-3 w-3 bg-gold" : i < active ? "h-2 w-2 bg-gold/75" : "h-2 w-2 bg-card/70"}`} />
-               {i === active && <span className="absolute left-6 whitespace-nowrap bg-ink/90 px-1.5 py-1 font-sans text-[0.6rem] font-medium text-card md:left-9">{m.date}</span>}
+               {i === active && !m.presentation && <span className="absolute left-6 whitespace-nowrap bg-ink/90 px-1.5 py-1 font-sans text-[0.6rem] font-medium text-card md:left-9">{m.date}</span>}
             </Button>
           ))}
         </div>
@@ -90,13 +90,13 @@ export function Journey() {
               <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
                 <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
                 <div className="poster-shade absolute inset-0" />
-                <div className={`poster-copy relative z-10 mb-36 ml-20 mr-5 max-w-2xl text-card md:mb-24 md:ml-36 lg:ml-48 ${m.presentation === "card-poster" ? "poster-card border-l-2 border-gold bg-card/95 px-5 py-6 text-foreground shadow-xl backdrop-blur-sm md:px-9 md:py-9" : ""}`}>
+                <div className={`poster-copy relative z-10 mb-36 ml-20 mr-5 max-w-2xl text-card md:mb-24 md:ml-36 lg:ml-48 ${m.presentation === "card-poster" ? "poster-card border-l-2 border-gold bg-card/95 px-4 py-4 text-foreground shadow-xl backdrop-blur-sm md:px-9 md:py-9" : ""}`}>
                   <div className={`mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase ${m.presentation === "card-poster" ? "text-muted-foreground" : "text-card/90"}`}>
                     <span>Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
                   </div>
                   {m.eyebrow && <p className={`mb-3 font-sans text-xs uppercase ${m.presentation === "card-poster" ? "text-sage" : "text-gold"}`}>{m.eyebrow}</p>}
-                  <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
-                  <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
+                  <h2 className={`${m.presentation === "card-poster" ? "text-3xl md:text-5xl" : "text-4xl md:text-7xl"} leading-[1.05]`}>{m.title}</h2>
+                  <p className={`${m.presentation === "card-poster" ? "mt-3" : "mt-4 md:mt-6"} max-w-lg text-sm leading-relaxed md:text-xl`}>{m.line}</p>
                   {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85">(833) 567-3724 — Try it. Call now.</p></div>}
                 </div>
               </div>
