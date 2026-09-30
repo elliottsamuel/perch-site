@@ -97,8 +97,6 @@ function Index() {
         // Distance scrolled since the white quote section pinned to the top.
         const pinned = -top;
         const hold = viewport * 0.3;
-        const enter = clamp((viewport - top) / viewport);
-        const quoteOpacity = clamp(0.35 + (viewport - top) / viewport * 1.3);
         const quoteShift = Math.max(0, pinned - hold);
         // The sage arrives quickly while the quotes are leaving; the card keeps
         // sliding into place after the green has finished, then the callout
@@ -108,8 +106,6 @@ function Index() {
         const callout = clamp((pinned - (hold + viewport * 1.3)) / (viewport * 0.2));
         const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
-        introRef.current?.style.setProperty("--intro-dim", String(enter * 0.28));
-        evidenceRef.current?.style.setProperty("--quote-opacity", String(quoteOpacity));
         evidenceRef.current?.style.setProperty("--quote-shift", `${-quoteShift}px`);
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - green));
         openingRef.current?.style.setProperty("--opening-base-opacity", top <= 0 ? "1" : "0");
@@ -142,7 +138,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <main>
+       <main className="opening-timeline-scope">
         {/* Intro */}
           <section ref={introRef} className="intro-scroll fixed inset-0 h-svh bg-background">
           <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 z-10 bg-ink" />

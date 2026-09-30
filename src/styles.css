@@ -207,17 +207,20 @@
 }
 
 .intro-scroll { z-index: 0; }
+.opening-timeline-scope { timeline-scope: --evidence-intro; }
 .timeline-dot-future { background: color-mix(in oklab, var(--sage) 45%, var(--background)); }
 .timeline-dot-past { background: color-mix(in oklab, var(--gold) 75%, var(--background)); }
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
-.evidence-scroll { height: 285svh; overflow: clip; }
+.evidence-scroll { height: 285svh; overflow: clip; view-timeline-name: --evidence-intro; view-timeline-axis: block; }
 .loading-spinner { display: block; width: 1.25rem; height: 1.25rem; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; opacity: .55; animation: loading-turn 1100ms linear infinite; }
 @keyframes loading-turn { to { transform: rotate(360deg); } }
 .ready-content { animation: ready-appear 450ms ease-out both; }
 @keyframes ready-appear { from { opacity: 0; } to { opacity: 1; } }
-.intro-dim { opacity: var(--intro-dim, 0); }
+.intro-dim { opacity: 0; animation: intro-dim-in linear both; animation-timeline: --evidence-intro; animation-range: entry 0% entry 100%; }
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
-.evidence-card { position: relative; opacity: var(--quote-opacity, .35); transform: translate3d(0, var(--quote-shift, 0px), 0); }
+.evidence-card { position: relative; opacity: 1; transform: translate3d(0, var(--quote-shift, 0px), 0); animation: quotes-in linear both; animation-timeline: --evidence-intro; animation-range: entry 0% entry 50%; }
+@keyframes intro-dim-in { from { opacity: 0; } to { opacity: .28; } }
+@keyframes quotes-in { from { opacity: .35; } to { opacity: 1; } }
 .platform-scroll { height: 20svh; }
 .opening-base { opacity: var(--opening-base-opacity, 0); }
 .opening-green { opacity: var(--green-opacity, 0); }
