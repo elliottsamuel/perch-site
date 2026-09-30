@@ -69,7 +69,7 @@ function Index() {
           const green = clamp((viewport * 1.5 - evidenceBottom) / (viewport * 0.48));
          const statement = clamp((viewport * 0.8 - platformTop) / (viewport * 0.65));
          const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
-          const callout = clamp((viewport * 0.08 - platformTop) / (viewport * 0.26));
+          const callout = clamp((-platformTop - viewport * 0.15) / (viewport * 0.2));
           evidenceRef.current?.style.setProperty("--evidence-opacity", String(1 - green));
          openingRef.current?.style.setProperty("--green-opacity", String(green * (1 - story)));
          platformRef.current?.style.setProperty("--statement-opacity", String(statement * (1 - story)));
@@ -156,18 +156,18 @@ function Index() {
 
         {/* Team */}
          <section className="closing-chapter relative z-10 border-t border-border bg-background">
-          <div className="sticky top-0 flex min-h-svh flex-col justify-center bg-background px-8 py-12 md:px-24 md:py-24">
+          <div className="sticky top-0 flex min-h-svh flex-col justify-center bg-background px-8 py-6 md:px-24 md:py-24">
           <p className="label-eyebrow">Who we are</p>
-          <div className="mt-8 grid max-w-5xl gap-9 md:mt-14 md:grid-cols-2 md:gap-16">
+          <div className="mt-6 grid max-w-5xl gap-5 md:mt-14 md:grid-cols-2 md:gap-16">
             {team.map((p) => (
               <div key={p.name}>
                 <img
                   src={p.photo}
                   alt={p.name}
-                  className="h-32 w-32 rounded-full object-cover grayscale md:h-40 md:w-40"
+                  className="h-24 w-24 rounded-full object-cover grayscale md:h-40 md:w-40"
                 />
-                <h3 className="mt-4 text-2xl md:mt-7">{p.name}</h3>
-                 <p className="mt-2 max-w-md text-base leading-relaxed text-muted-foreground md:mt-4">
+                <h3 className="mt-3 text-2xl md:mt-7">{p.name}</h3>
+                 <p className="mt-1 max-w-md text-base leading-relaxed text-muted-foreground md:mt-4">
                   {p.bio}
                 </p>
               </div>
