@@ -234,9 +234,22 @@
 }
 .contact-frame {
   color: var(--linen);
+  isolation: isolate;
   animation: contact-content-in linear both;
   animation-timeline: --contact-chapter;
   animation-range: entry 12% entry 100%;
+}
+.contact-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(to bottom, transparent 0%, var(--contact-sage) 38%, var(--contact-sage) 100%);
+  pointer-events: none;
+}
+.contact-frame > * {
+  position: relative;
+  z-index: 1;
 }
 .contact-call {
   box-shadow:
