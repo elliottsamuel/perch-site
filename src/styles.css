@@ -246,12 +246,12 @@
   35%, 70% { opacity: 1; transform: translateY(0); }
   100% { opacity: 1; transform: translateY(-6rem); }
 }
-@keyframes handoff-guilt { 0%, 32% { opacity: 1; } 42%, 100% { opacity: 0; } }
-@keyframes handoff-dark { 0%, 32% { opacity: 0; } 42%, 58% { opacity: 1; } 70%, 100% { opacity: 0; } }
-@keyframes handoff-emotions { 0%, 58% { opacity: 0; } 70%, 100% { opacity: 1; } }
-@keyframes guilt-shade { 0%, 32% { opacity: 1; } 42%, 100% { opacity: 0; } }
+@keyframes handoff-guilt { 0%, 28% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes handoff-dark { 0%, 28% { opacity: 0; } 40%, 55% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes handoff-emotions { 0%, 55% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes guilt-shade { 0%, 28% { opacity: 1; } 40%, 100% { opacity: 0; } }
 @keyframes emotions-shade { 0%, 58% { opacity: 0; } 70%, 100% { opacity: 1; } }
-@keyframes guilt-copy { 0%, 25% { opacity: 1; } 39%, 100% { opacity: 0; } }
+@keyframes guilt-copy { 0%, 28% { opacity: 1; } 40%, 100% { opacity: 0; } }
 @keyframes emotions-copy { 0%, 70% { opacity: 0; } 80%, 100% { opacity: 1; } }
 @keyframes photo-pass {
   0% { opacity: 0; transform: translate(-80%, 95svh) rotate(-9deg) scale(.94); }
