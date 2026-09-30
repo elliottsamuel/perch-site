@@ -108,7 +108,7 @@ function Index() {
          <div aria-hidden="true" className="h-svh" />
 
         {/* Evidence */}
-          <section id="evidence" ref={evidenceRef} className="evidence-scroll relative z-10">
+          <section id="evidence" ref={evidenceRef} className="evidence-scroll relative z-20">
             <div className="evidence-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
               <div className="evidence-card mx-auto flex max-h-full w-full max-w-4xl flex-col justify-center gap-14 overflow-y-auto text-foreground md:gap-20">
                <div>
@@ -124,9 +124,9 @@ function Index() {
          </section>
 
           <div ref={openingRef} className="opening-overlay pointer-events-none fixed inset-0 z-10" aria-hidden="true">
-            <div className="opening-green absolute inset-0 bg-sage-deep" />
+            <div className="opening-green absolute inset-0 bg-opening-sage" />
           </div>
-           <section ref={platformRef} className="platform-scroll pointer-events-none relative z-10">
+           <section ref={platformRef} className="platform-scroll pointer-events-none relative z-30">
             <div className="platform-frame pointer-events-none fixed inset-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
                <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:px-10">
                  <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
