@@ -91,3 +91,4 @@
 - [x] Verify opening and final frame on phone and desktop.
 - [x] Remove the unnecessary opening wait and make the later loading cue quieter.
 - [x] Check immediate scrolling while story images are delayed.
+- [x] Keep quotes visible during fast first swipes and smooth the statement/story handoffs without changing the design.

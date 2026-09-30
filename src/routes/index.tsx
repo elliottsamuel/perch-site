@@ -83,9 +83,15 @@ function Index() {
 
   useEffect(() => {
     let frame = 0;
+    const firstStage = journeyRef.current?.querySelector<HTMLElement>(".journey-scene[data-idx='0'] .scene-stage");
+    const journeyRoad = journeyRef.current?.querySelector<HTMLElement>(".journey-road");
+    let storyAbove = false;
+    let openingSettled = false;
+    let storySettled = false;
     const update = () => {
-      cancelAnimationFrame(frame);
+      if (frame) return;
       frame = requestAnimationFrame(() => {
+        frame = 0;
         const viewport = window.innerHeight;
         const clamp = (value: number) => Math.min(1, Math.max(0, value));
         const evidence = evidenceRef.current?.getBoundingClientRect();
@@ -94,8 +100,6 @@ function Index() {
         // Distance scrolled since the white quote section pinned to the top.
         const pinned = -top;
         const hold = viewport * 0.3;
-        const enter = clamp((viewport - top) / viewport);
-        const quoteOpacity = clamp((viewport - top) / (viewport * 0.85));
         const quoteShift = Math.max(0, pinned - hold);
         // The sage arrives quickly while the quotes are leaving; the card keeps
         // sliding into place after the green has finished, then the callout
@@ -105,19 +109,38 @@ function Index() {
         const callout = clamp((pinned - (hold + viewport * 1.3)) / (viewport * 0.2));
         const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
-        introRef.current?.style.setProperty("--intro-dim", String(enter * 0.28));
-        evidenceRef.current?.style.setProperty("--quote-opacity", String(quoteOpacity));
-        evidenceRef.current?.style.setProperty("--quote-shift", `${-quoteShift}px`);
-        evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - green));
-        openingRef.current?.style.setProperty("--opening-base-opacity", top <= 0 ? "1" : "0");
-        openingRef.current?.style.setProperty("--green-opacity", String(green * statementFade));
-        platformRef.current?.style.setProperty("--statement-opacity", String(statementFade));
-        platformRef.current?.style.setProperty("--statement-rise", `${(1 - rise) * 80}svh`);
-        platformRef.current?.style.setProperty("--statement-exit", `${-story * 100}svh`);
-        platformRef.current?.style.setProperty("--callout-opacity", String(callout * (1 - story)));
-        platformRef.current?.style.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
-        journeyRef.current?.style.setProperty("--story-opacity", String(story));
-        journeyRef.current?.style.setProperty("--story-z", story > 0 && story < 1 ? "40" : "auto");
+        const evidenceStyle = evidenceRef.current?.style;
+        const openingStyle = openingRef.current?.style;
+        const platformStyle = platformRef.current?.style;
+        // Stop updating the quote layer after it leaves the viewport, but
+        // resume immediately if someone scrolls back into the opening.
+        if (!openingSettled || top > -viewport * 2) {
+          evidenceStyle?.setProperty("--quote-shift", `${-quoteShift}px`);
+          evidenceStyle?.setProperty("--evidence-bg-opacity", String(1 - green));
+          openingStyle?.setProperty("--opening-base-opacity", top <= 0 ? "1" : "0");
+          platformStyle?.setProperty("--statement-rise", `${(1 - rise) * 80}svh`);
+          openingSettled = top <= -viewport * 2;
+        }
+        const updateStory = !storySettled || story < 1;
+        if (updateStory) {
+          openingStyle?.setProperty("--green-opacity", String(green * statementFade));
+          platformStyle?.setProperty("--statement-opacity", String(statementFade));
+          platformStyle?.setProperty("--statement-exit", `${-story * 100}svh`);
+          platformStyle?.setProperty("--callout-opacity", String(callout * (1 - story)));
+          platformStyle?.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
+          storySettled = story >= 1;
+        }
+        // Keep changing opacity off the long journey container: inheriting a
+        // scroll-driven variable there restyles every scene on every frame.
+        if (updateStory) {
+          firstStage?.style.setProperty("--story-opacity", String(story));
+          journeyRoad?.style.setProperty("--story-opacity", String(story));
+        }
+        const shouldBeAbove = story > 0 && story < 1;
+        if (shouldBeAbove !== storyAbove) {
+          storyAbove = shouldBeAbove;
+          if (journeyRef.current) journeyRef.current.style.zIndex = storyAbove ? "40" : "";
+        }
       });
     };
     update();
@@ -132,7 +155,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <main>
+       <main className="opening-timeline-scope">
         {/* Intro */}
           <section ref={introRef} className="intro-scroll fixed inset-0 h-svh bg-background">
           <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 z-10 bg-ink" />
@@ -152,7 +175,7 @@ function Index() {
         {/* Evidence */}
           <section id="evidence" ref={evidenceRef} className="evidence-scroll relative z-20">
             <div className="evidence-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
-              <div className="evidence-card mx-auto flex max-h-full w-full max-w-4xl flex-col justify-center gap-14 overflow-y-auto text-foreground md:gap-20">
+             <div className="evidence-card mx-auto flex max-h-full w-full max-w-4xl flex-col justify-center gap-14 overflow-y-auto text-foreground md:gap-20">
                <div>
                     <p className="font-serif text-2xl leading-snug md:text-4xl">Across 14 studies of 1,646 parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
