@@ -44,12 +44,12 @@ export function Journey() {
         if (!section) return;
         let arrived = false;
         if (index >= 6 && index <= 9) {
-          // Perch sequence keyframes: arrival visible 20%, guilt lands 43%, scan begins
-          // arriving at 61%, and emotions land at 82%. The scan switches earlier
-          // than its midpoint so its date and meter rise with the incoming artwork.
+          // The scan starts fading and sliding inward at 57%; switch its date and
+          // readings during that arrival, before it reaches the middle at 66%.
           const r = seq?.getBoundingClientRect();
           const progress = r ? (viewport - r.top) / (r.height + viewport) : 0;
-          arrived = progress >= [0.19, 0.41, 0.61, 0.81][index - 6]!;
+          const threshold = [0.19, 0.41, 0.59, 0.81][index - 6];
+          arrived = threshold !== undefined && progress >= threshold;
         }
         else if (section.classList.contains("snapshot-scene")) {
           const r = section.getBoundingClientRect();
@@ -179,7 +179,7 @@ export function Journey() {
   return (
       <div ref={containerRef} className="relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
-       <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-1/2 z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+       <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-[45%] z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <span className="timeline-endpoint">APR ’25</span>
         <div className="relative flex w-full flex-1 flex-col items-center justify-between py-4">
           <div className="absolute inset-y-5 left-1/2 w-px -translate-x-1/2 bg-card/50" />

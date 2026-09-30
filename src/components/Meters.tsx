@@ -11,7 +11,7 @@ function Bar({ label, value, onInfo }: { label: string; value: number; onInfo: (
         <Button type="button" variant="ghost" onClick={onInfo} aria-label={`About ${label} stress score ${value.toFixed(1)}`} className="h-7 min-w-9 p-0 font-serif text-base tabular-nums text-foreground underline decoration-dotted underline-offset-4">{value.toFixed(1)}</Button>
       </div>
       <div className="h-1.5 w-full overflow-hidden bg-muted md:h-2">
-        <div className={`h-full transition-[width,background-color] duration-700 ease-out ${intensity}`} style={{ width: `${value * 10}%` }} />
+        <div className={`h-full transition-[width,background-color] duration-300 ease-out ${intensity}`} style={{ width: `${value * 10}%` }} />
       </div>
     </div>
   );

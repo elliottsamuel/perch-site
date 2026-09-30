@@ -45,7 +45,7 @@ export const moments: Moment[] = [
   },
   {
     id: "more-tests", date: "APR 18, 2025", day: 16, title: "The waiting",
-    line: "Each new result seems to bring another question.", moment: 8.2, baseline: 8.2,
+    line: "Each new result seems to bring another question.", moment: 7.5, baseline: 7.5,
     image: waiting, imageAlt: "A parent waiting by a hospital window",
   },
   {

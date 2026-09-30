@@ -57,3 +57,6 @@
 57. - [x] Shorten the long-middle secondary copy and ensure the Perch number is directly callable.
 58. - [x] Trigger the difficult-scan date and stress readings as its graphic comes into frame, without changing transitions.
 59. - [x] Verify the scan timing and phone link on phone and desktop.
+- [ ] Lower both waiting scores moderately.
+- [ ] Raise the timeline slightly between the top edge and stress meter.
+- [ ] Switch December 12 and its stress readings as the scan artwork enters from the sides; verify phone and desktop.
