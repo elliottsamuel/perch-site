@@ -71,6 +71,7 @@ function Index() {
          const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
          openingRef.current?.style.setProperty("--green-opacity", String(green * (1 - story)));
          platformRef.current?.style.setProperty("--statement-opacity", String(statement * (1 - story)));
+         platformRef.current?.style.setProperty("--statement-links", statement > 0.5 && story < 0.5 ? "auto" : "none");
          journeyRef.current?.style.setProperty("--story-opacity", String(story));
       });
     };
@@ -127,7 +128,7 @@ function Index() {
               <div className="platform-card flex aspect-square w-[min(90vw,52svh,620px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:px-12">
                 <p className="font-serif text-[clamp(1.5rem,3vw,3rem)] leading-[1.13] text-ink"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
              </div>
-              <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="pointer-events-auto absolute bottom-[12%] flex flex-col items-center gap-1 text-card transition-opacity hover:opacity-70" aria-label="See how Perch works">
+              <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[12%] flex flex-col items-center gap-1 text-card transition-opacity hover:opacity-70" aria-label="See how Perch works">
                 <span className="font-serif text-xl md:text-2xl">See how Perch works</span>
                 <ArrowDown className="h-8 w-8 text-gold" aria-hidden="true" />
              </a>

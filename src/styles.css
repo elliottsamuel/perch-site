@@ -213,6 +213,7 @@
 .platform-scroll { height: 180svh; min-height: 1050px; view-timeline-name: --platform; view-timeline-axis: block; }
 .opening-green { opacity: var(--green-opacity, 0); }
 .platform-frame { opacity: var(--statement-opacity, 0); }
+.platform-link { pointer-events: var(--statement-links, none); }
 .platform-card { animation: platform-settle linear both; animation-timeline: --platform; animation-range: entry 0% exit 100%; }
 .journey-entrance { opacity: var(--story-opacity, 0); }
 @keyframes evidence-glide {

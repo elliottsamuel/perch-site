@@ -66,6 +66,6 @@
 - [x] Move the existing research statements into a pinned, full-screen evidence card immediately after the logo.
 - [x] Follow with a centered, framed Perch statement on a deep sage field and a downward journey callout.
 - [x] Place the unchanged narrative after the statement, remove Skip intro, and verify the opening on phone and desktop.
-- [ ] Restore the original light research presentation and fade its background into deep sage.
-- [ ] Center a square white Perch statement with a simple downward callout; fade the story in over it.
-- [ ] Verify the opening sequence and link on phone and desktop.
+- [x] Restore the original light research presentation and fade its background into deep sage.
+- [x] Center a square white Perch statement with a simple downward callout; fade the story in over it.
+- [x] Verify the opening sequence and link on phone and desktop.
