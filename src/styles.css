@@ -202,9 +202,11 @@
 .intro-scroll { z-index: 0; }
 .intro-dim { opacity: var(--intro-dim, 0); }
 .journey-scene { background: var(--ink); }
-.diagnosis { background: var(--ink); }
+.diagnosis { background: transparent; }
 .difficult-scan { background: var(--ink); }
 .journey-scene { view-timeline-name: --scene; view-timeline-axis: block; }
+.snapshot-scene { height: 150svh; min-height: 920px; background: transparent; }
+.snapshot-scene + .snapshot-scene { margin-top: -20svh; }
 .poster-scene { height: 150svh; min-height: 850px; }
 .arrival-scene { height: 165svh; min-height: 950px; background: var(--sage) !important; }
 .poster-stage { isolation: isolate; }
@@ -243,27 +245,41 @@
   30%, 100% { filter: brightness(1); }
 }
 @keyframes photo-pass {
-  0%, 27% { transform: translate(-110%, 12%) rotate(-8deg) scale(.96); }
-  42% { transform: translate(-5%, 3%) rotate(-3deg) scale(1); }
-  58% { transform: translate(5%, -4%) rotate(-1deg) scale(1.03); }
-  73%, 100% { transform: translate(125%, -15%) rotate(7deg) scale(.97); }
+  0% { opacity: 0; transform: translate(-112%, 48svh) rotate(-9deg) scale(.95); }
+  12% { opacity: 1; transform: translate(-82%, 34svh) rotate(-7deg) scale(.97); }
+  24% { opacity: 1; transform: translate(-62%, 20svh) rotate(-5deg) scale(.99); }
+  31% { opacity: 1; transform: translate(-4%, 10svh) rotate(-3deg) scale(1); }
+  58% { opacity: 1; transform: translate(3%, -8svh) rotate(-1deg) scale(1.03); }
+  69% { opacity: 1; transform: translate(66%, -20svh) rotate(4deg) scale(1); }
+  84% { opacity: 1; transform: translate(98%, -36svh) rotate(7deg) scale(.97); }
+  100% { opacity: 0; transform: translate(112%, -52svh) rotate(9deg) scale(.95); }
 }
 @keyframes photo-pass-reverse {
-  0%, 27% { transform: translate(-110%, 12%) rotate(8deg) scale(.96); }
-  42% { transform: translate(-5%, 3%) rotate(3deg) scale(1); }
-  58% { transform: translate(5%, -4%) rotate(1deg) scale(1.03); }
-  73%, 100% { transform: translate(125%, -15%) rotate(-7deg) scale(.97); }
+  0% { opacity: 0; transform: translate(-112%, 48svh) rotate(9deg) scale(.95); }
+  12% { opacity: 1; transform: translate(-82%, 34svh) rotate(7deg) scale(.97); }
+  24% { opacity: 1; transform: translate(-62%, 20svh) rotate(5deg) scale(.99); }
+  31% { opacity: 1; transform: translate(-4%, 10svh) rotate(3deg) scale(1); }
+  58% { opacity: 1; transform: translate(3%, -8svh) rotate(1deg) scale(1.03); }
+  69% { opacity: 1; transform: translate(66%, -20svh) rotate(-4deg) scale(1); }
+  84% { opacity: 1; transform: translate(98%, -36svh) rotate(-7deg) scale(.97); }
+  100% { opacity: 0; transform: translate(112%, -52svh) rotate(-9deg) scale(.95); }
 }
 @keyframes caption-pass {
-  0%, 27% { transform: translate(115%, 18%) rotate(6deg); }
-  42% { transform: translate(5%, 4%) rotate(2deg); }
-  58% { transform: translate(-5%, -4%) rotate(-1deg); }
-  73%, 100% { transform: translate(-120%, -18%) rotate(-7deg); }
+  0% { opacity: 0; transform: translate(116%, 48svh) rotate(8deg); }
+  12% { opacity: 1; transform: translate(86%, 35svh) rotate(7deg); }
+  24% { opacity: 1; transform: translate(64%, 21svh) rotate(5deg); }
+  31% { opacity: 1; transform: translate(4%, 11svh) rotate(2deg); }
+  58% { opacity: 1; transform: translate(-3%, -7svh) rotate(-1deg); }
+  69% { opacity: 1; transform: translate(-68%, -19svh) rotate(-4deg); }
+  84% { opacity: 1; transform: translate(-100%, -35svh) rotate(-7deg); }
+  100% { opacity: 0; transform: translate(-116%, -51svh) rotate(-9deg); }
 }
 .scan-before { animation: scan-before linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
+.scan-after { animation: scan-after linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; object-position: 92% center; }
 .scan-dark { animation: scan-dark linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
-@keyframes scan-before { 0% { opacity: 1; } 38%, 100% { opacity: 0; } }
-@keyframes scan-dark { 0% { opacity: 0; } 38%, 100% { opacity: 1; } }
+@keyframes scan-before { 0%, 18% { opacity: 1; } 38%, 100% { opacity: 0; } }
+@keyframes scan-dark { 0% { opacity: 0; } 32%, 62% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes scan-after { 0%, 58% { opacity: 0; } 84%, 100% { opacity: 1; } }
 
 .guilt .poster-image, .emotions .poster-image { object-position: 88% center; }
 .wellbeing .poster-image { object-position: 80% center; }
@@ -275,7 +291,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .scan-before, .scan-dark { animation: none; }
+  .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .scan-before, .scan-after, .scan-dark { animation: none; }
   .scan-dark { opacity: 1; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }

@@ -103,10 +103,11 @@ export function Journey() {
              ) : (
                <>
                 {m.id === "difficult-scan" && <div aria-hidden="true" className="scan-backdrop pointer-events-none absolute inset-0 bg-ink">
-                  <img src={moments[i - 1]?.image} alt="" className="scan-before absolute inset-0 h-full w-full object-cover" />
-                  <div className="scan-dark absolute inset-0 bg-ink" />
+                   <img src={moments[i + 1]?.image} alt="" className="scan-after absolute inset-0 h-full w-full object-cover" />
+                   <div className="scan-dark absolute inset-0 bg-ink" />
+                   <img src={moments[i - 1]?.image} alt="" className="scan-before absolute inset-0 h-full w-full object-cover" />
                 </div>}
-                <div className="scene-stage relative flex min-h-svh flex-col items-center justify-center py-14 pl-14 pr-3 md:pl-28 md:pr-20">
+                <div className="scene-stage sticky top-0 flex h-svh min-h-[600px] flex-col items-center justify-center py-14 pl-14 pr-3 md:pl-28 md:pr-20">
                   <div className="scene-photo relative order-1 w-full max-w-5xl bg-card p-2 pb-8 shadow-2xl md:w-[90%] md:p-3 md:pb-11">
                    <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                      <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
