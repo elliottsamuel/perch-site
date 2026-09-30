@@ -54,3 +54,6 @@
 - [x] Align the difficult-scan timeline date with its centered photo and label.
 - [x] Match waiting and long-middle stress values and modestly lower moment scores throughout the Perch-supported frames.
 - [x] Verify date and meter changes on phone and desktop.
+57. - [ ] Shorten the long-middle secondary copy and ensure the Perch number is directly callable.
+58. - [ ] Trigger the difficult-scan date and stress readings as its graphic comes into frame, without changing transitions.
+59. - [ ] Verify the scan timing and phone link on phone and desktop.
