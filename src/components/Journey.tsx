@@ -34,7 +34,7 @@ export function Journey() {
       const perchMarker = sectionRefs.current[6]?.getBoundingClientRect();
       // Offer the shortcut as Day 2 leaves, then remove it as Perch arrives.
       setShowSkip(Boolean(dayTwo && perchMarker &&
-        (viewport - dayTwo.top) / (dayTwo.height + viewport) >= 0.68 &&
+         (viewport - dayTwo.top) / (dayTwo.height + viewport) >= 0.65 &&
         perchMarker.top > viewport * 0.45));
 
       // The road is present as soon as the story starts fading in over the
@@ -233,7 +233,7 @@ export function Journey() {
          tabIndex={showSkip ? 0 : -1}
          aria-hidden={!showSkip}
          onClick={() => sectionRefs.current[6]?.scrollIntoView({ behavior: "smooth", block: "start" })}
-         className={`fixed bottom-7 left-1/2 z-30 h-9 -translate-x-1/2 rounded-sm border border-border px-4 font-sans text-xs shadow-soft transition-opacity duration-500 md:bottom-10 ${showSkip ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          className={`fixed bottom-7 left-1/2 z-30 h-9 -translate-x-1/2 rounded-full border border-border px-4 font-sans text-xs shadow-soft transition-opacity duration-500 md:bottom-10 ${showSkip ? "opacity-100" : "pointer-events-none opacity-0"}`}
        >
          Skip to Day 154
        </Button>

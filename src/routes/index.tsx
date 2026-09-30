@@ -205,7 +205,7 @@ function Index() {
         </section>
 
         {/* Team */}
-         <section className="closing-chapter relative z-10 border-t border-border bg-background">
+          <section className="closing-chapter relative z-10 bg-background">
           <div className="sticky top-0 flex min-h-svh flex-col justify-center bg-background px-8 py-6 md:px-24 md:py-24">
           <p className="label-eyebrow">Who we are</p>
           <div className="mt-6 grid max-w-5xl gap-9 md:mt-14 md:grid-cols-2 md:gap-16">
