@@ -44,10 +44,12 @@ export function Journey() {
         if (!section) return;
         let arrived = false;
         if (index >= 6 && index <= 9) {
-          // Perch sequence keyframes: arrival visible 20%, guilt lands 43%, scan reaches center 67%, emotions 82%.
+          // Perch sequence keyframes: arrival visible 20%, guilt lands 43%, scan begins
+          // arriving at 61%, and emotions land at 82%. The scan switches earlier
+          // than its midpoint so its date and meter rise with the incoming artwork.
           const r = seq?.getBoundingClientRect();
           const progress = r ? (viewport - r.top) / (r.height + viewport) : 0;
-          arrived = progress >= [0.19, 0.41, 0.67, 0.81][index - 6]!;
+          arrived = progress >= [0.19, 0.41, 0.61, 0.81][index - 6]!;
         }
         else if (section.classList.contains("snapshot-scene")) {
           const r = section.getBoundingClientRect();
@@ -85,7 +87,7 @@ export function Journey() {
       {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
       <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
       <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
-      {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
+      {m.phone && <div className="mt-6"><a href="tel:+18335673724" aria-label="Call Perch at 833-567-3724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" aria-label="Call Perch at 833-567-3724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
     </div>
   );
 
@@ -110,7 +112,7 @@ export function Journey() {
               {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
               <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
-              {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
+               {m.phone && <div className="mt-6"><a href="tel:+18335673724" aria-label="Call Perch at 833-567-3724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" aria-label="Call Perch at 833-567-3724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
              </div>
           </div>
         ) : (
