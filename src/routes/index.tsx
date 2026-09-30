@@ -77,7 +77,7 @@ function Index() {
           <div ref={introRef} className="intro-frame flex h-svh flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
           <div className="w-full max-w-4xl">
             <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
-            <p className="mx-auto mt-2 max-w-2xl font-serif text-2xl leading-snug text-muted-foreground md:mt-5 md:text-4xl">A place to rest while healing.</p>
+            <p className="mx-auto mt-2 max-w-2xl font-serif text-2xl leading-snug text-muted-foreground md:mt-5 md:text-4xl">Giving caregivers a place to land</p>
           </div>
           <a href="#journey" aria-label="Scroll to the journey" className="absolute bottom-9 flex flex-col items-center gap-3 text-muted-foreground transition-colors hover:text-foreground">
              <span className="text-[0.65rem] font-medium uppercase">Scroll</span>
@@ -155,7 +155,7 @@ function Index() {
 
        <footer className="relative z-10 flex flex-col items-center bg-background px-8 pb-12 pt-24 text-center md:pt-32">
         <img src={logo.url} alt="Perch" className="h-auto w-full max-w-[680px]" />
-        <p className="mt-2 font-serif text-2xl leading-snug text-muted-foreground md:mt-4 md:text-4xl">A place to rest while healing.</p>
+        <p className="mt-2 font-serif text-2xl leading-snug text-muted-foreground md:mt-4 md:text-4xl">Giving caregivers a place to land</p>
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Perch
         </p>
