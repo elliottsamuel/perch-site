@@ -47,7 +47,6 @@ const team = [
 ];
 
 function Index() {
-  const introRef = useRef<HTMLDivElement>(null);
   const evidenceRef = useRef<HTMLElement>(null);
   const platformRef = useRef<HTMLElement>(null);
   const openingRef = useRef<HTMLDivElement>(null);
@@ -58,24 +57,24 @@ function Index() {
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (!introRef.current) return;
-        const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.5)));
-          introRef.current.style.setProperty("--intro-dim", String(progress));
-         const viewport = window.innerHeight;
-         const clamp = (value: number) => Math.min(1, Math.max(0, value));
-         const evidenceBottom = evidenceRef.current?.getBoundingClientRect().bottom ?? viewport * 2;
-         const platformTop = platformRef.current?.getBoundingClientRect().top ?? viewport * 2;
-         const journeyTop = journeyRef.current?.getBoundingClientRect().top ?? viewport * 2;
-         const handoff = clamp((viewport * 1.87 - evidenceBottom) / (viewport * 0.7));
-         const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
-          const callout = clamp((-platformTop - viewport * 0.15) / (viewport * 0.2));
-          evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - handoff));
-         openingRef.current?.style.setProperty("--green-opacity", String(handoff * (1 - story)));
-         platformRef.current?.style.setProperty("--statement-opacity", String(1 - story));
-         platformRef.current?.style.setProperty("--statement-rise", `${(1 - handoff) * 74}svh`);
-          platformRef.current?.style.setProperty("--callout-opacity", String(callout * (1 - story)));
-          platformRef.current?.style.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
-         journeyRef.current?.style.setProperty("--story-opacity", String(story));
+        const viewport = window.innerHeight;
+        const clamp = (value: number) => Math.min(1, Math.max(0, value));
+        const evidence = evidenceRef.current?.getBoundingClientRect();
+        const journeyTop = journeyRef.current?.getBoundingClientRect().top ?? viewport * 2;
+        const evidenceProgress = evidence ? (viewport - evidence.top) / (evidence.height + viewport) : 0;
+        const handoff = clamp((evidenceProgress - 0.58) / 0.14);
+        const quoteOpacity = evidence ? clamp((viewport - evidence.top) / (viewport * 0.5)) : 0;
+        const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
+        const callout = clamp((evidenceProgress - 0.73) / 0.05);
+        evidenceRef.current?.style.setProperty("--quote-opacity", String(quoteOpacity));
+        evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - handoff));
+        openingRef.current?.style.setProperty("--opening-base-opacity", evidence && evidence.top <= 0 ? "1" : "0");
+        openingRef.current?.style.setProperty("--green-opacity", String(handoff * (1 - story)));
+        platformRef.current?.style.setProperty("--statement-opacity", String(1 - story));
+        platformRef.current?.style.setProperty("--statement-rise", `${(1 - handoff) * 74}svh`);
+        platformRef.current?.style.setProperty("--callout-opacity", String(callout * (1 - story)));
+        platformRef.current?.style.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
+        journeyRef.current?.style.setProperty("--story-opacity", String(story));
       });
     };
     update();
@@ -93,7 +92,7 @@ function Index() {
       <main>
         {/* Intro */}
           <section className="intro-scroll fixed inset-0 h-svh bg-background">
-          <div ref={introRef} className="intro-frame flex h-svh flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
+          <div className="intro-frame flex h-svh flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
           <div className="w-full max-w-4xl">
             <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
             <p className="mx-auto mt-2 max-w-2xl font-serif text-2xl leading-snug text-muted-foreground md:mt-5 md:text-4xl">Giving caregivers a place to land</p>
@@ -102,7 +101,6 @@ function Index() {
              <span className="text-[0.65rem] font-medium uppercase">Scroll</span>
             <ArrowDown className="h-6 w-6 animate-bounce" aria-hidden="true" />
           </a>
-           <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 bg-card" />
          </div>
         </section>
          <div aria-hidden="true" className="h-svh" />
@@ -124,9 +122,10 @@ function Index() {
          </section>
 
           <div ref={openingRef} className="opening-overlay pointer-events-none fixed inset-0 z-10" aria-hidden="true">
+            <div className="opening-base absolute inset-0 bg-card" />
             <div className="opening-green absolute inset-0 bg-opening-sage" />
           </div>
-           <section ref={platformRef} className="platform-scroll pointer-events-none relative z-30">
+            <section ref={platformRef} className="platform-scroll pointer-events-none relative z-30">
             <div className="platform-frame pointer-events-none fixed inset-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
                <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:px-10">
                  <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
