@@ -58,7 +58,7 @@ export function Journey() {
              {!(m.id === "guilt" || m.id === "emotions") && <div className="poster-copy relative z-10 mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
                 <span>Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
-             </div>}
+             </div>
               {m.eyebrow && <p className="mb-3 font-sans text-xs uppercase text-gold">{m.eyebrow}</p>}
               <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
@@ -135,7 +135,7 @@ export function Journey() {
                {m.eyebrow && <p className="mb-3 text-xs uppercase text-gold">{m.eyebrow}</p>}
                <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
                <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
-             </div>
+             </div>}
            </div>
          ))}
         {scenes.slice(7, 10)}
