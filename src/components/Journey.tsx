@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { moments } from "./journey-data";
 import { Meters } from "./Meters";
 import { Button } from "@/components/ui/button";
-import road from "@/assets/journey-road.jpg";
+import road from "@/assets/journey-river.jpg";
 
 export function Journey() {
   const [active, setActive] = useState(0);
