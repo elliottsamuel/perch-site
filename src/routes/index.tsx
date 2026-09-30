@@ -66,7 +66,7 @@ function Index() {
          const evidenceBottom = evidenceRef.current?.getBoundingClientRect().bottom ?? viewport * 2;
          const platformTop = platformRef.current?.getBoundingClientRect().top ?? viewport * 2;
          const journeyTop = journeyRef.current?.getBoundingClientRect().top ?? viewport * 2;
-         const green = clamp((viewport * 1.3 - evidenceBottom) / (viewport * 0.8));
+         const green = clamp((viewport * 0.7 - evidenceBottom) / (viewport * 0.7));
          const statement = clamp((viewport * 0.8 - platformTop) / (viewport * 0.65));
          const story = clamp((viewport * 0.9 - journeyTop) / (viewport * 0.9));
          openingRef.current?.style.setProperty("--green-opacity", String(green * (1 - story)));
