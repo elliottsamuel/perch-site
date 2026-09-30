@@ -70,7 +70,7 @@ function Index() {
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - handoff));
         openingRef.current?.style.setProperty("--green-opacity", String(handoff * (1 - story)));
         platformRef.current?.style.setProperty("--statement-opacity", String(1 - story));
-        platformRef.current?.style.setProperty("--statement-rise", `${(1 - handoff) * 38}svh`);
+        platformRef.current?.style.setProperty("--statement-rise", `${(1 - handoff) * 74}svh`);
         platformRef.current?.style.setProperty("--callout-opacity", String(callout * (1 - story)));
         platformRef.current?.style.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
         journeyRef.current?.style.setProperty("--story-opacity", String(story));

@@ -212,11 +212,11 @@
 .evidence-card { animation: evidence-glide linear both; animation-timeline: --evidence; animation-range: entry 0% exit 100%; }
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
 .evidence-card { position: relative; opacity: var(--quote-opacity, 0); }
-.platform-scroll { height: 100svh; view-timeline-name: --platform; view-timeline-axis: block; }
+.platform-scroll { height: 145svh; view-timeline-name: --platform; view-timeline-axis: block; }
 .opening-green { opacity: var(--green-opacity, 0); }
 .platform-frame { opacity: var(--statement-opacity, 0); }
 .platform-link { opacity: var(--callout-opacity, 0); pointer-events: var(--statement-links, none); }
-.platform-card { transform: translateY(var(--statement-rise, 38svh)); }
+.platform-card { transform: translateY(var(--statement-rise, 74svh)); }
 .journey-entrance { opacity: var(--story-opacity, 0); }
 .closing-chapter { min-height: 155svh; }
 @keyframes evidence-glide {

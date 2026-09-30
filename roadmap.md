@@ -75,3 +75,6 @@
 - [x] Update the first research quote and make it appear by the time its light section reaches mid-screen.
 - [x] Hold the research quotes longer, then move them upward without a visible background edge while the lighter sage appears.
 - [x] Lift the statement box from below during the color transition, refine its text size, and verify phone and desktop.
+- [ ] Keep the opening frame unchanged while the fully opaque research panel rises and its quotes fade in by mid-screen.
+- [ ] Overlap the quotes’ exit, sage fade, and statement rise; bring in the callout quickly and enter the story on the next swipe.
+- [ ] Verify the revised sequence on phone and desktop.
