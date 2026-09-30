@@ -205,8 +205,8 @@
 .diagnosis { background: transparent; }
 .difficult-scan { z-index: 2; background: transparent; }
 .journey-scene { view-timeline-name: --scene; view-timeline-axis: block; }
-.snapshot-scene { height: 180svh; min-height: 1040px; background: transparent; }
-.snapshot-scene + .snapshot-scene { margin-top: -60svh; }
+.snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; }
+.snapshot-scene + .snapshot-scene { margin-top: -160svh; }
 .poster-scene { height: 150svh; min-height: 850px; }
 .arrival-scene { height: 165svh; min-height: 950px; background: var(--sage) !important; }
 .poster-stage { isolation: isolate; }
@@ -242,9 +242,9 @@
   100% { opacity: 1; transform: translateY(-6rem); }
 }
 @keyframes handoff-guilt { 0%, 25% { opacity: 1; } 39%, 100% { opacity: 0; } }
-@keyframes handoff-emotions { 0%, 48% { opacity: 0; } 62%, 100% { opacity: 1; } }
+@keyframes handoff-emotions { 0%, 57% { opacity: 0; } 70%, 100% { opacity: 1; } }
 @keyframes guilt-copy { 0%, 25% { opacity: 1; } 39%, 100% { opacity: 0; } }
-@keyframes emotions-copy { 0%, 48% { opacity: 0; } 62%, 100% { opacity: 1; } }
+@keyframes emotions-copy { 0%, 57% { opacity: 0; } 70%, 100% { opacity: 1; } }
 @keyframes photo-pass {
   0% { opacity: 0; transform: translate(-80%, 95svh) rotate(-9deg) scale(.94); }
   24% { opacity: 1; transform: translate(-70%, 62svh) rotate(-7deg) scale(.96); }
