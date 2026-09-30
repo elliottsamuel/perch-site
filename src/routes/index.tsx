@@ -86,6 +86,8 @@ function Index() {
     const firstStage = journeyRef.current?.querySelector<HTMLElement>(".journey-scene[data-idx='0'] .scene-stage");
     const journeyRoad = journeyRef.current?.querySelector<HTMLElement>(".journey-road");
     let storyAbove = false;
+    let openingSettled = false;
+    let storySettled = false;
     const update = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
@@ -113,25 +115,29 @@ function Index() {
         // Only update the few composited layers while they are actually moving.
         // Avoid restyling the sticky section and full-screen overlays on every
         // scroll event in the much longer journey below them.
-        if (top > -viewport * 2 || (top <= -viewport * 2 && top > -viewport * 2.1)) {
+        if (!openingSettled || top > -viewport * 2) {
           evidenceStyle?.setProperty("--quote-shift", `${-Math.min(quoteShift, viewport * 2)}px`);
           evidenceStyle?.setProperty("--evidence-bg-opacity", String(1 - green));
           openingStyle?.setProperty("--opening-base-opacity", top <= 0 ? "1" : "0");
           openingStyle?.setProperty("--green-opacity", String(green * statementFade));
           platformStyle?.setProperty("--statement-rise", `${(1 - rise) * 80}svh`);
           platformStyle?.setProperty("--callout-opacity", String(callout * (1 - story)));
+          openingSettled = top <= -viewport * 2;
         }
-        if (story < 1 || journeyTop > -viewport) {
+        if (!storySettled || story < 1) {
           openingStyle?.setProperty("--green-opacity", String(green * statementFade));
           platformStyle?.setProperty("--statement-opacity", String(statementFade));
           platformStyle?.setProperty("--statement-exit", `${-story * 100}svh`);
           platformStyle?.setProperty("--callout-opacity", String(callout * (1 - story)));
           platformStyle?.setProperty("--statement-links", callout > 0.6 && story < 0.5 ? "auto" : "none");
+          storySettled = story >= 1;
         }
         // Keep changing opacity off the long journey container: inheriting a
         // scroll-driven variable there restyles every scene on every frame.
-        firstStage?.style.setProperty("--story-opacity", String(story));
-        journeyRoad?.style.setProperty("--story-opacity", String(story));
+        if (!storySettled || story < 1 || journeyTop > -viewport) {
+          firstStage?.style.setProperty("--story-opacity", String(story));
+          journeyRoad?.style.setProperty("--story-opacity", String(story));
+        }
         const shouldBeAbove = story > 0 && story < 1;
         if (shouldBeAbove !== storyAbove) {
           storyAbove = shouldBeAbove;
