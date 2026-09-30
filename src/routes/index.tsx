@@ -131,7 +131,7 @@ function Index() {
                   className="h-40 w-40 rounded-full object-cover grayscale"
                 />
                 <h3 className="mt-7 text-2xl">{p.name}</h3>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+                 <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
                   {p.bio}
                 </p>
               </div>

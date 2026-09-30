@@ -217,8 +217,25 @@
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
 .snapshot-scene + .arrival-scene { margin-top: -90svh; }
-.arrival-scene .poster-image { animation-name: arrival-fade; }
+.arrival-scene .poster-image { animation: none; }
 .arrival-scene .poster-copy { animation-name: arrival-copy; }
+.arrival-scene, .guilt, .emotions { background: transparent; }
+.arrival-scene .poster-stage, .guilt .poster-stage, .emotions .poster-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 0;
+  animation: road-poster-in linear both;
+  animation-timeline: --scene;
+  animation-range: entry 0% exit 100%;
+}
+.arrival-scene .poster-stage { animation-name: road-perch-fade; }
+.guilt .poster-stage { animation-name: road-guilt-fade; }
+.emotions .poster-stage { animation-name: road-emotions-fade; }
+/* Perch and guilt share the road at the overlap, rather than moving a new
+   opaque background over the previous poster. */
+.arrival-scene + .guilt { margin-top: -100svh; }
 .poster-stage { isolation: isolate; }
 .poster-image { animation: poster-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
@@ -241,10 +258,23 @@
   from { transform: scale(1.12) translateY(5%); }
   to { transform: scale(1.2) translateY(-7%); }
 }
-@keyframes arrival-fade { 0%, 5% { opacity: 0; } 14%, 100% { opacity: 1; } }
+@keyframes road-perch-fade {
+  0%, 15% { opacity: 0; }
+  30%, 65% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+@keyframes road-guilt-fade {
+  0%, 15% { opacity: 0; }
+  35%, 58% { opacity: 1; }
+  79%, 100% { opacity: 0; }
+}
+@keyframes road-emotions-fade {
+  0%, 15% { opacity: 0; }
+  38%, 100% { opacity: 1; }
+}
 @keyframes arrival-copy {
-  0%, 5% { opacity: 0; transform: translateY(2rem); }
-  14% { opacity: 1; transform: translateY(0); }
+  0%, 15% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(0); }
   75% { opacity: 1; transform: translateY(-4rem); }
   100% { opacity: 1; transform: translateY(-7rem); }
 }
@@ -294,6 +324,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage { animation: none; }
+  .arrival-scene .poster-stage, .guilt .poster-stage, .emotions .poster-stage { animation: none; opacity: 1; }
   .journey-road { background-position: center center; transition: none; }
   .animate-bounce { animation: none; }
   html { scroll-behavior: auto; }

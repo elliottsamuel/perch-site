@@ -42,3 +42,6 @@
 - [x] Use a continuously scrolling overhead road behind the snapshot moments, including the difficult scan.
 - [x] Hold Perch longer and use the same upward poster handoff for Perch, guilt, emotions, games, and wellbeing.
 - [x] Verify the full handoffs and controls on phone and desktop.
+- [x] Smooth the repeating road join so its center markings do not bunch at the seam.
+- [x] Fade between the road and Perch, guilt, difficult scan, and emotions without incoming poster slides.
+- [x] Increase biography text size slightly and verify the transitions on phone and desktop.
