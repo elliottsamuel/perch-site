@@ -124,7 +124,8 @@ function Index() {
           platformStyle?.setProperty("--callout-opacity", String(callout * (1 - story)));
           openingSettled = top <= -viewport * 2;
         }
-        if (!storySettled || story < 1) {
+        const updateStory = !storySettled || story < 1;
+        if (updateStory) {
           openingStyle?.setProperty("--green-opacity", String(green * statementFade));
           platformStyle?.setProperty("--statement-opacity", String(statementFade));
           platformStyle?.setProperty("--statement-exit", `${-story * 100}svh`);
@@ -134,7 +135,7 @@ function Index() {
         }
         // Keep changing opacity off the long journey container: inheriting a
         // scroll-driven variable there restyles every scene on every frame.
-        if (!storySettled || story < 1) {
+        if (updateStory) {
           firstStage?.style.setProperty("--story-opacity", String(story));
           journeyRoad?.style.setProperty("--story-opacity", String(story));
         }
