@@ -203,9 +203,9 @@
 .intro-dim { opacity: var(--intro-dim, 0); }
 .journey-road {
   background-repeat: repeat-y;
-  background-size: auto max(100svh, 900px);
+  background-size: max(100%, 640px) auto;
   background-position: center var(--road-offset, 0px);
-  background-color: var(--ink);
+  background-color: var(--background);
   opacity: var(--road-opacity, 0);
   transition: opacity 350ms linear;
 }
