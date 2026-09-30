@@ -13,6 +13,7 @@ export function Journey() {
   const roadRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    let frame = 0;
     const updateVisibility = () => {
       const first = sectionRefs.current[0];
       const last = sectionRefs.current[sectionRefs.current.length - 1];
@@ -20,6 +21,14 @@ export function Journey() {
       const viewport = window.innerHeight;
       const firstRect = first.getBoundingClientRect();
       const lastRect = last.getBoundingClientRect();
+      // The story is far below the opening for several screens. Avoid reading
+      // every scene or repainting the fixed road while the opening animates.
+      if (firstRect.top > viewport || lastRect.bottom < 0) {
+        setInJourney(false);
+        setMeterVisible(false);
+        roadRef.current?.style.setProperty("--road-opacity", "0");
+        return;
+      }
       const activeJourney = firstRect.top <= viewport * 0.55 && lastRect.bottom > viewport * 0.45;
       setInJourney(activeJourney);
       // The diagnosis lockup reaches its central position at 37% of its view timeline.
@@ -29,7 +38,7 @@ export function Journey() {
       // opening, so the entrance is one continuous fade instead of a pop.
       const roadVisible = firstRect.top < viewport && lastRect.bottom > viewport * 0.45;
       roadRef.current?.style.setProperty("--road-opacity", roadVisible ? "1" : "0");
-      roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
+      if (roadVisible) roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
       // The dated marker follows the rendered artwork: it switches only once the
       // graphic has actually arrived in the middle of the screen.
       const width = window.innerWidth;
@@ -63,12 +72,17 @@ export function Journey() {
       });
       setActive(visibleIndex);
     };
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; updateVisibility(); });
+    };
     updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
     return () => {
-      window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
     };
   }, []);
 

@@ -95,7 +95,7 @@ function Index() {
         const pinned = -top;
         const hold = viewport * 0.3;
         const enter = clamp((viewport - top) / viewport);
-        const quoteOpacity = clamp((viewport - top) / (viewport * 0.85));
+        const quoteOpacity = clamp(0.15 + (viewport - top) / (viewport * 0.85));
         const quoteShift = Math.max(0, pinned - hold);
         // The sage arrives quickly while the quotes are leaving; the card keeps
         // sliding into place after the green has finished, then the callout
@@ -108,6 +108,7 @@ function Index() {
         introRef.current?.style.setProperty("--intro-dim", String(enter * 0.28));
         evidenceRef.current?.style.setProperty("--quote-opacity", String(quoteOpacity));
         evidenceRef.current?.style.setProperty("--quote-shift", `${-quoteShift}px`);
+        evidenceRef.current?.style.setProperty("--quote-entry-shift", `${-viewport * 0.15 * (1 - enter)}px`);
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", String(1 - green));
         openingRef.current?.style.setProperty("--opening-base-opacity", top <= 0 ? "1" : "0");
         openingRef.current?.style.setProperty("--green-opacity", String(green * statementFade));
@@ -152,7 +153,7 @@ function Index() {
         {/* Evidence */}
           <section id="evidence" ref={evidenceRef} className="evidence-scroll relative z-20">
             <div className="evidence-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
-              <div className="evidence-card mx-auto flex max-h-full w-full max-w-4xl flex-col justify-center gap-14 overflow-y-auto text-foreground md:gap-20">
+             <div className="evidence-card mx-auto flex max-h-full w-full max-w-4xl flex-col justify-center gap-14 overflow-y-auto text-foreground md:gap-20">
                <div>
                     <p className="font-serif text-2xl leading-snug md:text-4xl">Across 14 studies of 1,646 parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>

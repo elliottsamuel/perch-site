@@ -217,14 +217,15 @@
 @keyframes ready-appear { from { opacity: 0; } to { opacity: 1; } }
 .intro-dim { opacity: var(--intro-dim, 0); }
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
-.evidence-card { position: relative; opacity: var(--quote-opacity, 0); transform: translateY(var(--quote-shift, 0px)); }
+.evidence-card { position: relative; opacity: var(--quote-opacity, 1); transform: translate3d(0, calc(var(--quote-shift, 0px) + var(--quote-entry-shift, 0px)), 0); }
 .platform-scroll { height: 20svh; }
 .opening-base { opacity: var(--opening-base-opacity, 0); }
 .opening-green { opacity: var(--green-opacity, 0); }
-.platform-frame { opacity: var(--statement-opacity, 0); transform: translateY(var(--statement-exit, 0svh)); }
+.platform-frame { opacity: var(--statement-opacity, 0); transform: translate3d(0, var(--statement-exit, 0svh), 0); }
 .platform-link { opacity: var(--callout-opacity, 0); pointer-events: var(--statement-links, none); }
-.platform-card { transform: translateY(var(--statement-rise, 80svh)); }
-.journey-entrance { opacity: var(--story-opacity, 0); z-index: var(--story-z, auto); }
+.platform-card { transform: translate3d(0, var(--statement-rise, 80svh), 0); }
+.journey-entrance { z-index: var(--story-z, auto); }
+.journey-entrance .journey-scene[data-idx="0"] .scene-stage { opacity: var(--story-opacity, 0); }
 .closing-chapter { min-height: 155svh; }
 .contact-chapter {
   view-timeline-name: --contact-chapter;
@@ -288,7 +289,7 @@
   background-size: max(100%, 640px) auto;
   background-position: center var(--road-offset, 0px);
   background-color: var(--background);
-  opacity: var(--road-opacity, 0);
+  opacity: calc(var(--road-opacity, 0) * var(--story-opacity, 1));
   transition: opacity 350ms linear;
 }
 .journey-scene { background: var(--ink); }
