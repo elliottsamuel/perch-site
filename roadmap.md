@@ -93,3 +93,4 @@
 - [x] Check immediate scrolling while story images are delayed.
 - [x] Keep quotes visible during fast first swipes and smooth the statement/story handoffs without changing the design.
 - [x] Replace script-driven opening movement with native scrolling so the quotes exit and statement card enter/exit smoothly.
+- [x] Remove the stress meter from the story and center the left timeline in the full viewport.

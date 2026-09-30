@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { moments } from "./journey-data";
-import { Meters } from "./Meters";
 import { Button } from "@/components/ui/button";
 import road from "@/assets/journey-river-sparse.jpg";
 
 export function Journey() {
   const [active, setActive] = useState(0);
   const [inJourney, setInJourney] = useState(false);
-  const [meterVisible, setMeterVisible] = useState(false);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const roadRef = useRef<HTMLDivElement | null>(null);
@@ -25,15 +23,12 @@ export function Journey() {
       // every scene or repainting the fixed road while the opening animates.
       if (firstRect.top > viewport || lastRect.bottom < 0) {
         setInJourney(false);
-        setMeterVisible(false);
         roadRef.current?.style.setProperty("--road-opacity", "0");
         return;
       }
       const activeJourney = firstRect.top <= viewport * 0.55 && lastRect.bottom > viewport * 0.45;
       setInJourney(activeJourney);
-      // The diagnosis lockup reaches its central position at 37% of its view timeline.
-      const diagnosisProgress = (viewport - firstRect.top) / (firstRect.height + viewport);
-      setMeterVisible(activeJourney && diagnosisProgress >= 0.37);
+
       // The road is present as soon as the story starts fading in over the
       // opening, so the entrance is one continuous fade instead of a pop.
       const roadVisible = firstRect.top < viewport && lastRect.bottom > viewport * 0.45;
@@ -199,7 +194,7 @@ export function Journey() {
   return (
       <div ref={containerRef} className="relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
-       <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-[45%] z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+      <nav aria-label="Journey timeline" aria-hidden={!inJourney} className={`fixed left-3 top-1/2 z-30 flex h-[62svh] max-h-[620px] -translate-y-1/2 flex-col items-center justify-between transition-opacity duration-500 md:left-7 lg:left-10 ${inJourney ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <span className="timeline-endpoint">APR ’25</span>
         <div className="relative flex w-full flex-1 flex-col items-center justify-between py-4">
           <div className="absolute inset-y-5 left-1/2 w-px -translate-x-1/2 bg-sage/35" />
@@ -224,12 +219,6 @@ export function Journey() {
         </div>
         <span className="timeline-endpoint">AUG ’26</span>
       </nav>
-
-      <Meters
-        momentValue={current.moment}
-        baselineValue={current.baseline}
-        visible={meterVisible}
-      />
 
        {scenes.slice(0, 6)}
        {perchSequence}
