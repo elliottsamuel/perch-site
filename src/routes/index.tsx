@@ -126,7 +126,7 @@ function Index() {
           <div ref={openingRef} className="opening-overlay pointer-events-none fixed inset-0 z-10" aria-hidden="true">
             <div className="opening-green absolute inset-0 bg-sage-deep" />
           </div>
-          <section ref={platformRef} className="platform-scroll relative z-10">
+           <section ref={platformRef} className="platform-scroll pointer-events-none relative z-10">
             <div className="platform-frame pointer-events-none fixed inset-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
                <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:px-10">
                  <p className="font-serif text-[clamp(2.05rem,4.2vw,3.5rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new platform dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
