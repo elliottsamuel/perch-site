@@ -83,32 +83,32 @@ export function Journey() {
             key={m.id}
             data-idx={i}
             ref={(el) => { sectionRefs.current[i] = el; }}
-             className={`journey-scene relative isolate overflow-clip bg-ink ${poster ? "poster-scene" : "snapshot-scene"} ${m.id === "perch-arrives" ? "arrival-scene" : ""} ${m.id}`}
+              className={`journey-scene relative isolate overflow-clip ${poster ? "poster-scene" : "snapshot-scene"} ${m.id === "perch-arrives" ? "arrival-scene" : ""} ${m.id}`}
             aria-label={`${m.date}: ${m.title}`}
           >
             {poster ? (
               <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
                  <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
                 <div className="poster-shade absolute inset-0" />
-                 <div className={`poster-copy relative z-10 mb-36 ml-20 mr-5 max-w-2xl text-card md:mb-24 md:ml-36 lg:ml-48 ${m.presentation === "card-poster" ? "poster-card border-l-2 border-gold bg-card/95 px-4 py-4 text-foreground shadow-xl backdrop-blur-sm md:px-9 md:py-9" : ""}`}>
-                  <div className={`mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase ${m.presentation === "card-poster" ? "text-muted-foreground" : "text-card/90"}`}>
+                  <div className="poster-copy relative z-10 mb-36 ml-20 mr-5 max-w-2xl text-card md:mb-24 md:ml-36 lg:ml-48">
+                   <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
                     <span>Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
                   </div>
-                  {m.eyebrow && <p className={`mb-3 font-sans text-xs uppercase ${m.presentation === "card-poster" ? "text-sage" : "text-gold"}`}>{m.eyebrow}</p>}
-                  <h2 className={`${m.presentation === "card-poster" ? "text-3xl md:text-5xl" : "text-4xl md:text-7xl"} leading-[1.05]`}>{m.title}</h2>
-                  <p className={`${m.presentation === "card-poster" ? "mt-3" : "mt-4 md:mt-6"} max-w-lg text-sm leading-relaxed md:text-xl`}>{m.line}</p>
+                   {m.eyebrow && <p className="mb-3 font-sans text-xs uppercase text-gold">{m.eyebrow}</p>}
+                   <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
+                   <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
                    {m.phone && <div className="mt-6"><a href="tel:+18335673724" className="relative z-20 inline-block font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a><p className="mt-2 text-xs text-card/85"><a href="tel:+18335673724" className="relative z-20 underline underline-offset-2">(833) 567-3724</a> — Try it. Call now.</p></div>}
                 </div>
               </div>
             ) : (
-               <div className="scene-stage relative flex min-h-[105svh] flex-col items-center justify-center py-16 pl-16 pr-4 md:min-h-[110svh] md:pl-32 md:pr-16">
-                 <div className="scene-photo relative order-1 w-full max-w-4xl bg-card p-2 pb-8 shadow-2xl md:w-[85%] md:p-3 md:pb-11">
+                <div className="scene-stage relative flex min-h-svh flex-col items-center justify-center py-14 pl-14 pr-3 md:pl-28 md:pr-20">
+                  <div className="scene-photo relative order-1 w-full max-w-5xl bg-card p-2 pb-8 shadow-2xl md:w-[90%] md:p-3 md:pb-11">
                    <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                      <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i < 2 ? "eager" : "lazy"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
                    </div>
                    <span className="absolute bottom-2 right-4 font-serif text-xs text-muted-foreground md:bottom-4 md:text-sm">{m.date}</span>
                  </div>
-                 <div className="scene-caption relative z-10 order-2 -mt-6 w-[95%] max-w-xl self-center border-l-2 border-gold bg-card px-5 py-5 text-foreground shadow-xl md:-mt-28 md:ml-[-24%] md:w-[55%] md:px-8 md:py-8">
+                  <div className="scene-caption relative z-10 order-2 -mt-7 w-[96%] max-w-2xl self-center border-l-2 border-gold bg-card px-5 py-5 text-foreground shadow-xl md:-mt-24 md:w-[66%] md:px-9 md:py-9">
                   <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
                     {i > 0 && <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>}
                     <span>{m.date}</span>

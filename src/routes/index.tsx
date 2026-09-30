@@ -54,7 +54,7 @@ function Index() {
       frame = requestAnimationFrame(() => {
         if (!introRef.current) return;
         const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.8)));
-        introRef.current.style.setProperty("--intro-brightness", String(1 - progress));
+         introRef.current.style.setProperty("--intro-dim", String(progress));
       });
     };
     update();
@@ -71,7 +71,7 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <main>
         {/* Intro */}
-         <section className="intro-scroll sticky top-0 h-svh bg-ink">
+          <section className="intro-scroll sticky top-0 h-svh bg-ink">
           <div ref={introRef} className="intro-frame flex h-svh flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
           <div className="w-full max-w-4xl">
             <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
@@ -81,6 +81,7 @@ function Index() {
              <span className="text-[0.65rem] font-medium uppercase">Scroll</span>
             <ArrowDown className="h-6 w-6 animate-bounce" aria-hidden="true" />
           </a>
+           <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 bg-ink" />
          </div>
         </section>
 
@@ -91,20 +92,20 @@ function Index() {
            <div className="mx-auto max-w-4xl">
              <div className="space-y-14 md:space-y-20">
                <div>
-                 <p className="font-serif text-2xl leading-snug md:text-4xl">Across 14 studies of 1,646 parents of children with cancer, parents' distress was significantly linked to their child's quality of life.</p>
+                  <p className="font-serif text-2xl leading-snug md:text-4xl">Across 14 studies of 1,646 parents of children with cancer, parents’ distress was significantly linked to their child’s quality of life.</p>
                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
                </div>
                <div>
-                 <p className="font-serif text-2xl leading-snug md:text-4xl">Across 54 randomized trials and more than 31,000 patients, care-transition programs that engaged caregivers reduced rehospitalizations. Programs that didn't showed no meaningful reduction.</p>
+                  <p className="font-serif text-2xl leading-snug md:text-4xl">Across 54 randomized trials and more than 31,000 patients, care-transition programs that engaged caregivers reduced rehospitalizations. Programs that didn’t showed no meaningful reduction.</p>
                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy, K., et al. (2022). Caregiver Engagement Enhances Outcomes Among Randomized Control Trials of Transitional Care Interventions. Medical Care.</p>
                </div>
              </div>
-             <p className="mt-20 border-t border-border pt-12 font-serif text-3xl leading-snug text-sage md:mt-28 md:pt-16 md:text-5xl">Perch is a new platform dedicated to helping caretakers navigate the emotional journey of caring for a loved one.</p>
+              <p className="mt-20 border-t border-border pt-12 font-serif text-3xl leading-snug text-ink md:mt-28 md:pt-16 md:text-5xl"><span className="text-gold">Perch</span> is a new platform dedicated to helping caretakers navigate the emotional journey of caring for a loved one.</p>
           </div>
         </section>
 
         {/* Where we are */}
-        <section className="px-8 py-28 md:px-24 md:py-36">
+         <section className="relative z-10 bg-background px-8 py-28 md:px-24 md:py-36">
           <div className="grid max-w-5xl gap-10 md:grid-cols-[14rem_1fr]">
             <p className="label-eyebrow md:pt-2">Where we are</p>
             <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
@@ -116,7 +117,7 @@ function Index() {
         </section>
 
         {/* Team */}
-        <section className="border-t border-border px-8 py-28 md:px-24 md:py-36">
+         <section className="relative z-10 border-t border-border bg-background px-8 py-28 md:px-24 md:py-36">
           <p className="label-eyebrow">The team</p>
           <div className="mt-14 grid max-w-5xl gap-16 md:grid-cols-2">
             {team.map((p) => (
@@ -138,7 +139,7 @@ function Index() {
         {/* Contact */}
         <section
           id="contact"
-          className="border-t border-border bg-card px-8 py-28 text-center md:py-40"
+           className="relative z-10 border-t border-border bg-card px-8 py-28 text-center md:py-40"
         >
           <a
             href="#contact"
@@ -149,7 +150,7 @@ function Index() {
         </section>
       </main>
 
-      <footer className="flex flex-col items-center gap-4 px-8 py-16">
+       <footer className="relative z-10 flex flex-col items-center gap-4 bg-background px-8 py-16">
         <img src={logo.url} alt="Perch" className="h-5 w-auto opacity-80" />
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Perch
