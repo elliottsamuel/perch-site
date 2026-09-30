@@ -30,7 +30,7 @@
 - [x] Show Day 1, preload scene imagery, and give surgery its own photograph.
 - [x] Fade Perch into place; keep guilt and emotions text anchored during the dark scan handoff; highlight caretakers.
 - [x] Verify the transitions on phone and desktop.
-- [ ] Align each snapshot's exit with the next snapshot's arrival in the margins.
-- [ ] Fade Perch in without sliding or an immediate exit; drift text across the poster and handoff scenes.
-- [ ] Add badges to all poster day labels and replace both taglines with “Giving caregivers a place to land”.
-- [ ] Verify the revised scenes on phone and desktop.
+- [x] Align each snapshot's exit with the next snapshot's arrival in the margins.
+- [x] Fade Perch in without sliding or an immediate exit; drift text across the poster and handoff scenes.
+- [x] Add badges to all poster day labels and replace both taglines with “Giving caregivers a place to land”.
+- [x] Verify the revised scenes on phone and desktop.
