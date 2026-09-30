@@ -198,7 +198,7 @@ function Index() {
                <img src={logo.url} alt="Perch" className="h-auto w-[min(56vw,260px)] md:w-[min(26vw,320px)]" />
                <p className="mt-2 font-serif text-[clamp(0.95rem,2.6vw,1.35rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
              </div>
-             <div className="flex flex-col items-center">
+             <div className="flex flex-1 flex-col items-center justify-center">
                <p className="max-w-2xl font-serif text-[clamp(1.7rem,5.4vw,3.4rem)] font-medium leading-[1.15] text-linen">Leave us a message with your thoughts.</p>
                <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="mt-10 inline-flex touch-manipulation items-center justify-center rounded-full bg-linen px-10 py-5 font-serif text-[clamp(1.5rem,4.4vw,2.6rem)] leading-none text-ink shadow-[0_14px_0_0_oklch(0.78_0.03_90),0_22px_30px_-6px_oklch(0_0_0/0.45)] transition-all duration-150 hover:brightness-105 active:translate-y-[8px] active:shadow-[0_6px_0_0_oklch(0.78_0.03_90),0_10px_16px_-6px_oklch(0_0_0/0.4)] md:mt-12">
                  (833) 56-PERCH
