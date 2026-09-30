@@ -254,7 +254,7 @@
   animation-timing-function: linear;
   animation-fill-mode: both;
 }
-.sequence-emotions { z-index: 1; }
+.sequence-emotions { z-index: 1; animation-name: sequence-emotions; }
 .sequence-guilt { z-index: 2; animation-name: sequence-guilt; }
 .sequence-arrival { z-index: 3; animation-name: sequence-arrival; }
 .sequence-road { z-index: 0; }
@@ -320,7 +320,8 @@
 }
 @keyframes sequence-guilt {
   0%, 31% { opacity: 1; transform: translateY(100%); }
-  43%, 100% { opacity: 1; transform: translateY(0); }
+  43%, 76% { opacity: 1; transform: translateY(0); }
+  84%, 100% { opacity: 0; transform: translateY(0); }
 }
 @keyframes sequence-guilt-copy {
   0%, 31% { opacity: 1; transform: translateY(5rem); }
@@ -346,6 +347,10 @@
   0%, 57% { transform: translateX(90%) rotate(7deg); }
   66%, 76% { transform: translateX(4%) rotate(2deg); }
   82%, 100% { transform: translateX(-90%) rotate(-6deg); }
+}
+@keyframes sequence-emotions {
+  0%, 76% { opacity: 0; }
+  84%, 100% { opacity: 1; }
 }
 @keyframes sequence-emotions-copy {
   0%, 76% { opacity: 1; transform: translateY(2rem); }
