@@ -23,6 +23,6 @@
 - [x] Retune snapshot passes so they rise visibly from the bottom margins, meet in-frame, drift, and separate near the top.
 - [x] Remove the moving intro layer and rebuild the guilt-to-scan-to-emotions handoff as image fades with a seamless reveal.
 - [x] Update evidence emphasis and verify the revised choreography on phone and desktop.
-- [ ] Keep snapshots in the side margins until they reach the lower quarter, then center, drift upward, and leave near the upper quarter.
-- [ ] Remove the moving scan background and duplicate emotions image during the guilt handoff.
-- [ ] Repeat the large Perch logo and tagline at the bottom, and verify both viewport sizes.
+- [x] Keep snapshots in the side margins until they reach the lower quarter, then center, drift upward, and leave near the upper quarter.
+- [x] Remove the moving scan background and duplicate emotions image during the guilt handoff.
+- [x] Repeat the large Perch logo and tagline at the bottom, and verify both viewport sizes.
