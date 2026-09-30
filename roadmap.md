@@ -84,3 +84,5 @@
 - [x] Shorten the first study quote and slightly reduce biography body text.
 - [x] Replace the old contact area and oversized footer with a pinned, full-screen call invitation led by the Perch phone number.
 - [x] Verify the final frame and callable number on phone and desktop.
+- [x] Add breathing room between the mobile bios and refine the final frame’s typography and dimensional call button.
+- [x] Fade the lighter final background over the departing bios while preserving the pinned ending.

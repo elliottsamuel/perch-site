@@ -17,6 +17,7 @@
   --color-sage-deep: var(--sage-deep);
   --color-opening-sage: var(--opening-sage);
   --color-sage-panel: var(--sage-panel);
+  --color-contact-sage: var(--contact-sage);
 }
 
 /*
@@ -82,6 +83,7 @@
   --sage-deep: oklch(0.38 0.044 155.6);
   --opening-sage: oklch(0.69 0.035 155.6);
   --sage-panel: oklch(0.43 0.045 155.6);
+  --contact-sage: oklch(0.455 0.038 155.6);
   --sage-soft: oklch(0.93 0.017 155.6);
   --gold: oklch(0.742 0.076 85.5);
   --linen: oklch(0.959 0.012 85.5);
@@ -220,6 +222,63 @@
 .platform-card { transform: translateY(var(--statement-rise, 80svh)); }
 .journey-entrance { opacity: var(--story-opacity, 0); z-index: var(--story-z, auto); }
 .closing-chapter { min-height: 155svh; }
+.contact-chapter {
+  view-timeline-name: --contact-chapter;
+  view-timeline-axis: block;
+}
+.contact-wash {
+  opacity: 0;
+  animation: contact-wash-in linear both;
+  animation-timeline: --contact-chapter;
+  animation-range: entry 0% entry 75%;
+}
+.contact-frame {
+  color: var(--linen);
+  isolation: isolate;
+  animation: contact-content-in linear both;
+  animation-timeline: --contact-chapter;
+  animation-range: entry 12% entry 100%;
+}
+.contact-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(to bottom, transparent 0%, var(--contact-sage) 38%, var(--contact-sage) 100%);
+  pointer-events: none;
+}
+.contact-frame > * {
+  position: relative;
+  z-index: 1;
+}
+.contact-call {
+  box-shadow:
+    0 16px 30px -18px color-mix(in oklab, var(--ink) 72%, transparent),
+    0 7px 0 -3px color-mix(in oklab, var(--gold) 42%, var(--linen)),
+    inset 0 1px 0 color-mix(in oklab, var(--card) 80%, transparent),
+    inset 0 -3px 8px color-mix(in oklab, var(--gold) 12%, transparent);
+}
+.contact-call:hover {
+  box-shadow:
+    0 19px 34px -18px color-mix(in oklab, var(--ink) 68%, transparent),
+    0 8px 0 -3px color-mix(in oklab, var(--gold) 42%, var(--linen)),
+    inset 0 1px 0 color-mix(in oklab, var(--card) 85%, transparent),
+    inset 0 -3px 8px color-mix(in oklab, var(--gold) 12%, transparent);
+}
+.contact-call:active {
+  box-shadow:
+    0 9px 18px -13px color-mix(in oklab, var(--ink) 65%, transparent),
+    0 3px 0 -2px color-mix(in oklab, var(--gold) 38%, var(--linen)),
+    inset 0 2px 5px color-mix(in oklab, var(--gold) 16%, transparent);
+}
+@keyframes contact-wash-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes contact-content-in {
+  from { opacity: 0; transform: translateY(18svh); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .journey-road {
   background-repeat: repeat-y;
   background-size: max(100%, 640px) auto;

@@ -173,7 +173,7 @@ function Index() {
          <section className="closing-chapter relative z-10 border-t border-border bg-background">
           <div className="sticky top-0 flex min-h-svh flex-col justify-center bg-background px-8 py-6 md:px-24 md:py-24">
           <p className="label-eyebrow">Who we are</p>
-          <div className="mt-6 grid max-w-5xl gap-5 md:mt-14 md:grid-cols-2 md:gap-16">
+          <div className="mt-6 grid max-w-5xl gap-9 md:mt-14 md:grid-cols-2 md:gap-16">
             {team.map((p) => (
               <div key={p.name}>
                 <img
@@ -192,19 +192,20 @@ function Index() {
         </section>
 
          {/* Final invitation */}
-         <section id="contact" className="closing-chapter relative z-20 bg-ink">
-           <div className="sticky top-0 flex h-svh flex-col items-center justify-between bg-ink px-6 pb-10 pt-[max(3.5rem,6svh)] text-center">
+         <section id="contact" className="contact-chapter closing-chapter relative z-20">
+           <div className="contact-wash pointer-events-none fixed inset-0 bg-contact-sage" aria-hidden="true" />
+           <div className="contact-frame sticky top-0 flex h-svh flex-col items-center px-6 pb-8 pt-[max(4rem,9svh)] text-center md:pb-10 md:pt-[max(5rem,10svh)]">
              <div className="flex flex-col items-center">
-               <img src={logo.url} alt="Perch" className="h-auto w-[min(56vw,260px)] md:w-[min(26vw,320px)]" />
-               <p className="mt-2 font-serif text-[clamp(0.95rem,2.6vw,1.35rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
+               <img src={logo.url} alt="Perch" className="h-auto w-[min(61vw,280px)] brightness-0 invert opacity-90 md:w-[min(27vw,340px)]" />
+               <p className="mt-2 font-serif text-[clamp(1rem,2.8vw,1.4rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
              </div>
-             <div className="flex flex-1 flex-col items-center justify-center">
-               <p className="max-w-2xl font-serif text-[clamp(1.7rem,5.4vw,3.4rem)] font-medium leading-[1.15] text-linen">Leave us a message with your thoughts.</p>
-               <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="mt-10 inline-flex touch-manipulation items-center justify-center rounded-full bg-linen px-10 py-5 font-serif text-[clamp(1.5rem,4.4vw,2.6rem)] leading-none text-ink shadow-[0_14px_0_0_oklch(0.78_0.03_90),0_22px_30px_-6px_oklch(0_0_0/0.45)] transition-all duration-150 hover:brightness-105 active:translate-y-[8px] active:shadow-[0_6px_0_0_oklch(0.78_0.03_90),0_10px_16px_-6px_oklch(0_0_0/0.4)] md:mt-12">
+             <div className="mt-[clamp(3.25rem,10svh,7rem)] flex flex-col items-center">
+               <p className="max-w-3xl font-serif text-[clamp(2.2rem,6.2vw,4.35rem)] font-normal leading-[1.08] text-linen">Leave us a message with your thoughts.</p>
+               <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="contact-call mt-9 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.45rem,4.2vw,2.5rem)] leading-none text-ink transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 md:mt-12 md:min-h-20 md:px-12">
                  (833) 56-PERCH
                </a>
              </div>
-             <p className="text-xs text-linen/50">© {new Date().getFullYear()} Perch</p>
+             <p className="mt-auto text-xs text-linen/55">© {new Date().getFullYear()} Perch</p>
            </div>
          </section>
       </main>
