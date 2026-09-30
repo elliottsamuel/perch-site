@@ -92,3 +92,4 @@
 - [x] Remove the unnecessary opening wait and make the later loading cue quieter.
 - [x] Check immediate scrolling while story images are delayed.
 - [x] Keep quotes visible during fast first swipes and smooth the statement/story handoffs without changing the design.
+- [x] Replace script-driven opening movement with native scrolling so the quotes exit and statement card enter/exit smoothly.
