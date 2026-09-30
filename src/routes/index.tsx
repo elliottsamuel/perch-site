@@ -117,7 +117,7 @@ function Index() {
         if (cssDriven || scrolled > 4.4) return;
         const pinned = scrolled >= 1;
         const green = clamp((scrolled - 1.4) / 0.7);
-        const callout = clamp((scrolled - 2.6) / 0.2);
+        const callout = clamp((scrolled - 2.45) / 0.1);
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", pinned ? "0" : "1");
         openingRef.current?.style.setProperty("--opening-base-opacity", pinned ? "1" : "0");
@@ -198,7 +198,7 @@ function Index() {
             <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
               Perch is in its early stages, a concept we’re deeply committed to
               building. We already have valuable partners on board, and we’re
-              looking for aligned, interested parties to help bring it to life.
+               looking for other aligned, interested parties to help bring it to life.
             </p>
           </div>
           </div>
@@ -230,16 +230,20 @@ function Index() {
          <section id="contact" className="contact-chapter closing-chapter relative z-20">
            <div className="contact-wash pointer-events-none fixed inset-0 bg-contact-sage" aria-hidden="true" />
             <div className="contact-frame sticky top-0 flex h-svh flex-col items-center px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
-              <div className="flex w-full flex-1 flex-col items-center justify-center gap-[clamp(2rem,6svh,4.5rem)]">
+               <div className="flex w-full flex-1 flex-col items-center justify-center gap-[clamp(1.75rem,5svh,3.5rem)]">
              <div className="flex flex-col items-center">
                <img src={logo.url} alt="Perch" className="h-auto w-[min(61vw,280px)] brightness-0 invert opacity-90 md:w-[min(27vw,340px)]" />
                <p className="mt-2 font-serif text-[clamp(1rem,2.8vw,1.4rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
              </div>
               <div className="flex flex-col items-center">
-               <p className="max-w-3xl font-serif text-[clamp(2.2rem,6.2vw,4.35rem)] font-normal leading-[1.08] text-linen">Leave us a message with your thoughts.</p>
-               <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="contact-call mt-9 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.45rem,4.2vw,2.5rem)] leading-none text-ink transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 md:mt-12 md:min-h-20 md:px-12">
+                <p className="max-w-[min(82vw,650px)] font-serif text-[clamp(2.2rem,6.2vw,4.35rem)] font-normal leading-[1.08] text-linen"><span className="block">Leave us a</span><span className="block">message with</span><span className="block">your thoughts.</span></p>
+                <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="contact-call mt-8 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.45rem,4.2vw,2.5rem)] leading-none text-ink transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 md:mt-10 md:min-h-20 md:px-12">
                  (833) 56-PERCH
                </a>
+                <div className="mt-5 flex flex-col items-center gap-1 font-sans text-xs text-linen/80" aria-hidden="true">
+                  <ArrowDown className="h-5 w-5 rotate-180 stroke-[1.25]" />
+                  <span>Try it now</span>
+                </div>
              </div>
               </div>
               <p className="shrink-0 text-xs text-linen/55">© {new Date().getFullYear()} Perch</p>

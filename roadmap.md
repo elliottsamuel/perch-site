@@ -94,3 +94,5 @@
 - [x] Keep quotes visible during fast first swipes and smooth the statement/story handoffs without changing the design.
 - [x] Replace script-driven opening movement with native scrolling so the quotes exit and statement card enter/exit smoothly.
 - [x] Remove the stress meter from the story and center the left timeline in the full viewport.
+- [x] Bring in the opening invitation immediately after the square settles, add a Day 2–Perch skip, and trim the timeline rail.
+- [x] Credit Perch in the board-games copy, refine the closing copy and delayed fade, and center the three-line call invitation with its prompt.

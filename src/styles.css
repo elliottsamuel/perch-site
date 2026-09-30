@@ -238,14 +238,14 @@
   .opening-base { animation: opening-white-on steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 140svh 405svh; }
   .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 373.5svh 405svh; }
-  .platform-link { animation: opening-callout linear both; animation-timeline: scroll(root block); animation-range: 260svh 405svh; }
+  .platform-link { animation: opening-callout linear both; animation-timeline: scroll(root block); animation-range: 245svh 405svh; }
   .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 315svh 405svh; }
 }
 @keyframes opening-white-off { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-white-on { from { opacity: 0; } to { opacity: 1; } }
 @keyframes opening-green { 0% { opacity: 0; } 26.415% { opacity: 1; } 88.113% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-statement-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes opening-callout { 0% { opacity: 0; } 13.793% { opacity: 1; } 37.931% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes opening-callout { 0% { opacity: 0; } 6.25% { opacity: 1; } 43.75% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-story-in { from { opacity: 0; } to { opacity: 1; } }
 .closing-chapter { min-height: 155svh; }
 .contact-chapter {
@@ -256,7 +256,7 @@
   opacity: 0;
   animation: contact-wash-in linear both;
   animation-timeline: --contact-chapter;
-  animation-range: entry 0% entry 75%;
+  animation-range: entry 50% entry 100%;
 }
 .contact-frame {
   color: var(--linen);
