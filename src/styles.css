@@ -208,24 +208,21 @@
 .timeline-dot-future { background: color-mix(in oklab, var(--sage) 45%, var(--background)); }
 .timeline-dot-past { background: color-mix(in oklab, var(--gold) 75%, var(--background)); }
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
-.intro-dim { opacity: var(--intro-dim, 0); }
 .evidence-scroll { height: 285svh; min-height: 1600px; overflow: clip; view-timeline-name: --evidence; view-timeline-axis: block; }
 .evidence-card { animation: evidence-glide linear both; animation-timeline: --evidence; animation-range: entry 0% exit 100%; }
 .evidence-frame::before { content: ""; position: absolute; inset: 0; background: var(--card); opacity: var(--evidence-bg-opacity, 1); pointer-events: none; }
-.evidence-card { position: relative; }
-.platform-scroll { height: 180svh; min-height: 1050px; view-timeline-name: --platform; view-timeline-axis: block; }
+.evidence-card { position: relative; opacity: var(--quote-opacity, 0); }
+.platform-scroll { height: 100svh; view-timeline-name: --platform; view-timeline-axis: block; }
 .opening-green { opacity: var(--green-opacity, 0); }
 .platform-frame { opacity: var(--statement-opacity, 0); }
 .platform-link { opacity: var(--callout-opacity, 0); pointer-events: var(--statement-links, none); }
-.platform-card { transform: translateY(var(--statement-rise, 74svh)); }
+.platform-card { transform: translateY(var(--statement-rise, 38svh)); }
 .journey-entrance { opacity: var(--story-opacity, 0); }
 .closing-chapter { min-height: 155svh; }
 @keyframes evidence-glide {
-  0% { transform: translateY(8svh); opacity: 0; }
-  8% { opacity: 1; }
-  14% { transform: translateY(8svh); opacity: 1; }
-  26%, 48% { transform: translateY(0); opacity: 1; }
-  72%, 100% { transform: translateY(-110svh); opacity: 1; }
+  0%, 14% { transform: translateY(8svh); }
+  26%, 48% { transform: translateY(0); }
+  72%, 100% { transform: translateY(-110svh); }
 }
 .journey-road {
   background-repeat: repeat-y;
