@@ -38,3 +38,7 @@
 - [x] Remove snapshot gaps by synchronizing each outgoing scene with the next incoming scene.
 - [x] Add more space between the closing lockup and copyright line.
 - [x] Verify the revised handoffs on phone and desktop.
+- [ ] Show the stress bar only once the diagnosis graphics meet near the middle.
+- [ ] Use a continuously scrolling overhead road behind the snapshot moments, including the difficult scan.
+- [ ] Hold Perch longer and use the same upward poster handoff for Perch, guilt, emotions, games, and wellbeing.
+- [ ] Verify the full handoffs and controls on phone and desktop.
