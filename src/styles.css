@@ -233,10 +233,10 @@
   z-index: 2;
 }
 .sequence-marker { position: absolute; left: 0; height: 1px; width: 1px; }
-.marker-arrival { top: 9%; }
+.marker-arrival { top: 8.5%; }
 .marker-guilt { top: 29%; }
-.marker-scan { top: 55%; }
-.marker-emotions { top: 79%; }
+.marker-scan { top: 58.5%; }
+.marker-emotions { top: 80.5%; }
 .sequence-road,
 .sequence-scan-road {
   background-repeat: repeat-y;
@@ -308,20 +308,20 @@
   to { transform: scale(1.16) translateY(-5%); }
 }
 @keyframes sequence-arrival {
-  0%, 10% { opacity: 0; transform: translateY(0); }
-  18%, 31% { opacity: 1; transform: translateY(0); }
+  0%, 13% { opacity: 0; transform: translateY(0); }
+  20%, 31% { opacity: 1; transform: translateY(0); }
   43%, 100% { opacity: 1; transform: translateY(-100%); }
 }
 @keyframes sequence-arrival-copy {
-  0%, 10% { opacity: 0; transform: translateY(0); }
-  18% { opacity: 1; transform: translateY(0); }
+  0%, 13% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 1; transform: translateY(0); }
   31% { opacity: 1; transform: translateY(-2rem); }
   43%, 100% { opacity: 1; transform: translateY(-7rem); }
 }
 @keyframes sequence-guilt {
   0%, 31% { opacity: 1; transform: translateY(100%); }
-  43%, 76% { opacity: 1; transform: translateY(0); }
-  84%, 100% { opacity: 0; transform: translateY(0); }
+  43%, 51% { opacity: 1; transform: translateY(0); }
+  61%, 100% { opacity: 0; transform: translateY(0); }
 }
 @keyframes sequence-guilt-copy {
   0%, 31% { opacity: 1; transform: translateY(5rem); }
