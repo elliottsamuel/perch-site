@@ -200,7 +200,7 @@
 }
 
 .intro-scroll { view-timeline-name: --intro; }
-.intro-frame { animation: intro-dim linear both; animation-timeline: --intro; animation-range: contain 0% contain 100%; }
+.intro-frame { animation: intro-dim linear both; animation-timeline: --intro; animation-range: exit 0% exit 100%; }
 .journey-scene:nth-of-type(even) { background: var(--foreground); }
 .journey-scene:nth-of-type(odd) { background: color-mix(in oklab, var(--ink) 88%, var(--sage)); }
 .poster-scene { height: 155svh; min-height: 950px; }
