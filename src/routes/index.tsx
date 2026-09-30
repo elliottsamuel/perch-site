@@ -48,7 +48,8 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <main>
         {/* Intro */}
-        <section className="relative flex min-h-[96svh] flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
+        <section className="intro-scroll relative h-[155svh] bg-ink">
+         <div className="intro-frame sticky top-0 flex h-svh flex-col items-center justify-center bg-background px-6 pb-24 pt-16 text-center">
           <div className="w-full max-w-4xl">
             <h1><img src={logo.url} alt="Perch" className="mx-auto block h-auto w-full max-w-[780px]" /></h1>
             <p className="mx-auto mt-2 max-w-2xl font-serif text-2xl leading-snug text-muted-foreground md:mt-5 md:text-4xl">A place to rest while healing.</p>
@@ -57,6 +58,7 @@ function Index() {
              <span className="text-[0.65rem] font-medium uppercase">Scroll</span>
             <ArrowDown className="h-6 w-6 animate-bounce" aria-hidden="true" />
           </a>
+         </div>
         </section>
 
         <Journey />
