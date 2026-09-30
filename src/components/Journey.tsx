@@ -127,17 +127,17 @@ export function Journey() {
           <img src={moments[7]?.image} alt="" className="handoff-guilt absolute inset-0 h-full w-full object-cover" />
           <div className="handoff-dark absolute inset-0 bg-ink" />
           <img src={moments[9]?.image} alt="" className="handoff-emotions absolute inset-0 h-full w-full object-cover" />
+           {[moments[7], moments[9]].map((m) => m && (
+             <div key={m.id} className={`handoff-copy handoff-copy-${m.id} absolute inset-0 flex items-end`}>
+               <div className="mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
+                 <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.65rem] font-semibold uppercase text-card/90"><span>Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span></div>
+                 {m.eyebrow && <p className="mb-3 text-xs uppercase text-gold">{m.eyebrow}</p>}
+                 <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
+                 <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
+               </div>
+             </div>
+           ))}
         </div>
-         {[moments[7], moments[9]].map((m) => m && (
-           <div key={m.id} className={`handoff-copy handoff-copy-${m.id} pointer-events-none sticky top-0 z-[3] -mb-[100svh] flex h-svh items-end overflow-hidden`}>
-             <div className="mb-36 ml-16 mr-5 max-w-2xl text-card md:mb-24 md:ml-28 lg:ml-36">
-               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.65rem] font-semibold uppercase text-card/90"><span>Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span></div>
-               {m.eyebrow && <p className="mb-3 text-xs uppercase text-gold">{m.eyebrow}</p>}
-               <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
-               <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
-              </div>
-           </div>
-         ))}
         {scenes.slice(7, 10)}
       </div>
       {scenes.slice(10)}
