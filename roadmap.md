@@ -113,3 +113,4 @@
 - [x] Reduce the desktop statement square, show its invitation on one line, stack scaled snapshots above captions on tablet and desktop, and exchange the Guilt and Emotions images everywhere.
 - [x] Scale down desktop snapshot labels, give tablet images and labels more separation, and bring the invitation arrow closer to its text.
 - [x] Enlarge tablet and desktop snapshots with slight caption overlap, lift the statement invitation, refine Emotions framing and Long Middle copy, and match the mother, daughter, and father across the Board Games and Discharge scenes.
+- [x] Keep the Navigating Difficult Emotions image flush with the top of the frame on desktop while preserving the mother's face in view.
