@@ -104,7 +104,7 @@ export function Journey() {
               )}
               {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
               <h2 className="text-4xl leading-[1.05] md:text-7xl">{programTitle(m.title)}</h2>
-               <p className="mt-3 max-w-lg text-sm leading-relaxed md:mt-4 md:text-xl">{m.line}</p>
+               <p className="mt-3 max-w-lg whitespace-pre-line text-sm leading-relaxed md:mt-4 md:text-xl">{m.line}</p>
                 {m.phone && <div className="mt-6"><a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="relative z-20 inline-block touch-manipulation font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a></div>}
              </div>
           </div>

@@ -59,7 +59,7 @@ export const moments: Moment[] = [
   },
   {
     id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "A Place to Land",
-    line: "A nurse shares the phone number for Perch—a new service designed to help families navigate the emotional journey of medical treatment.",
+    line: "A nurse shares the phone number for Perch—a new service designed to help families navigate the emotional side of medical care.",
     moment: 7.2, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
     phone: true, color: true, presentation: "poster",
   },
@@ -77,7 +77,7 @@ export const moments: Moment[] = [
   },
   {
     id: "emotions", date: "JAN 21, 2026", day: 294, title: "Perch Program: Navigating Difficult Emotions",
-    line: "Through learning to better process difficult emotions, the family gains courage, and the strength to believe they can get through anything together.",
+    line: "Learning to better process difficult emotions gives the family the courage, and the strength, to believe they can get through anything together.",
     moment: 4.8, baseline: 5.2, image: guilt, imageAlt: "A mother sits upright and takes a steady breath by a hospital lounge window",
     callout: "Baseline below its previous low", color: true, presentation: "poster",
   },
@@ -88,7 +88,7 @@ export const moments: Moment[] = [
   },
   {
     id: "remission", date: "AUG 03, 2026", day: 488, title: "What if?",
-    line: "If better support was available for the emotional journey of complex medical care, what might that make possible? How might family experiences—and even clinical outcomes—be improved?",
+    line: "If better support was available for the emotional journey of complex medical care, what might that make possible?\n\nHow might family experiences—and even clinical outcomes—be improved?",
     moment: 2.3, baseline: 2.6, image: home, imageAlt: "A mother, father, and daughter walking hand in hand beneath trees",
     color: true, presentation: "poster",
   },
