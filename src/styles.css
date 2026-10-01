@@ -382,7 +382,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    gap: 1rem;
+    gap: 2rem;
     padding-top: clamp(2rem, 7svh, 7.5rem);
   }
 }

@@ -111,3 +111,4 @@
 - [x] Make the desktop statement square larger and keep snapshot captions centered, beneath images, and wide enough for unbroken copy.
 - [x] Replace Releasing Guilt with a matching portrait of the mother from Navigating Difficult Emotions, preserving its pose and scene.
 - [x] Reduce the desktop statement square, show its invitation on one line, stack scaled snapshots above captions on tablet and desktop, and exchange the Guilt and Emotions images everywhere.
+- [x] Scale down desktop snapshot labels, give tablet images and labels more separation, and bring the invitation arrow closer to its text.
