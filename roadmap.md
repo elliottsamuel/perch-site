@@ -118,3 +118,6 @@
 - [x] Make snapshot photos rise slightly faster than their captions so the pair drifts apart mid-frame, and enlarge the photo cards and caption labels on every screen size.
 - [x] Add a third evidence quote, refine all quotes and attributions, revise Day 154 copy, smooth the road entrance, and slow photo and label fades.
 - [x] Remove quotation marks from the three evidence statements and restore the original uninterrupted photo-and-label vertical travel while keeping the slower fade-out.
+- [x] Faster photo entrance (reach full opacity sooner) and larger rise during fade-in
+- [x] Mobile Safari: sequence posters fill the full viewport (100dvh on .sequence-stage under 768px)
+- [x] Day 154 copy → "A Place to Land" with nurse-shares-number line; Releasing Guilt and Navigating Difficult Emotions secondary copy rewritten

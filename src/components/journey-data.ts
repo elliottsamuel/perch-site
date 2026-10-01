@@ -58,14 +58,14 @@ export const moments: Moment[] = [
     image: hospital, imageAlt: "A quiet hospital room with a parent beside the bed",
   },
   {
-    id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "Perch arrives",
-    line: "The family calls Perch. For the first time in months, they can breathe easier.",
+    id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "A Place to Land",
+    line: "A nurse shares the phone number for Perch—a new service designed to help families navigate the emotional journey of medical treatment.",
     moment: 7.2, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
     phone: true, color: true, presentation: "poster",
   },
   {
     id: "guilt", date: "OCT 01, 2025", day: 182, title: "Perch Program: Releasing Guilt",
-    line: "The first Perch program gives Mom space to release the guilt she hadn’t realized she was carrying.",
+    line: "The family is still navigating tremendous uncertainty, but Releasing Guilt lightens their load.",
     moment: 5.8, baseline: 6.2, image: emotions, imageAlt: "A mother sits quietly on a bench outside the hospital",
     callout: "Baseline turning for the first time", color: true, presentation: "poster",
   },
@@ -77,7 +77,7 @@ export const moments: Moment[] = [
   },
   {
     id: "emotions", date: "JAN 21, 2026", day: 294, title: "Perch Program: Navigating Difficult Emotions",
-    line: "Months of anxiety and worry can be explored, felt, and navigated.",
+    line: "Through learning to better process difficult emotions, the family gains courage, and the strength to believe they can get through anything together.",
     moment: 4.8, baseline: 5.2, image: guilt, imageAlt: "A mother sits upright and takes a steady breath by a hospital lounge window",
     callout: "Baseline below its previous low", color: true, presentation: "poster",
   },
