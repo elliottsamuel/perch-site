@@ -6,7 +6,7 @@ import surgery from "@/assets/journey-surgery.jpg";
 import perch from "@/assets/journey-perch.jpg";
 import home from "@/assets/journey-home.jpg";
 import guilt from "@/assets/journey-guilt-breath-fixed.jpg";
-import emotions from "@/assets/journey-emotions-earbuds-fixed.jpg";
+import emotions from "@/assets/journey-emotions-calm-fixed.jpg";
 import games from "@/assets/journey-games.jpg";
 import wellbeing from "@/assets/journey-yoga-silhouette.jpg";
 
@@ -50,12 +50,12 @@ export const moments: Moment[] = [
   },
   {
     id: "surgery", date: "MAY 12, 2025", day: 40, title: "Surgery",
-    line: "Hours in a waiting room that will not end.", moment: 10, baseline: 7.6,
+    line: "Hours in a waiting room that never seem to end.", moment: 10, baseline: 7.6,
     image: surgery, imageAlt: "A parent holding a child's toy outside an operating room",
   },
   {
     id: "treatment", date: "JUL 09, 2025", day: 98, title: "The long middle",
-    line: "Appointments, treatments, and everything else.", moment: 7.8, baseline: 7.8,
+    line: "Appointments, treatments, and life outside of treatment.", moment: 7.8, baseline: 7.8,
     image: hospital, imageAlt: "A quiet hospital room with a parent beside the bed",
   },
   {
@@ -79,7 +79,7 @@ export const moments: Moment[] = [
   {
     id: "emotions", date: "JAN 21, 2026", day: 294, title: "Navigating Difficult Emotions",
     line: "Months of anxiety and worry finally have somewhere to go.",
-    moment: 4.8, baseline: 5.2, image: emotions, imageAlt: "A mother listens with wireless earbuds on a bench outside the hospital",
+    moment: 4.8, baseline: 5.2, image: emotions, imageAlt: "A mother sits quietly on a bench outside the hospital",
     callout: "Baseline below its previous low", color: true, presentation: "poster", eyebrow: "The second Perch program",
   },
   {
