@@ -103,18 +103,18 @@ export function Journey() {
           </div>
         ) : (
           <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
-              <div className="scene-photo absolute left-[7%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(72vw,62svh,850px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8">
+              <div className="scene-photo absolute left-[7%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(66vw,52svh,700px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(72vw,62svh,850px)]">
               <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                   <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
               </div>
             </div>
-              <div className="scene-caption absolute left-[8%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-8 md:py-6">
+              <div className="scene-caption absolute left-[8%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-6 md:py-4 lg:px-7 lg:py-5">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
                  <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>
                 <span>{m.date}</span>
               </div>
-               <h2 className="text-3xl leading-[1.05] md:text-4xl lg:text-5xl">{m.title}</h2>
-               <p className="mt-4 max-w-lg text-sm leading-relaxed md:max-w-none md:text-lg">{m.line}</p>
+               <h2 className="text-3xl leading-[1.05] md:text-3xl lg:text-4xl">{m.title}</h2>
+                <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-3 md:max-w-none md:text-base lg:text-[1.0625rem]">{m.line}</p>
             </div>
           </div>
         )}
@@ -146,13 +146,13 @@ export function Journey() {
         </div>
 
         <div className="sequence-scan absolute inset-0">
-            <div className="sequence-scan-photo absolute left-[7%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(72vw,62svh,850px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8">
+            <div className="sequence-scan-photo absolute left-[7%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(66vw,52svh,700px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(72vw,62svh,850px)]">
              <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="lazy" className="h-full w-full object-cover" /></div>
           </div>
-            <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-8 md:py-6">
+            <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-6 md:py-4 lg:px-7 lg:py-5">
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground"><span className="bg-sage-soft px-2.5 py-1 text-ink">Day {scan.day}</span><span>{scan.date}</span></div>
-             <h2 className="text-3xl leading-[1.05] md:text-4xl lg:text-5xl">{scan.title}</h2>
-             <p className="mt-4 max-w-lg text-sm leading-relaxed md:max-w-none md:text-lg">{scan.line}</p>
+              <h2 className="text-3xl leading-[1.05] md:text-3xl lg:text-4xl">{scan.title}</h2>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-3 md:max-w-none md:text-base lg:text-[1.0625rem]">{scan.line}</p>
           </div>
         </div>
       </div>
