@@ -115,3 +115,4 @@
 - [x] Enlarge tablet and desktop snapshots with slight caption overlap, lift the statement invitation, refine Emotions framing and Long Middle copy, and match the mother, daughter, and father across the Board Games and Discharge scenes.
 - [x] Keep the Navigating Difficult Emotions image flush with the top of the frame on desktop while preserving the mother's face in view.
 - [x] Center upright story snapshots and labels on a vertical-only path without changing timing; remove dates, soften day badges, remove Board Games, and move the first two program labels into titles.
+- Make snapshot photos rise slightly faster than their captions so the pair drifts apart mid-frame, and enlarge the photo cards and caption labels on every screen size.
