@@ -455,13 +455,13 @@
   82%, 100% { opacity: 0; }
 }
 @keyframes sequence-scan-photo {
-  0%, 57% { transform: translateY(0); }
+  0%, 57% { transform: translateY(15svh); }
   66% { transform: translateY(5svh); }
   76% { transform: translateY(-5svh); }
   82%, 100% { transform: translateY(-10svh); }
 }
 @keyframes sequence-scan-caption {
-  0%, 57% { transform: translateY(0); }
+  0%, 57% { transform: translateY(15svh); }
   66% { transform: translateY(5svh); }
   76% { transform: translateY(-5svh); }
   82%, 100% { transform: translateY(-10svh); }
