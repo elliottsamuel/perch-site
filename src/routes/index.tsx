@@ -157,7 +157,7 @@ function Index() {
          <div aria-hidden="true" className="h-svh" />
 
         {/* Evidence */}
-          <section id="evidence" ref={evidenceRef} className="evidence-scroll relative z-20">
+          <section id="evidence" ref={evidenceRef} className="evidence-scroll relative z-40">
             <div className="evidence-first relative h-[150svh]">
              <div className="evidence-frame evidence-first-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
