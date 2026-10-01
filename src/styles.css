@@ -376,6 +376,16 @@
   animation-timeline: --scene;
   animation-range: entry 0% exit 100%;
 }
+@media (min-width: 768px) {
+  .scene-stage, .sequence-scan {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding-top: clamp(2rem, 7svh, 7.5rem);
+  }
+}
 @keyframes poster-drift {
   from { transform: scale(1.12) translateY(5%); }
   to { transform: scale(1.2) translateY(-7%); }
