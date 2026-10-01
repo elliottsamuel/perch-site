@@ -39,10 +39,9 @@ export function Journey() {
       // opening, so the entrance is one continuous fade instead of a pop.
       const roadVisible = firstRect.top < viewport && lastRect.bottom > viewport * 0.45;
       roadRef.current?.style.setProperty("--road-opacity", roadVisible ? "1" : "0");
-      // The fixed repeating image repaints on every background-position change.
-      // Keep it still during the expensive opening crossfade, then resume the
-      // existing parallax once the first story frame has fully arrived.
-      if (roadVisible && firstRect.top <= 0) roadRef.current?.style.setProperty("--road-offset", `${Math.round(-window.scrollY * 0.45)}px`);
+       // Anchor the parallax to the first scene's entrance, not the page origin:
+       // this keeps the background at zero until the story arrives without a jump.
+       if (roadVisible) roadRef.current?.style.setProperty("--road-offset", `${Math.round(Math.min(0, firstRect.top) * 0.45)}px`);
     };
     const scheduleUpdate = () => {
       if (frame) return;

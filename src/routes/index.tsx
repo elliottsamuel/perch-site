@@ -99,12 +99,12 @@ function Index() {
         const unit = introRef.current?.offsetHeight || window.innerHeight; // 100svh
         const clamp = (value: number) => Math.min(1, Math.max(0, value));
         const scrolled = window.scrollY / unit; // in svh units / 100
-        const story = clamp((scrolled - 5.05) / 0.9);
+        const story = clamp((scrolled - 6.75) / 0.9);
         if (story !== lastStory) {
           lastStory = story;
           journeyRoad?.style.setProperty("--story-opacity", String(story));
         }
-        const links = scrolled > 4.62 && scrolled < 5.5;
+        const links = scrolled > 6.32 && scrolled < 7.2;
         if (links !== linksOn) {
           linksOn = links;
           platformRef.current?.style.setProperty("--statement-links", links ? "auto" : "none");
@@ -114,10 +114,10 @@ function Index() {
           storyAbove = shouldBeAbove;
           if (journeyRef.current) journeyRef.current.style.zIndex = storyAbove ? "40" : "";
         }
-        if (cssDriven || scrolled > 6.3) return;
+        if (cssDriven || scrolled > 8) return;
         const pinned = scrolled >= 1;
-        const green = clamp((scrolled - 3.3) / 0.7);
-        const callout = clamp((scrolled - 4.35) / 0.1);
+        const green = clamp((scrolled - 5) / 0.7);
+        const callout = clamp((scrolled - 6.05) / 0.1);
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", pinned ? "0" : "1");
         openingRef.current?.style.setProperty("--opening-base-opacity", pinned ? "1" : "0");
@@ -161,19 +161,27 @@ function Index() {
             <div className="evidence-first relative h-[150svh]">
              <div className="evidence-frame evidence-first-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                      <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 14 studies of 1,646 parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
-                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
+                       <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">“Across 14 studies of parents of children with cancer, when parents struggled emotionally, their children suffered, too.”</p>
+                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, Mullins, et al., 2020</p>
                </div>
              </div>
             </div>
             <div className="evidence-second relative h-[170svh]">
              <div className="evidence-frame evidence-second-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                     <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 54 trials, preparing and supporting caregivers was what made the difference in keeping patients out of the hospital after discharge.</p>
-                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy, K., et al. (2022). Caregiver Engagement Enhances Outcomes Among Randomized Control Trials of Transitional Care Interventions. Medical Care.</p>
+                      <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">“Across 54 trials, preparing and supporting caregivers was a deciding factor in keeping patients out of the hospital after discharge.”</p>
+                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy et al., 2022</p>
                </div>
              </div>
             </div>
+             <div className="evidence-third relative h-[170svh]">
+              <div className="evidence-frame evidence-third-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
+                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
+                  <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">“63 million Americans are caring for a loved one with a serious health condition.”</p>
+                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">AARP and National Alliance for Caregiving, 2025</p>
+                </div>
+              </div>
+             </div>
          </section>
 
           <div ref={openingRef} className="opening-overlay pointer-events-none fixed inset-0 z-10" aria-hidden="true">

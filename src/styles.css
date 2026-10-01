@@ -203,8 +203,8 @@
 /* Opening motion: every moving layer rides native scroll (sticky), and every
    fade runs on the root scroll timeline, so nothing waits on page scripts.
    Offsets below mirror the section heights: spacer 100svh, first quote 150svh,
-   second quote 170svh, 10svh gap,
-   statement 175svh; journey starts at 595svh. */
+   second and third quotes 170svh each, 10svh gap,
+   statement 175svh; journey starts at 765svh. */
 .evidence-scroll { overflow: clip; }
 .evidence-first { view-timeline-name: --evidence-intro; view-timeline-axis: block; }
 .loading-spinner { display: block; width: 1.25rem; height: 1.25rem; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; opacity: .55; animation: loading-turn 1100ms linear infinite; }
@@ -227,12 +227,12 @@
 .journey-scene[data-idx="0"] .scene-stage { opacity: var(--story-opacity, 0); }
 @supports (animation-timeline: scroll()) {
   .evidence-first-frame::before { animation: opening-white-off steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
-  .evidence-second-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 250svh 320svh; }
+  .evidence-third-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 420svh 490svh; }
   .opening-base { animation: opening-white-on steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
-  .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 330svh 595svh; }
-  .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 563.5svh 595svh; }
-  .platform-link { animation: opening-callout linear both; animation-timeline: scroll(root block); animation-range: 435svh 595svh; }
-  .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 505svh 595svh; }
+  .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 500svh 765svh; }
+  .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 733.5svh 765svh; }
+  .platform-link { animation: opening-callout linear both; animation-timeline: scroll(root block); animation-range: 605svh 765svh; }
+  .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 675svh 765svh; }
 }
 @keyframes opening-white-off { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-white-on { from { opacity: 0; } to { opacity: 1; } }
@@ -434,8 +434,8 @@
 }
 @keyframes sequence-scan {
   0%, 57% { opacity: 0; }
-  68%, 76% { opacity: 1; }
-  82%, 100% { opacity: 0; }
+  68%, 74% { opacity: 1; }
+  84%, 100% { opacity: 0; }
 }
 @keyframes sequence-scan-photo {
   0%, 57% { transform: translateY(15svh); }
@@ -464,8 +464,10 @@
   33% { opacity: .45; transform: translateY(38svh) scale(.98); }
   42% { opacity: 1; transform: translateY(17svh) scale(1); }
   65% { opacity: 1; transform: translateY(-12svh) scale(1.03); }
-  75% { opacity: 1; transform: translateY(-23svh) scale(1.03); }
-  81% { opacity: 0; transform: translateY(-38svh) scale(.98); }
+  72% { opacity: 1; transform: translateY(-19.7svh) scale(1.03); }
+  75% { opacity: .75; transform: translateY(-23svh) scale(1.03); }
+  81% { opacity: .25; transform: translateY(-38svh) scale(.98); }
+  84% { opacity: 0; transform: translateY(-42svh) scale(.97); }
   88% { opacity: 0; transform: translateY(-46svh) scale(.96); }
   100% { opacity: 0; transform: translateY(-95svh) scale(.95); }
 }
@@ -475,8 +477,10 @@
   33% { opacity: .45; transform: translateY(18svh); }
   42% { opacity: 1; transform: translateY(14svh); }
   65% { opacity: 1; transform: translateY(-5svh); }
-  75% { opacity: 1; transform: translateY(-12svh); }
-  81% { opacity: 0; transform: translateY(-28svh); }
+  72% { opacity: 1; transform: translateY(-9.9svh); }
+  75% { opacity: .75; transform: translateY(-12svh); }
+  81% { opacity: .25; transform: translateY(-28svh); }
+  84% { opacity: 0; transform: translateY(-31svh); }
   88% { opacity: 0; transform: translateY(-34svh); }
   100% { opacity: 0; transform: translateY(-75svh); }
 }
