@@ -304,6 +304,19 @@
   99% { opacity: 1; visibility: visible; transform: scale(.72); filter: brightness(0); }
   100% { opacity: 0; visibility: hidden; transform: scale(.72); filter: brightness(0); }
 }
+@media (max-width: 767px) {
+  /* The next poster reaches the visible phone viewport later than it does on desktop.
+     Keep the research frame intact until that poster begins to enter. */
+  .post-story-evidence-frame { animation-name: post-story-evidence-mobile; }
+  @keyframes post-story-evidence-mobile {
+    0% { opacity: 0; visibility: hidden; }
+    12%, 58% { opacity: 1; visibility: visible; transform: scale(1); filter: brightness(1); }
+    78% { opacity: 1; visibility: visible; transform: scale(.92); filter: brightness(.75); }
+    91% { opacity: 1; visibility: visible; transform: scale(.83); filter: brightness(.35); }
+    99% { opacity: 1; visibility: visible; transform: scale(.72); filter: brightness(0); }
+    100% { opacity: 0; visibility: hidden; transform: scale(.72); filter: brightness(0); }
+  }
+}
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
 .remission { z-index: 21; }
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
