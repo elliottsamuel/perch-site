@@ -368,6 +368,7 @@
   animation-timeline: --scene;
   animation-range: entry 0% exit 100%;
 }
+.surgery .scene-photo img { filter: grayscale(1); }
 .scene-caption {
   animation: caption-pass linear both;
   animation-timeline: --scene;
