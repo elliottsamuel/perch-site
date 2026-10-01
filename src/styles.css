@@ -291,20 +291,33 @@
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; z-index: 1; }
 .snapshot-scene + .snapshot-scene { margin-top: -90svh; }
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
-.remission { z-index: 21; height: 190svh; background: transparent; }
-.snapshot-scene + .remission { margin-top: -90svh; }
+.post-story-quote { height: 360svh; min-height: 2160px; margin-top: -190svh; z-index: 20; view-timeline-name: --post-story-quote; view-timeline-axis: block; }
+.post-story-quote-backdrop { background: var(--ink); opacity: 0; animation: quote-darken linear both; animation-timeline: --post-story-quote; animation-range: entry 0% exit 100%; }
+.post-story-quote-panel { animation: quote-pause-and-recede linear both; animation-timeline: --post-story-quote; animation-range: entry 0% exit 100%; transform-origin: center; }
+@keyframes quote-darken {
+  0%, 57% { opacity: 0; }
+  78%, 100% { opacity: 1; }
+}
+@keyframes quote-pause-and-recede {
+  0%, 21% { opacity: 0; transform: scale(1); filter: brightness(1); }
+  36%, 57% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  78%, 100% { opacity: 1; transform: scale(.72); filter: brightness(0); }
+}
+.remission { z-index: 21; height: 250svh; min-height: 1500px; background: transparent; margin-top: -190svh; }
 .remission .poster-stage {
   animation: what-if-arrival linear both;
   animation-timeline: --scene;
   animation-range: entry 0% exit 100%;
 }
-.remission .poster-image, .remission .poster-copy { animation: none; }
+.remission .poster-image { animation: what-if-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
+.remission .poster-copy { animation: none; }
 @keyframes what-if-arrival {
-  0% { opacity: 0; transform: translateY(-100svh); }
-  34.48% { opacity: 0; transform: translateY(0); }
-  50% { opacity: 0; transform: translateY(0); }
-  63% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 1; transform: translateY(0); }
+  0%, 29% { opacity: 0; }
+  54%, 100% { opacity: 1; }
+}
+@keyframes what-if-drift {
+  0%, 29% { transform: scale(1.05) translateY(2%); }
+  100% { transform: scale(1.13) translateY(-5%); }
 }
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
 .snapshot-scene + .arrival-scene { margin-top: -90svh; }

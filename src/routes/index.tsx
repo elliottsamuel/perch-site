@@ -240,7 +240,7 @@ function Index() {
              </div>
               <div className="flex flex-col items-center">
                   <div className="max-w-[min(76vw,560px)] text-linen">
-                     <h2 className="font-serif text-[clamp(2rem,5vw,3.6rem)] font-normal leading-[1.08]">Perch is currently in its first pilot.</h2>
+                     <h2 className="font-serif text-[clamp(2rem,5vw,3.6rem)] font-normal leading-[1.08]">Perch is currently in<br />its first pilot.</h2>
                     <p className="mt-5 font-sans text-[clamp(1.25rem,2.7vw,1.65rem)] leading-snug">We’re just getting started, and we’d love to hear from you.</p>
                  </div>
                  <Button type="button" onClick={() => setContactOpen(true)} className="contact-call mt-12 inline-flex min-h-[4.5rem] touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-11 py-4 font-serif text-[clamp(1.45rem,4vw,2.4rem)] font-normal leading-none text-ink hover:bg-linen/90 md:mt-14 md:min-h-[5.5rem] md:px-14">
