@@ -87,8 +87,8 @@ export const moments: Moment[] = [
     image: wellbeing, imageAlt: "A silhouette practicing yoga against a sunset", color: true, presentation: "poster",
   },
   {
-    id: "remission", date: "AUG 03, 2026", day: 488, title: "Discharge",
-    line: "Going home, stronger together after all they have been through.",
+    id: "remission", date: "AUG 03, 2026", day: 488, title: "What if?",
+    line: "If better support was available for the emotional journey of complex medical care, what might that make possible? How might family experiences—and even clinical outcomes—be improved?",
     moment: 2.3, baseline: 2.6, image: home, imageAlt: "A mother, father, and daughter walking hand in hand beneath trees",
     color: true, presentation: "poster",
   },
