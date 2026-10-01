@@ -19,3 +19,4 @@
 - Move the opening quotes and statement card with native sticky scrolling and run its fades on the root scroll timeline (script only as fallback); scripted scroll transforms lag the finger on phones and caused the choppiness.
 - Keep each opening evidence statement in its own vertically centered sticky frame; maintain one continuous white background through the first two holds before the sage-to-statement handoff.
 - Keep the timeline removed; upright centered snapshots rise and fade vertically on original timing.
+- Save contact messages through a validated, rate-limited server function to a private Cloud table; this prevents anonymous access to visitor details while ensuring submissions persist.

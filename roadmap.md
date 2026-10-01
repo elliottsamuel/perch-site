@@ -129,6 +129,6 @@
 - [x] Start the research-card scale-out sooner and carry it to black; update caregivers and poster copy, remove the Day 154 badge and grayscale filters, and split the closing copy.
 - [x] Hide the road behind the shrinking research frame, revise Days 16 and 98 and A Place to Land copy, and lower/enlarge the contact button.
 - [x] Move the 14-studies evidence to the third opening frame, remove the arrival phone number, and refine the final message and logo.
-- [ ] Update Christina’s bio, remove the promising-result frame, and fade into What if? after The long middle.
-- [ ] Rebalance the final invitation and add a full-screen contact form that saves submissions.
-- [ ] Verify the story handoff and contact submission on phone and desktop.
+- [x] Update Christina’s bio, remove the promising-result frame, and fade into What if? after The long middle.
+- [x] Rebalance the final invitation and add a full-screen contact form that saves submissions.
+- [x] Verify the story handoff and contact submission on phone and desktop.

@@ -39,7 +39,7 @@ export function ContactDialog({ open, onOpenChange }: { open: boolean; onOpenCha
           {sent ? (
             <div className="text-center">
               <DialogTitle className="font-serif text-4xl font-normal leading-tight md:text-6xl">Thank you for reaching out.</DialogTitle>
-              <DialogDescription className="mt-5 text-base text-sage-deep md:text-lg">Your message has been received by the Perch team.</DialogDescription>
+              <DialogDescription className="mt-5 text-base text-sage-deep md:text-lg">Your message has been saved for the Perch team.</DialogDescription>
               <Button type="button" onClick={() => onOpenChange(false)} className="mt-10 h-12 rounded-full bg-sage-deep px-8 text-linen hover:bg-sage-panel">Close</Button>
             </div>
           ) : (
