@@ -83,7 +83,7 @@ export const moments: Moment[] = [
   },
   {
     id: "wellbeing", date: "MAY 14, 2026", day: 407, title: "Perch Program: General Wellbeing",
-    line: "Simple daily practices for maintaining optimal mental and emotional health.",
+    line: "Simple daily practices for maintaining optimal mental and emotional health.", moment: 3.1, baseline: 3.4,
     image: wellbeing, imageAlt: "A silhouette practicing yoga against a sunset", color: true, presentation: "poster",
   },
   {
