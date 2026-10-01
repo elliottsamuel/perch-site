@@ -5,7 +5,7 @@ import waiting from "@/assets/journey-waiting.jpg";
 import surgery from "@/assets/journey-surgery.jpg";
 import perch from "@/assets/journey-perch.jpg";
 import home from "@/assets/journey-home.jpg";
-import guilt from "@/assets/journey-guilt-breath-fixed.jpg";
+import guilt from "@/assets/journey-guilt-same-mother.jpg";
 import emotions from "@/assets/journey-emotions-calm-fixed.jpg";
 import games from "@/assets/journey-games.jpg";
 import wellbeing from "@/assets/journey-yoga-silhouette.jpg";
