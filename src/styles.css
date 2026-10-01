@@ -459,8 +459,8 @@
   100% { opacity: 1; transform: translateY(-7rem); }
 }
 @keyframes photo-pass {
-  0% { opacity: 0; transform: translateY(95svh) scale(.96); }
-  24% { opacity: 0; transform: translateY(43svh) scale(.96); }
+  0% { opacity: 0; transform: translateY(105svh) scale(.96); }
+  24% { opacity: 0; transform: translateY(56svh) scale(.96); }
   30% { opacity: .75; }
   33% { opacity: 1; transform: translateY(38svh) scale(.98); }
   42% { opacity: 1; transform: translateY(17svh) scale(1); }
@@ -473,9 +473,9 @@
   100% { opacity: 0; transform: translateY(-95svh) scale(.95); }
 }
 @keyframes caption-pass {
-  0% { opacity: 0; transform: translateY(95svh); }
-  24% { opacity: 0; transform: translateY(20svh); }
-  33% { opacity: .45; transform: translateY(18svh); }
+  0% { opacity: 0; transform: translateY(105svh); }
+  24% { opacity: 0; transform: translateY(32svh); }
+  33% { opacity: .45; transform: translateY(23svh); }
   42% { opacity: 1; transform: translateY(14svh); }
   65% { opacity: 1; transform: translateY(-5svh); }
   72% { opacity: 1; }
