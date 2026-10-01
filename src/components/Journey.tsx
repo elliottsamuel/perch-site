@@ -73,7 +73,7 @@ export function Journey() {
 
   const posterCopy = (m: typeof arrival) => (
     <div className="poster-copy relative z-10 mb-36 ml-9 mr-5 max-w-2xl text-card md:mb-24 md:ml-20 lg:ml-28">
-      <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
+      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
         <span className="rounded-md border border-card/60 px-2.5 py-1 text-card/90">Day {m.day}</span>
       </div>
       {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
@@ -98,7 +98,7 @@ export function Journey() {
               <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
               <div className="poster-shade absolute inset-0" />
               <div className="poster-copy relative z-10 mb-36 ml-9 mr-5 max-w-2xl text-card md:mb-24 md:ml-20 lg:ml-28">
-              <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
+              <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
                 <span className="rounded-md border border-card/60 px-2.5 py-1 text-card/90">Day {m.day}</span>
              </div>
               {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
