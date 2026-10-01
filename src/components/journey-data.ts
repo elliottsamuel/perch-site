@@ -77,14 +77,13 @@ export const moments: Moment[] = [
   },
   {
     id: "emotions", date: "JAN 21, 2026", day: 294, title: "Perch Program: Navigating Difficult Emotions",
-    line: "Months of anxiety and worry finally have somewhere to go.",
+    line: "Months of anxiety and worry can be explored, felt, and navigated to become a more empowered advocate and vessel of support.",
     moment: 4.8, baseline: 5.2, image: guilt, imageAlt: "A mother sits upright and takes a steady breath by a hospital lounge window",
     callout: "Baseline below its previous low", color: true, presentation: "poster",
   },
   {
-    id: "wellbeing", date: "MAY 14, 2026", day: 407, title: "General wellbeing",
-    line: "Making space for the everyday parts of feeling better.", moment: 3.1, baseline: 3.4,
-    eyebrow: "The third Perch program",
+    id: "wellbeing", date: "MAY 14, 2026", day: 407, title: "Perch Program: General Wellbeing",
+    line: "Simple daily practices for maintaining optimal mental and emotional health.", moment: 3.1, baseline: 3.4,
     image: wellbeing, imageAlt: "A silhouette practicing yoga against a sunset", color: true, presentation: "poster",
   },
   {

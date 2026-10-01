@@ -266,24 +266,7 @@
   z-index: 1;
 }
 .contact-call {
-  box-shadow:
-    0 16px 30px -18px color-mix(in oklab, var(--ink) 72%, transparent),
-    0 7px 0 -3px color-mix(in oklab, var(--gold) 42%, var(--linen)),
-    inset 0 1px 0 color-mix(in oklab, var(--card) 80%, transparent),
-    inset 0 -3px 8px color-mix(in oklab, var(--gold) 12%, transparent);
-}
-.contact-call:hover {
-  box-shadow:
-    0 19px 34px -18px color-mix(in oklab, var(--ink) 68%, transparent),
-    0 8px 0 -3px color-mix(in oklab, var(--gold) 42%, var(--linen)),
-    inset 0 1px 0 color-mix(in oklab, var(--card) 85%, transparent),
-    inset 0 -3px 8px color-mix(in oklab, var(--gold) 12%, transparent);
-}
-.contact-call:active {
-  box-shadow:
-    0 9px 18px -13px color-mix(in oklab, var(--ink) 65%, transparent),
-    0 3px 0 -2px color-mix(in oklab, var(--gold) 38%, var(--linen)),
-    inset 0 2px 5px color-mix(in oklab, var(--gold) 16%, transparent);
+  box-shadow: none;
 }
 @keyframes contact-wash-in {
   from { opacity: 0; }
