@@ -488,6 +488,9 @@
 
 .wellbeing .poster-image { object-position: 80% center; }
 @media (max-width: 767px) {
+  /* Safari's svh stays at the toolbar-open height after its bars retract.
+     Cover the largest visible viewport without resizing mid-scroll. */
+  .sequence-stage { height: 100lvh; }
   .guilt .poster-image { object-position: 70% center; }
   .emotions .poster-image { object-position: 58% 40%; }
   .wellbeing .poster-image { object-position: 84% center; }
