@@ -173,6 +173,7 @@ function Index() {
                    <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy et al., 2022</p>
                </div>
              </div>
+             </div>
              <div className="evidence-third relative h-[170svh]">
               <div className="evidence-frame evidence-third-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                 <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
@@ -181,7 +182,6 @@ function Index() {
                 </div>
               </div>
              </div>
-            </div>
          </section>
 
           <div ref={openingRef} className="opening-overlay pointer-events-none fixed inset-0 z-10" aria-hidden="true">
