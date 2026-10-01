@@ -107,3 +107,4 @@
 - [x] Replace Releasing Guilt image with a new, at-ease scene (mother upright with tea by a hospital lounge window)
 - [x] Adjust Releasing Guilt to a straight-backed, cup-free exhale and restore the unchanged Emotions image with reliable loading.
 - [x] Enlarge and center both opening evidence blocks, adjust the Perch statement emphasis, return to the earbud-free Emotions image, and revise Surgery and Long Middle copy.
+- [x] Finish snapshot fades during the outward swipe, slow their entrance, and enlarge both opening quotes slightly.
