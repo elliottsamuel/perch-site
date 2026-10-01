@@ -110,8 +110,7 @@ export function Journey() {
             </div>
               <div className="scene-caption absolute left-[10%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-6 md:py-4 lg:px-7 lg:py-5">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
-                 <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>
-                <span>{m.date}</span>
+                 <span className="rounded-md border border-border px-2.5 py-1 text-muted-foreground">Day {m.day}</span>
               </div>
                <h2 className="text-3xl leading-[1.05] md:text-3xl lg:text-4xl">{m.title}</h2>
                 <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-3 md:max-w-none md:text-base lg:text-[1.0625rem]">{m.line}</p>
