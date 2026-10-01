@@ -103,7 +103,7 @@ export function Journey() {
           </div>
         ) : (
           <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
-              <div className="scene-photo absolute left-[7%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(66vw,52svh,700px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(72vw,62svh,850px)]">
+              <div className="scene-photo absolute left-[7%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(82vw,70svh,900px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(78vw,74svh,960px)]">
               <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                   <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
               </div>
@@ -146,7 +146,7 @@ export function Journey() {
         </div>
 
         <div className="sequence-scan absolute inset-0">
-            <div className="sequence-scan-photo absolute left-[7%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(66vw,52svh,700px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(72vw,62svh,850px)]">
+            <div className="sequence-scan-photo absolute left-[7%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(82vw,70svh,900px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(78vw,74svh,960px)]">
              <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="lazy" className="h-full w-full object-cover" /></div>
           </div>
             <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-6 md:py-4 lg:px-7 lg:py-5">

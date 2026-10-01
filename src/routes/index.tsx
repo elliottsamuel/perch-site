@@ -185,10 +185,10 @@ function Index() {
                  <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:w-[min(72vw,58svh,720px)] md:shrink-0 md:px-12">
                     <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink md:text-[clamp(1.9rem,3vw,2.8rem)]"><span className="text-gold">Perch</span> is a new company dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey</span> of <span className="text-gold">caring for a loved one</span>.</p>
              </div>
-                  {journeyReady ? <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-primary-foreground transition-opacity hover:opacity-70 md:bottom-[3%]" aria-label="See how Perch works">
+                   {journeyReady ? <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-primary-foreground transition-opacity hover:opacity-70 md:bottom-[9%]" aria-label="See how Perch works">
                     <span className="ready-content flex flex-col items-center gap-0"><span className="font-serif text-center text-xl leading-tight md:whitespace-nowrap md:text-2xl">See how<br className="md:hidden" />{' '}Perch works</span>
                     <ArrowDown className="h-8 w-6 stroke-[1.25]" aria-hidden="true" /></span>
-               </a> : <div role="status" aria-label="Preparing the journey" className="platform-link absolute bottom-[7%] flex h-20 items-center justify-center text-primary-foreground md:bottom-[3%]"><span className="loading-spinner" /></div>}
+                </a> : <div role="status" aria-label="Preparing the journey" className="platform-link absolute bottom-[7%] flex h-20 items-center justify-center text-primary-foreground md:bottom-[9%]"><span className="loading-spinner" /></div>}
            </div>
          </section>
 

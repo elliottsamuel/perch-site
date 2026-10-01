@@ -4,10 +4,10 @@ import hospital from "@/assets/journey-hospital.jpg";
 import waiting from "@/assets/journey-waiting.jpg";
 import surgery from "@/assets/journey-surgery.jpg";
 import perch from "@/assets/journey-perch.jpg";
-import home from "@/assets/journey-home.jpg";
+import home from "@/assets/journey-home-family.jpg";
 import guilt from "@/assets/journey-guilt-same-mother.jpg";
 import emotions from "@/assets/journey-emotions-calm-fixed.jpg";
-import games from "@/assets/journey-games.jpg";
+import games from "@/assets/journey-games-family.jpg";
 import wellbeing from "@/assets/journey-yoga-silhouette.jpg";
 
 export type Moment = {
@@ -55,7 +55,7 @@ export const moments: Moment[] = [
   },
   {
     id: "treatment", date: "JUL 09, 2025", day: 98, title: "The long middle",
-    line: "Appointments, treatments, and life outside of treatment.", moment: 7.8, baseline: 7.8,
+    line: "Appointments, treatments, and life outside of illness.", moment: 7.8, baseline: 7.8,
     image: hospital, imageAlt: "A quiet hospital room with a parent beside the bed",
   },
   {
@@ -85,7 +85,7 @@ export const moments: Moment[] = [
   {
     id: "games", date: "MAR 05, 2026", day: 337, title: "Board games and books",
     line: "With the generous support of a hospital donor, the family receives a delivery facilitated by Perch: board games and books designed to bring them closer. Long hours together fill with more laughter.",
-    moment: 3.3, baseline: 3.6, image: games, imageAlt: "A family laughing over a board game in a hospital room",
+    moment: 3.3, baseline: 3.6, image: games, imageAlt: "A mother, father, and their smiling daughter playing a board game in a hospital room",
     callout: "Baseline at its lowest yet", color: true, presentation: "poster",
   },
   {
@@ -97,7 +97,7 @@ export const moments: Moment[] = [
   {
     id: "remission", date: "AUG 03, 2026", day: 488, title: "Discharge",
     line: "Going home, stronger together after all they have been through.",
-    moment: 2.3, baseline: 2.6, image: home, imageAlt: "A parent and child walking together beneath trees",
+    moment: 2.3, baseline: 2.6, image: home, imageAlt: "A mother, father, and daughter walking hand in hand beneath trees",
     color: true, presentation: "poster",
   },
 ];
