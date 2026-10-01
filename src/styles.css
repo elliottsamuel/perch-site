@@ -201,11 +201,9 @@
 .journey-skip { opacity: var(--skip-opacity, 0); }
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
 .shadow-label { box-shadow: 0 24px 52px -18px color-mix(in oklab, var(--ink) 40%, transparent), 0 8px 18px -6px color-mix(in oklab, var(--ink) 18%, transparent); }
-/* Opening motion: every moving layer rides native scroll (sticky), and every
-   fade runs on the root scroll timeline, so nothing waits on page scripts.
-   Offsets below mirror the section heights: spacer 100svh, first quote 150svh,
-   second and third quotes 170svh each, 10svh gap,
-   statement 175svh; journey starts at 765svh. */
+/* Opening motion uses native sticky scroll and root scroll timelines.
+   Spacer 100svh, first quote 150svh, second 170svh, gap 10svh,
+   statement 175svh; journey starts at 595svh. */
 .evidence-scroll { overflow: clip; }
 .evidence-first { view-timeline-name: --evidence-intro; view-timeline-axis: block; }
 .loading-spinner { display: block; width: 1.25rem; height: 1.25rem; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; opacity: .55; animation: loading-turn 1100ms linear infinite; }
@@ -228,12 +226,12 @@
 .journey-scene[data-idx="0"] .scene-stage { opacity: var(--story-opacity, 0); }
 @supports (animation-timeline: scroll()) {
   .evidence-first-frame::before { animation: opening-white-off steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
-  .evidence-third-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 420svh 490svh; }
+  .evidence-second-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 250svh 320svh; }
   .opening-base { animation: opening-white-on steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
-  .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 500svh 765svh; }
-  .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 733.5svh 765svh; }
-  .platform-link { animation: opening-callout linear both; animation-timeline: scroll(root block); animation-range: 590svh 765svh; }
-  .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 675svh 765svh; }
+  .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 330svh 595svh; }
+  .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 563.5svh 595svh; }
+  .platform-link { animation: opening-callout linear both; animation-timeline: scroll(root block); animation-range: 420svh 595svh; }
+  .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 505svh 595svh; }
 }
 @keyframes opening-white-off { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-white-on { from { opacity: 0; } to { opacity: 1; } }
@@ -291,6 +289,13 @@
 .journey-scene { view-timeline-name: --scene; view-timeline-axis: block; }
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; z-index: 1; }
 .snapshot-scene + .snapshot-scene { margin-top: -90svh; }
+.post-story-evidence { height: 180svh; margin-top: -90svh; view-timeline-name: --post-story-evidence; view-timeline-axis: block; }
+.post-story-evidence-frame { animation: post-story-evidence-in linear both; animation-timeline: --post-story-evidence; animation-range: entry 0% exit 100%; }
+@keyframes post-story-evidence-in {
+  0% { opacity: 0; visibility: hidden; }
+  12%, 65% { opacity: 1; visibility: visible; }
+  82%, 100% { opacity: 0; visibility: hidden; }
+}
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
 .snapshot-scene + .arrival-scene { margin-top: -90svh; }
