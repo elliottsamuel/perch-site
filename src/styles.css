@@ -293,6 +293,16 @@
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
 .remission { z-index: 21; }
 .snapshot-scene + .remission { margin-top: -90svh; }
+.remission .poster-stage {
+  animation: what-if-arrival linear both;
+  animation-timeline: --scene;
+  animation-range: entry 0% exit 100%;
+}
+@keyframes what-if-arrival {
+  0% { opacity: 0; }
+  35% { opacity: 0; }
+  61%, 100% { opacity: 1; }
+}
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
 .snapshot-scene + .arrival-scene { margin-top: -90svh; }
 .arrival-scene .poster-image { animation: none; }
@@ -505,6 +515,7 @@
   .loading-spinner { animation-duration: 2s; }
   .ready-content { animation: none; }
   .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .sequence-poster, .sequence-scan-road, .sequence-scan, .sequence-scan-photo, .sequence-scan-caption { animation: none; }
+  .remission .poster-stage { animation: none; opacity: 1; }
   .arrival-scene .poster-stage { animation: none; opacity: 1; }
   .journey-road { background-position: center center; }
   .animate-bounce { animation: none; }

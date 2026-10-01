@@ -55,12 +55,6 @@ export const moments: Moment[] = [
     image: hospital, imageAlt: "A quiet hospital room with a parent beside the bed",
   },
   {
-    id: "promising-result", date: "DEC 12, 2025", day: 254, title: "A promising test result.",
-    line: "The family breathes a sigh of relief.", moment: 6.3, baseline: 6.5,
-    image: testing, imageAlt: "A parent and child holding hands",
-    color: true,
-  },
-  {
     id: "remission", date: "AUG 03, 2026", day: 488, title: "What if?",
     line: "If better support was available for caregivers navigating the emotional journey of complex medical care, what might that make possible?\n\nHow might family experiences—and even clinical outcomes—be improved?",
     moment: 2.3, baseline: 2.6, image: home, imageAlt: "A mother, father, and daughter walking hand in hand beneath trees",
