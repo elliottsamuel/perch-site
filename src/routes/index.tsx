@@ -234,14 +234,14 @@ function Index() {
          <section id="contact" className="contact-chapter closing-chapter relative z-20 bg-background">
            <div className="contact-wash pointer-events-none fixed inset-0 bg-contact-sage" aria-hidden="true" />
             <div className="contact-frame sticky top-0 flex h-svh flex-col items-center px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
-               <div className="flex w-full flex-1 flex-col items-center justify-center gap-[clamp(1.75rem,5svh,3.5rem)]">
+               <div className="flex w-full flex-1 flex-col items-center justify-center gap-[clamp(3.25rem,10svh,7rem)]">
              <div className="flex flex-col items-center">
                <img src={logo.url} alt="Perch" className="h-auto w-[min(61vw,280px)] brightness-0 invert opacity-90 md:w-[min(27vw,340px)]" />
                <p className="mt-2 font-serif text-[clamp(1rem,2.8vw,1.4rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
              </div>
               <div className="flex flex-col items-center">
-                <p className="max-w-[min(82vw,650px)] font-serif text-[clamp(2.2rem,6.2vw,4.35rem)] font-normal leading-[1.08] text-linen"><span className="block">Leave us a</span><span className="block">message with</span><span className="block">your thoughts.</span></p>
-                <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="contact-call mt-8 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.45rem,4.2vw,2.5rem)] leading-none text-ink transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 md:mt-10 md:min-h-20 md:px-12">
+                 <p className="max-w-[min(82vw,650px)] font-serif text-[clamp(1.9rem,5.3vw,3.7rem)] font-normal leading-[1.08] text-linen"><span className="block">Leave us a</span><span className="block">message with</span><span className="block">your thoughts.</span></p>
+                 <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="contact-call mt-8 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.3rem,3.8vw,2.2rem)] leading-none text-ink md:mt-10 md:min-h-20 md:px-12">
                  (833) 56-PERCH
                </a>
                 <div className="mt-5 flex flex-col items-center gap-1 font-sans text-xs text-linen/80" aria-hidden="true">
