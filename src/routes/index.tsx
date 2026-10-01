@@ -230,7 +230,7 @@ function Index() {
                    <p>Perch is currently in its first pilot.</p>
                    <p className="mt-5">We’re just getting started, and we’d love to hear from you.</p>
                  </div>
-                 <a href="tel:8335673724" target="_top" aria-label="Stay in touch: call Perch at 833-567-3724" className="contact-call mt-8 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.3rem,3.8vw,2.2rem)] leading-none text-ink md:mt-10 md:min-h-20 md:px-12">
+                 <a href="tel:8335673724" target="_top" aria-label="Stay in touch: call Perch at 833-567-3724" className="contact-call mt-12 inline-flex min-h-[4.5rem] touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-11 py-4 font-serif text-[clamp(1.45rem,4vw,2.4rem)] leading-none text-ink md:mt-14 md:min-h-[5.5rem] md:px-14">
                  Stay in touch.
                </a>
              </div>
