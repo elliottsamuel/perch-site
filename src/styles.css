@@ -291,17 +291,20 @@
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; z-index: 1; }
 .snapshot-scene + .snapshot-scene { margin-top: -90svh; }
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
-.remission { z-index: 21; }
+.remission { z-index: 21; height: 190svh; background: transparent; }
 .snapshot-scene + .remission { margin-top: -90svh; }
 .remission .poster-stage {
   animation: what-if-arrival linear both;
   animation-timeline: --scene;
   animation-range: entry 0% exit 100%;
 }
+.remission .poster-image, .remission .poster-copy { animation: none; }
 @keyframes what-if-arrival {
-  0% { opacity: 0; }
-  35% { opacity: 0; }
-  61%, 100% { opacity: 1; }
+  0% { opacity: 0; transform: translateY(-100svh); }
+  34.48% { opacity: 0; transform: translateY(0); }
+  50% { opacity: 0; transform: translateY(0); }
+  63% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
 .snapshot-scene + .arrival-scene { margin-top: -90svh; }

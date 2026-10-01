@@ -174,7 +174,7 @@ function Index() {
             <div className="evidence-second relative h-[170svh]">
              <div className="evidence-frame evidence-second-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                       <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 54 trials, preparing and supporting caregivers was a deciding factor in keeping patients out of the hospital after discharge.</p>
+                       <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 54 trials, caregiver support was a deciding factor in keeping patients out of the hospital after discharge.</p>
                    <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy et al., 2022</p>
                </div>
              </div>
@@ -198,8 +198,8 @@ function Index() {
                  <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:w-[min(72vw,58svh,720px)] md:shrink-0 md:px-12">
                     <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink md:text-[clamp(1.9rem,3vw,2.8rem)]"><span className="text-gold">Perch</span> is a new company dedicated to helping <span className="text-gold">caregivers</span> navigate <span className="text-sage">the emotional journey</span> of <span className="text-gold">caring for a loved one</span>.</p>
              </div>
-                   {journeyReady ? <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-primary-foreground transition-opacity hover:opacity-70 md:bottom-[9%]" aria-label="See how Perch works">
-                    <span className="ready-content flex flex-col items-center gap-0"><span className="font-serif text-center text-xl leading-tight md:whitespace-nowrap md:text-2xl">See how<br className="md:hidden" />{' '}Perch works</span>
+                   {journeyReady ? <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-primary-foreground transition-opacity hover:opacity-70 md:bottom-[9%]" aria-label="Learn more">
+                    <span className="ready-content flex flex-col items-center gap-0"><span className="font-serif text-center text-xl leading-tight md:text-2xl">Learn more</span>
                     <ArrowDown className="h-8 w-6 stroke-[1.25]" aria-hidden="true" /></span>
                 </a> : <div role="status" aria-label="Preparing the journey" className="platform-link absolute bottom-[7%] flex h-20 items-center justify-center text-primary-foreground md:bottom-[9%]"><span className="loading-spinner" /></div>}
            </div>
@@ -233,13 +233,13 @@ function Index() {
          <section id="contact" className="contact-chapter closing-chapter relative z-20 bg-sage">
            <div className="contact-wash pointer-events-none fixed inset-0 bg-sage" aria-hidden="true" />
             <div className="contact-frame sticky top-0 flex h-svh flex-col items-center bg-sage px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
-               <div className="flex w-full flex-1 flex-col items-center justify-between gap-8 pt-[clamp(1.5rem,5svh,4rem)] pb-[clamp(1rem,4svh,3rem)]">
+               <div className="flex w-full flex-1 flex-col items-center justify-between gap-8 pt-[clamp(2rem,6svh,4.75rem)] pb-[clamp(1rem,4svh,3rem)]">
              <div className="flex flex-col items-center">
                 <img src={logo.url} alt="Perch" className="h-auto w-[min(79vw,390px)] brightness-0 invert opacity-90 md:w-[min(43vw,570px)]" />
-               <p className="mt-2 font-serif text-[clamp(1.15rem,3vw,1.7rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
+               <p className="mt-2 font-serif text-[clamp(1.45rem,4.2vw,2.5rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
              </div>
               <div className="flex flex-col items-center">
-                  <div className="max-w-[min(82vw,650px)] text-linen">
+                  <div className="max-w-[min(76vw,560px)] text-linen">
                      <h2 className="font-serif text-[clamp(2rem,5vw,3.6rem)] font-normal leading-[1.08]">Perch is currently in its first pilot.</h2>
                     <p className="mt-5 font-sans text-[clamp(1.25rem,2.7vw,1.65rem)] leading-snug">We’re just getting started, and we’d love to hear from you.</p>
                  </div>
