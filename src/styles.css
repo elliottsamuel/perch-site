@@ -464,10 +464,10 @@
   33% { opacity: .45; transform: translateY(38svh) scale(.98); }
   42% { opacity: 1; transform: translateY(17svh) scale(1); }
   65% { opacity: 1; transform: translateY(-12svh) scale(1.03); }
-  72% { opacity: 1; transform: translateY(-19.7svh) scale(1.03); }
+  72% { opacity: 1; }
   75% { opacity: .75; transform: translateY(-23svh) scale(1.03); }
   81% { opacity: .25; transform: translateY(-38svh) scale(.98); }
-  84% { opacity: 0; transform: translateY(-42svh) scale(.97); }
+  84% { opacity: 0; }
   88% { opacity: 0; transform: translateY(-46svh) scale(.96); }
   100% { opacity: 0; transform: translateY(-95svh) scale(.95); }
 }
@@ -477,10 +477,10 @@
   33% { opacity: .45; transform: translateY(18svh); }
   42% { opacity: 1; transform: translateY(14svh); }
   65% { opacity: 1; transform: translateY(-5svh); }
-  72% { opacity: 1; transform: translateY(-9.9svh); }
+  72% { opacity: 1; }
   75% { opacity: .75; transform: translateY(-12svh); }
   81% { opacity: .25; transform: translateY(-28svh); }
-  84% { opacity: 0; transform: translateY(-31svh); }
+  84% { opacity: 0; }
   88% { opacity: 0; transform: translateY(-34svh); }
   100% { opacity: 0; transform: translateY(-75svh); }
 }

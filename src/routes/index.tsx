@@ -161,7 +161,7 @@ function Index() {
             <div className="evidence-first relative h-[150svh]">
              <div className="evidence-frame evidence-first-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                       <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">“Across 14 studies of parents of children with cancer, when parents struggled emotionally, their children suffered, too.”</p>
+                        <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 14 studies of parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
                    <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, Mullins, et al., 2020</p>
                </div>
              </div>
@@ -169,7 +169,7 @@ function Index() {
             <div className="evidence-second relative h-[170svh]">
              <div className="evidence-frame evidence-second-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                      <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">“Across 54 trials, preparing and supporting caregivers was a deciding factor in keeping patients out of the hospital after discharge.”</p>
+                       <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 54 trials, preparing and supporting caregivers was a deciding factor in keeping patients out of the hospital after discharge.</p>
                    <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy et al., 2022</p>
                </div>
              </div>
@@ -177,7 +177,7 @@ function Index() {
              <div className="evidence-third relative h-[170svh]">
               <div className="evidence-frame evidence-third-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                 <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                  <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">“63 million Americans are caring for a loved one with a serious health condition.”</p>
+                   <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">63 million Americans are caring for a loved one with a serious health condition.</p>
                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">AARP and National Alliance for Caregiving, 2025</p>
                 </div>
               </div>
