@@ -352,6 +352,7 @@
 .sequence-scan { pointer-events: none; }
 .sequence-arrival a[href^="tel:"] { pointer-events: auto; }
 .sequence-poster .poster-image { animation-name: sequence-image-drift; }
+.sequence-emotions .poster-image { animation-name: sequence-emotions-image-drift; }
 .sequence-poster, .sequence-poster .poster-image, .sequence-poster .poster-copy { will-change: transform, opacity; backface-visibility: hidden; }
 .sequence-arrival .poster-copy { animation-name: sequence-arrival-copy; }
 .sequence-guilt .poster-copy { animation-name: sequence-guilt-copy; }
@@ -363,7 +364,7 @@
 .poster-shade { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 64%, transparent) 30%, transparent 76%); }
 .poster-copy { animation: poster-reveal linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .guilt .poster-image { object-position: 70% center; }
-.emotions .poster-image { object-position: 60% center; }
+.emotions .poster-image { object-position: 60% 22%; }
 .scene-photo {
   transform: rotate(-2deg);
   animation: photo-pass linear both;
@@ -382,9 +383,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    gap: 2rem;
-    padding-top: clamp(2rem, 7svh, 7.5rem);
+    gap: 0;
+    padding-top: clamp(1.5rem, 4svh, 4rem);
   }
+  .scene-caption, .sequence-scan-caption { margin-top: -1rem; }
 }
 @keyframes poster-drift {
   from { transform: scale(1.12) translateY(5%); }
@@ -408,6 +410,16 @@
 @keyframes sequence-image-drift {
   from { transform: scale(1.08) translateY(3%); }
   to { transform: scale(1.16) translateY(-5%); }
+}
+@keyframes sequence-emotions-image-drift {
+  from { transform: scale(1.08) translateY(8%); }
+  to { transform: scale(1.16) translateY(3%); }
+}
+@media (min-width: 768px) {
+  @keyframes sequence-emotions-image-drift {
+    from { transform: scale(1.08) translateY(16%); }
+    to { transform: scale(1.16) translateY(12%); }
+  }
 }
 @keyframes sequence-arrival {
   0%, 13% { opacity: 0; transform: translateY(0); }
@@ -498,7 +510,7 @@
 .wellbeing .poster-image { object-position: 80% center; }
 @media (max-width: 767px) {
   .guilt .poster-image { object-position: 70% center; }
-  .emotions .poster-image { object-position: 58% center; }
+  .emotions .poster-image { object-position: 58% 40%; }
   .wellbeing .poster-image { object-position: 84% center; }
   .poster-copy { max-width: calc(100% - 3.5rem); }
 }
