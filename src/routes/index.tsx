@@ -161,7 +161,7 @@ function Index() {
             <div className="evidence-first relative h-[150svh]">
              <div className="evidence-frame evidence-first-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                    <p className="font-serif text-2xl leading-snug md:text-4xl">Across 14 studies of 1,646 parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
+                     <p className="font-serif text-[1.6875rem] leading-snug md:text-[2.4375rem]">Across 14 studies of 1,646 parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, D. M., Mullins, L. L., et al. (2020). The Relationship Between Parent Distress and Child Quality of Life in Pediatric Cancer: A Meta-Analysis. Journal of Pediatric Nursing, 50, 14–19.</p>
                </div>
              </div>
@@ -169,7 +169,7 @@ function Index() {
             <div className="evidence-second relative h-[170svh]">
              <div className="evidence-frame evidence-second-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                   <p className="font-serif text-2xl leading-snug md:text-4xl">Across 54 trials, preparing and supporting caregivers was what made the difference in keeping patients out of the hospital after discharge.</p>
+                    <p className="font-serif text-[1.6875rem] leading-snug md:text-[2.4375rem]">Across 54 trials, preparing and supporting caregivers was what made the difference in keeping patients out of the hospital after discharge.</p>
                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Levoy, K., et al. (2022). Caregiver Engagement Enhances Outcomes Among Randomized Control Trials of Transitional Care Interventions. Medical Care.</p>
                </div>
              </div>
@@ -183,7 +183,7 @@ function Index() {
             <section ref={platformRef} className="platform-scroll pointer-events-none relative z-30">
             <div className="platform-frame pointer-events-none sticky top-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
                <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:px-10">
-                  <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new company dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey of caring for a loved one.</span></p>
+                   <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink"><span className="text-gold">Perch</span> is a new company dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey</span> of <span className="text-gold">caring for a loved one</span>.</p>
              </div>
                  {journeyReady ? <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-primary-foreground transition-opacity hover:opacity-70" aria-label="See how Perch works">
                   <span className="ready-content flex flex-col items-center gap-2"><span className="font-serif text-center text-xl leading-tight md:text-2xl">See how<br />Perch works</span>
