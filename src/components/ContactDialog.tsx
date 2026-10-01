@@ -34,7 +34,7 @@ export function ContactDialog({ open, onOpenChange }: { open: boolean; onOpenCha
 
   return (
     <Dialog open={open} onOpenChange={(next) => { onOpenChange(next); if (!next) { setSent(false); setError(""); } }}>
-      <DialogContent className="fixed inset-0 left-0 top-0 flex h-dvh max-h-dvh w-screen max-w-none translate-x-0 translate-y-0 flex-col overflow-y-auto rounded-none border-0 bg-linen px-6 py-16 text-ink shadow-none sm:rounded-none md:px-12 [&>button]:right-5 [&>button]:top-5 [&>button]:text-ink [&>button_svg]:size-6">
+      <DialogContent onOpenAutoFocus={(event) => event.preventDefault()} className="fixed inset-0 left-0 top-0 flex h-dvh max-h-dvh w-screen max-w-none translate-x-0 translate-y-0 flex-col overflow-y-auto rounded-none border-0 bg-linen px-6 py-16 text-ink shadow-none sm:rounded-none md:px-12 [&>button]:right-5 [&>button]:top-5 [&>button]:text-ink [&>button_svg]:size-6">
         <div className="m-auto w-full max-w-xl py-8">
           {sent ? (
             <div className="text-center">

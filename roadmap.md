@@ -132,3 +132,4 @@
 - [x] Update Christina’s bio, remove the promising-result frame, and fade into What if? after The long middle.
 - [x] Rebalance the final invitation and add a full-screen contact form that saves submissions.
 - [x] Verify the story handoff and contact submission on phone and desktop.
+- [x] Tighten final-screen typography and spacing, update the research quote and callout, dissolve What if after the long middle, and open the form without field focus.
