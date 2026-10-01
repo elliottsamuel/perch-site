@@ -59,7 +59,7 @@ export const moments: Moment[] = [
   },
   {
     id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "Perch arrives",
-    line: "The family is given a phone number. For the first time in months, there is a place to pause.",
+    line: "The family is given a phone number. For the first time in months, they feel confident and empowered.",
     moment: 7.2, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
     phone: true, color: true, presentation: "poster",
   },
@@ -77,7 +77,7 @@ export const moments: Moment[] = [
   },
   {
     id: "emotions", date: "JAN 21, 2026", day: 294, title: "Perch Program: Navigating Difficult Emotions",
-    line: "Months of anxiety and worry can be explored, felt, and navigated to become a more empowered advocate and vessel of support.",
+    line: "Months of anxiety and worry can be explored, felt, and navigated.",
     moment: 4.8, baseline: 5.2, image: guilt, imageAlt: "A mother sits upright and takes a steady breath by a hospital lounge window",
     callout: "Baseline below its previous low", color: true, presentation: "poster",
   },
