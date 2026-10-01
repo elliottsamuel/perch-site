@@ -117,7 +117,7 @@ function Index() {
         if (cssDriven || scrolled > 8) return;
         const pinned = scrolled >= 1;
         const green = clamp((scrolled - 5) / 0.7);
-        const callout = clamp((scrolled - 6.05) / 0.1);
+        const callout = clamp((scrolled - 6) / 0.15);
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", pinned ? "0" : "1");
         openingRef.current?.style.setProperty("--opening-base-opacity", pinned ? "1" : "0");

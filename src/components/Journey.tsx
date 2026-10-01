@@ -77,7 +77,7 @@ export function Journey() {
       </div>
       {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
       <h2 className="text-4xl leading-[1.05] md:text-7xl">{programTitle(m.title)}</h2>
-      <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
+      <p className="mt-3 max-w-lg text-sm leading-relaxed md:mt-4 md:text-xl">{m.line}</p>
       {m.phone && <div className="mt-6"><a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="relative z-20 inline-block touch-manipulation font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a></div>}
     </div>
   );
@@ -102,7 +102,7 @@ export function Journey() {
              </div>
               {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
               <h2 className="text-4xl leading-[1.05] md:text-7xl">{programTitle(m.title)}</h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-6 md:text-xl">{m.line}</p>
+               <p className="mt-3 max-w-lg text-sm leading-relaxed md:mt-4 md:text-xl">{m.line}</p>
                 {m.phone && <div className="mt-6"><a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="relative z-20 inline-block touch-manipulation font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a></div>}
              </div>
           </div>
@@ -113,12 +113,12 @@ export function Journey() {
                   <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
               </div>
             </div>
-              <div className="scene-caption absolute left-[8%] top-[55%] z-10 w-[84%] max-w-2xl bg-card px-6 py-6 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-7 md:py-5 lg:px-8 lg:py-6">
+              <div className="scene-caption absolute left-[8%] top-[55%] z-10 w-[84%] max-w-2xl bg-card px-6 py-6 text-sage-deep shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-7 md:py-5 lg:px-8 lg:py-6">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
-                 <span className="rounded-md border border-border px-2.5 py-1 text-muted-foreground">Day {m.day}</span>
+                 <span className="rounded-md border border-sage/50 px-2.5 py-1 text-sage-deep/80">Day {m.day}</span>
               </div>
                <h2 className="text-4xl leading-[1.05] md:text-4xl lg:text-[2.75rem]">{programTitle(m.title)}</h2>
-                <p className="mt-4 max-w-lg text-base leading-relaxed md:mt-3 md:max-w-none md:text-lg lg:text-[1.1875rem]">{m.line}</p>
+                 <p className="mt-3 max-w-lg text-base leading-relaxed text-sage-deep/80 md:mt-2 md:max-w-none md:text-lg lg:text-[1.1875rem]">{m.line}</p>
             </div>
           </div>
         )}
@@ -153,10 +153,10 @@ export function Journey() {
             <div className="sequence-scan-photo absolute left-[8%] top-[18%] w-[84%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(86vw,74svh,980px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(82vw,78svh,1020px)]">
              <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="lazy" className="h-full w-full object-cover" /></div>
           </div>
-            <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[84%] max-w-2xl bg-card px-6 py-6 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-7 md:py-5 lg:px-8 lg:py-6">
-            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground"><span className="rounded-md border border-border px-2.5 py-1 text-muted-foreground">Day {scan.day}</span></div>
+            <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[84%] max-w-2xl bg-card px-6 py-6 text-sage-deep shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-7 md:py-5 lg:px-8 lg:py-6">
+             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-sage-deep/80"><span className="rounded-md border border-sage/50 px-2.5 py-1 text-sage-deep/80">Day {scan.day}</span></div>
               <h2 className="text-4xl leading-[1.05] md:text-4xl lg:text-[2.75rem]">{programTitle(scan.title)}</h2>
-              <p className="mt-4 max-w-lg text-base leading-relaxed md:mt-3 md:max-w-none md:text-lg lg:text-[1.1875rem]">{scan.line}</p>
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-sage-deep/80 md:mt-2 md:max-w-none md:text-lg lg:text-[1.1875rem]">{scan.line}</p>
           </div>
         </div>
       </div>
