@@ -70,6 +70,6 @@ export const moments: Moment[] = [
     id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "A Place to Land",
     line: "Perch helps caregivers, and their families, navigate the emotional journey of long-term medical care via a mobile app and 24/7 toll-free support line.",
     moment: 7.2, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
-    phone: true, color: true, presentation: "poster",
+    color: true, presentation: "poster",
   },
 ];

@@ -202,8 +202,8 @@
 .shadow-soft { box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--ink) 28%, transparent), 0 4px 12px -6px color-mix(in oklab, var(--ink) 12%, transparent); }
 .shadow-label { box-shadow: 0 24px 52px -18px color-mix(in oklab, var(--ink) 40%, transparent), 0 8px 18px -6px color-mix(in oklab, var(--ink) 18%, transparent); }
 /* Opening motion uses native sticky scroll and root scroll timelines.
-   Spacer 100svh, first quote 150svh, second 170svh, gap 10svh,
-   statement 175svh; journey starts at 595svh. */
+   Spacer 100svh, first quote 150svh, second 170svh, third 170svh,
+   gap 10svh, statement 175svh; journey starts at 765svh. */
 .evidence-scroll { overflow: clip; }
 .evidence-first { view-timeline-name: --evidence-intro; view-timeline-axis: block; }
 .loading-spinner { display: block; width: 1.25rem; height: 1.25rem; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; opacity: .55; animation: loading-turn 1100ms linear infinite; }
@@ -227,11 +227,12 @@
 @supports (animation-timeline: scroll()) {
   .evidence-first-frame::before { animation: opening-white-off steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .evidence-second-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 250svh 320svh; }
+  .evidence-third-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 500svh 570svh; }
   .opening-base { animation: opening-white-on steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
-  .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 330svh 595svh; }
-  .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 563.5svh 595svh; }
-  .platform-link { animation: opening-callout linear both; animation-timeline: scroll(root block); animation-range: 420svh 595svh; }
-  .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 505svh 595svh; }
+  .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 500svh 765svh; }
+  .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 733.5svh 765svh; }
+  .platform-link { animation: opening-callout linear both; animation-timeline: scroll(root block); animation-range: 590svh 765svh; }
+  .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 675svh 765svh; }
 }
 @keyframes opening-white-off { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-white-on { from { opacity: 0; } to { opacity: 1; } }
@@ -289,36 +290,9 @@
 .journey-scene { view-timeline-name: --scene; view-timeline-axis: block; }
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; z-index: 1; }
 .snapshot-scene + .snapshot-scene { margin-top: -90svh; }
-.post-story-evidence { height: 180svh; margin-top: -90svh; view-timeline-name: --post-story-evidence; view-timeline-axis: block; }
-.post-story-evidence::before { content: ""; position: fixed; inset: 0; background: var(--ink); pointer-events: none; animation: post-story-backdrop linear both; animation-timeline: --post-story-evidence; animation-range: entry 0% exit 100%; }
-.post-story-evidence-frame { animation: post-story-evidence-in linear both; animation-timeline: --post-story-evidence; animation-range: entry 0% exit 100%; }
-@keyframes post-story-backdrop {
-  0% { opacity: 0; visibility: visible; }
-  12%, 99% { opacity: 1; visibility: visible; }
-  100% { opacity: 0; visibility: hidden; }
-}
-@keyframes post-story-evidence-in {
-  0% { opacity: 0; visibility: hidden; }
-  12%, 38% { opacity: 1; visibility: visible; transform: scale(1); filter: brightness(1); }
-  85% { opacity: 1; visibility: visible; transform: scale(.82); filter: brightness(.25); }
-  99% { opacity: 1; visibility: visible; transform: scale(.72); filter: brightness(0); }
-  100% { opacity: 0; visibility: hidden; transform: scale(.72); filter: brightness(0); }
-}
-@media (max-width: 767px) {
-  /* The next poster reaches the visible phone viewport later than it does on desktop.
-     Keep the research frame intact until that poster begins to enter. */
-  .post-story-evidence-frame { animation-name: post-story-evidence-mobile; }
-  @keyframes post-story-evidence-mobile {
-    0% { opacity: 0; visibility: hidden; }
-    12%, 58% { opacity: 1; visibility: visible; transform: scale(1); filter: brightness(1); }
-    78% { opacity: 1; visibility: visible; transform: scale(.92); filter: brightness(.75); }
-    91% { opacity: 1; visibility: visible; transform: scale(.83); filter: brightness(.35); }
-    99% { opacity: 1; visibility: visible; transform: scale(.72); filter: brightness(0); }
-    100% { opacity: 0; visibility: hidden; transform: scale(.72); filter: brightness(0); }
-  }
-}
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
 .remission { z-index: 21; }
+.snapshot-scene + .remission { margin-top: -90svh; }
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
 .snapshot-scene + .arrival-scene { margin-top: -90svh; }
 .arrival-scene .poster-image { animation: none; }
@@ -528,8 +502,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .post-story-evidence::before { animation: none; opacity: 0; }
-  .post-story-evidence-frame { animation: none; position: sticky; opacity: 1; transform: none; filter: none; }
   .loading-spinner { animation-duration: 2s; }
   .ready-content { animation: none; }
   .scene-photo, .scene-caption, .poster-image, .poster-copy, .poster-stage, .sequence-poster, .sequence-scan-road, .sequence-scan, .sequence-scan-photo, .sequence-scan-caption { animation: none; }

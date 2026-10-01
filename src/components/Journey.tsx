@@ -99,14 +99,6 @@ export function Journey() {
       <div className="relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
        {scenes.slice(0, 7)}
-       <section className="post-story-evidence relative z-20" aria-label="Research on parents of children with cancer">
-         <div className="post-story-evidence-frame fixed inset-0 flex h-svh items-center justify-center bg-card px-8 py-8 md:px-24 md:py-12">
-           <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-             <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 14 studies of parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
-             <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, Mullins, et al., 2020</p>
-           </div>
-         </div>
-       </section>
        {scenes.slice(7)}
     </div>
   );

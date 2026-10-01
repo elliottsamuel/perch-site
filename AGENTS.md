@@ -11,11 +11,11 @@
 
 - Keep the illustrative journey’s moments and generated scene image mappings in `src/components/journey-data.ts` so the dated timeline and scene presentation stay synchronized.
 - Keep journey motion in `src/styles.css` on each scene’s view timeline, and preload priority poster images from the index route head; this keeps the scroll choreography synchronized while reducing image arrival delay.
-- Use the repeating road behind the family snapshots, then a solid light research chapter before the final photographic posters; this preserves the visual handoff into the conclusion.
-- Keep two opening research frames and the platform statement ahead of the family story; the third research frame follows the family story to frame the conclusion.
+- Use the repeating road behind the family snapshots, then let the final photographic posters slide over the story; this preserves the visual handoff into the conclusion.
+- Keep three opening research frames and the platform statement ahead of the family story; this gives the evidence a continuous opening chapter.
 - Keep the bios in a sticky full-height chapter so they pause briefly during scrolling after the photographic conclusion.
 - Keep the final contact invitation in its own sticky full-height chapter after the bios, with a sage background and callable action; the ending slides over the bios and rests in place.
 - Preload only opening-critical images in the index head, then load remaining journey imagery in small background batches without gating the opening scroll; this preserves bandwidth and keeps the introduction immediately usable.
 - Move the opening quotes and statement card with native sticky scrolling and run its fades on the root scroll timeline (script only as fallback); scripted scroll transforms lag the finger on phones and caused the choppiness.
-- Keep each opening evidence statement in its own vertically centered sticky frame; maintain one continuous white background through both holds before the existing sage-to-statement handoff.
+- Keep each opening evidence statement in its own vertically centered sticky frame; maintain one continuous white background through the first two holds before the sage-to-statement handoff.
 - Keep the timeline removed; upright centered snapshots rise and fade vertically on original timing.
