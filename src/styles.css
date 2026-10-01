@@ -352,6 +352,7 @@
 .sequence-scan { pointer-events: none; }
 .sequence-arrival a[href^="tel:"] { pointer-events: auto; }
 .sequence-poster .poster-image { animation-name: sequence-image-drift; }
+.sequence-emotions .poster-image { animation-name: sequence-emotions-image-drift; }
 .sequence-poster, .sequence-poster .poster-image, .sequence-poster .poster-copy { will-change: transform, opacity; backface-visibility: hidden; }
 .sequence-arrival .poster-copy { animation-name: sequence-arrival-copy; }
 .sequence-guilt .poster-copy { animation-name: sequence-guilt-copy; }
@@ -409,6 +410,16 @@
 @keyframes sequence-image-drift {
   from { transform: scale(1.08) translateY(3%); }
   to { transform: scale(1.16) translateY(-5%); }
+}
+@keyframes sequence-emotions-image-drift {
+  from { transform: scale(1.08) translateY(8%); }
+  to { transform: scale(1.16) translateY(3%); }
+}
+@media (min-width: 768px) {
+  @keyframes sequence-emotions-image-drift {
+    from { transform: scale(1.08) translateY(16%); }
+    to { transform: scale(1.16) translateY(12%); }
+  }
 }
 @keyframes sequence-arrival {
   0%, 13% { opacity: 0; transform: translateY(0); }
