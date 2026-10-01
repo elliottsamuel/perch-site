@@ -7,7 +7,6 @@ import perch from "@/assets/journey-perch.jpg";
 import home from "@/assets/journey-home-family.jpg";
 import guilt from "@/assets/journey-guilt-same-mother.jpg";
 import emotions from "@/assets/journey-emotions-calm-fixed.jpg";
-import games from "@/assets/journey-games-family.jpg";
 import wellbeing from "@/assets/journey-yoga-silhouette.jpg";
 
 export type Moment = {
@@ -65,10 +64,10 @@ export const moments: Moment[] = [
     phone: true, color: true, presentation: "poster",
   },
   {
-    id: "guilt", date: "OCT 01, 2025", day: 182, title: "Releasing Guilt",
+    id: "guilt", date: "OCT 01, 2025", day: 182, title: "Perch Program: Releasing Guilt",
     line: "The first Perch program gives Mom space to release the guilt she hadn’t realized she was carrying.",
     moment: 5.8, baseline: 6.2, image: emotions, imageAlt: "A mother sits quietly on a bench outside the hospital",
-    callout: "Baseline turning for the first time", color: true, presentation: "poster", eyebrow: "The first Perch program",
+    callout: "Baseline turning for the first time", color: true, presentation: "poster",
   },
   {
     id: "difficult-scan", date: "DEC 12, 2025", day: 254, title: "A difficult scan result",
@@ -77,16 +76,10 @@ export const moments: Moment[] = [
     callout: "Baseline holding steadier", color: true,
   },
   {
-    id: "emotions", date: "JAN 21, 2026", day: 294, title: "Navigating Difficult Emotions",
+    id: "emotions", date: "JAN 21, 2026", day: 294, title: "Perch Program: Navigating Difficult Emotions",
     line: "Months of anxiety and worry finally have somewhere to go.",
     moment: 4.8, baseline: 5.2, image: guilt, imageAlt: "A mother sits upright and takes a steady breath by a hospital lounge window",
-    callout: "Baseline below its previous low", color: true, presentation: "poster", eyebrow: "The second Perch program",
-  },
-  {
-    id: "games", date: "MAR 05, 2026", day: 337, title: "Board games and books",
-    line: "With the generous support of a hospital donor, the family receives a delivery facilitated by Perch: board games and books designed to bring them closer. Long hours together fill with more laughter.",
-    moment: 3.3, baseline: 3.6, image: games, imageAlt: "A mother, father, and their smiling daughter playing a board game in a hospital room",
-    callout: "Baseline at its lowest yet", color: true, presentation: "poster",
+    callout: "Baseline below its previous low", color: true, presentation: "poster",
   },
   {
     id: "wellbeing", date: "MAY 14, 2026", day: 407, title: "General wellbeing",

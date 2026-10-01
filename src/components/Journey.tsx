@@ -68,7 +68,7 @@ export function Journey() {
   const posterCopy = (m: typeof arrival) => (
     <div className="poster-copy relative z-10 mb-36 ml-9 mr-5 max-w-2xl text-card md:mb-24 md:ml-20 lg:ml-28">
       <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
-        <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
+        <span className="rounded-md border border-card/60 px-2.5 py-1 text-card/90">Day {m.day}</span>
       </div>
       {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
       <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
@@ -85,7 +85,7 @@ export function Journey() {
         data-idx={i}
         ref={(el) => { sectionRefs.current[i] = el; }}
         className={`journey-scene relative isolate overflow-clip ${poster ? "poster-scene" : "snapshot-scene"} ${m.id === "perch-arrives" ? "arrival-scene" : ""} ${m.id}`}
-        aria-label={`${m.date}: ${m.title}`}
+        aria-label={`Day ${m.day}: ${m.title}`}
       >
         {poster ? (
           <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
@@ -93,7 +93,7 @@ export function Journey() {
               <div className="poster-shade absolute inset-0" />
               <div className="poster-copy relative z-10 mb-36 ml-9 mr-5 max-w-2xl text-card md:mb-24 md:ml-20 lg:ml-28">
               <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
-                <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span><span className="text-gold">/</span><span>{m.date}</span>
+                <span className="rounded-md border border-card/60 px-2.5 py-1 text-card/90">Day {m.day}</span>
              </div>
               {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
               <h2 className="text-4xl leading-[1.05] md:text-7xl">{m.title}</h2>
@@ -103,12 +103,12 @@ export function Journey() {
           </div>
         ) : (
           <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
-              <div className="scene-photo absolute left-[7%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(82vw,70svh,900px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(78vw,74svh,960px)]">
+              <div className="scene-photo absolute left-[10%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(82vw,70svh,900px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(78vw,74svh,960px)]">
               <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                   <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
               </div>
             </div>
-              <div className="scene-caption absolute left-[8%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-6 md:py-4 lg:px-7 lg:py-5">
+              <div className="scene-caption absolute left-[10%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-6 md:py-4 lg:px-7 lg:py-5">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
                  <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>
                 <span>{m.date}</span>
@@ -146,11 +146,11 @@ export function Journey() {
         </div>
 
         <div className="sequence-scan absolute inset-0">
-            <div className="sequence-scan-photo absolute left-[7%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(82vw,70svh,900px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(78vw,74svh,960px)]">
+            <div className="sequence-scan-photo absolute left-[10%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(82vw,70svh,900px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(78vw,74svh,960px)]">
              <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="lazy" className="h-full w-full object-cover" /></div>
           </div>
-            <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-6 md:py-4 lg:px-7 lg:py-5">
-            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground"><span className="bg-sage-soft px-2.5 py-1 text-ink">Day {scan.day}</span><span>{scan.date}</span></div>
+            <div className="sequence-scan-caption absolute left-[10%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-6 md:py-4 lg:px-7 lg:py-5">
+            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground"><span className="rounded-md border border-border px-2.5 py-1 text-muted-foreground">Day {scan.day}</span></div>
               <h2 className="text-3xl leading-[1.05] md:text-3xl lg:text-4xl">{scan.title}</h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed md:mt-3 md:max-w-none md:text-base lg:text-[1.0625rem]">{scan.line}</p>
           </div>
