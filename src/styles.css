@@ -290,8 +290,12 @@
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; z-index: 1; }
 .snapshot-scene + .snapshot-scene { margin-top: -90svh; }
 .post-story-evidence { height: 180svh; margin-top: -90svh; view-timeline-name: --post-story-evidence; view-timeline-axis: block; }
-.post-story-evidence-frame { animation: post-story-evidence-in linear both; animation-timeline: --post-story-evidence; animation-range: entry 0% entry 25%; }
-@keyframes post-story-evidence-in { from { opacity: 0; } to { opacity: 1; } }
+.post-story-evidence-frame { animation: post-story-evidence-in linear both; animation-timeline: --post-story-evidence; animation-range: entry 0% exit 100%; }
+@keyframes post-story-evidence-in {
+  0% { opacity: 0; visibility: hidden; }
+  12%, 65% { opacity: 1; visibility: visible; }
+  82%, 100% { opacity: 0; visibility: hidden; }
+}
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
 .snapshot-scene + .arrival-scene { margin-top: -90svh; }
