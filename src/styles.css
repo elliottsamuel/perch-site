@@ -461,7 +461,8 @@
 @keyframes photo-pass {
   0% { opacity: 0; transform: translateY(95svh) scale(.96); }
   24% { opacity: 0; transform: translateY(43svh) scale(.96); }
-  33% { opacity: .45; transform: translateY(38svh) scale(.98); }
+  30% { opacity: .75; }
+  33% { opacity: 1; transform: translateY(38svh) scale(.98); }
   42% { opacity: 1; transform: translateY(17svh) scale(1); }
   65% { opacity: 1; transform: translateY(-12svh) scale(1.03); }
   72% { opacity: 1; }
