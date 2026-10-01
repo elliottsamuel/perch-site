@@ -99,12 +99,12 @@ function Index() {
         const unit = introRef.current?.offsetHeight || window.innerHeight; // 100svh
         const clamp = (value: number) => Math.min(1, Math.max(0, value));
         const scrolled = window.scrollY / unit; // in svh units / 100
-        const story = clamp((scrolled - 6.75) / 0.9);
+        const story = clamp((scrolled - 5.05) / 0.9);
         if (story !== lastStory) {
           lastStory = story;
           journeyRoad?.style.setProperty("--story-opacity", String(story));
         }
-        const links = scrolled > 6.32 && scrolled < 7.2;
+        const links = scrolled > 4.62 && scrolled < 5.5;
         if (links !== linksOn) {
           linksOn = links;
           platformRef.current?.style.setProperty("--statement-links", links ? "auto" : "none");
@@ -114,10 +114,10 @@ function Index() {
           storyAbove = shouldBeAbove;
           if (journeyRef.current) journeyRef.current.style.zIndex = storyAbove ? "40" : "";
         }
-        if (cssDriven || scrolled > 8) return;
+        if (cssDriven || scrolled > 6.3) return;
         const pinned = scrolled >= 1;
-        const green = clamp((scrolled - 5) / 0.7);
-        const callout = clamp((scrolled - 6) / 0.15);
+        const green = clamp((scrolled - 3.3) / 0.7);
+        const callout = clamp((scrolled - 4.3) / 0.15);
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", pinned ? "0" : "1");
         openingRef.current?.style.setProperty("--opening-base-opacity", pinned ? "1" : "0");
@@ -227,7 +227,7 @@ function Index() {
              </div>
               <div className="flex flex-col items-center">
                  <p className="max-w-[min(82vw,650px)] font-serif text-[clamp(1.9rem,5.3vw,3.7rem)] font-normal leading-[1.08] text-linen">Perch is currently in its first pilot. We're just getting started, and we'd love to hear from you.</p>
-                 <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="contact-call mt-8 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.3rem,3.8vw,2.2rem)] leading-none text-ink md:mt-10 md:min-h-20 md:px-12">
+                 <a href="tel:8335673724" target="_top" aria-label="Stay in touch: call Perch at 833-567-3724" className="contact-call mt-8 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.3rem,3.8vw,2.2rem)] leading-none text-ink md:mt-10 md:min-h-20 md:px-12">
                  Stay in touch.
                </a>
              </div>

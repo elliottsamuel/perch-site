@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { moments } from "./journey-data";
-import { Button } from "@/components/ui/button";
 import road from "@/assets/journey-river-sparse.jpg";
 
 export function Journey() {
-  const [showSkip, setShowSkip] = useState(false);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const roadRef = useRef<HTMLDivElement | null>(null);
-  const skipRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -21,19 +18,9 @@ export function Journey() {
       // The story is far below the opening for several screens. Avoid reading
       // every scene or repainting the fixed road while the opening animates.
       if (firstRect.top > viewport || lastRect.bottom < 0) {
-        setShowSkip(false);
-        skipRef.current?.style.setProperty("--skip-opacity", "0");
         roadRef.current?.style.setProperty("--road-opacity", "0");
         return;
       }
-      const dayTwo = sectionRefs.current[1]?.getBoundingClientRect();
-      const perchScene = sectionRefs.current[8]?.getBoundingClientRect();
-      const dayTwoLeaving = Boolean(dayTwo && (viewport - dayTwo.top) / (dayTwo.height + viewport) >= 0.65);
-      const perchProgress = perchScene ? (viewport - perchScene.top) / (perchScene.height + viewport) : 0;
-      const skipOpacity = dayTwoLeaving ? Math.min(1, Math.max(0, (0.2 - perchProgress) / 0.07)) : 0;
-      skipRef.current?.style.setProperty("--skip-opacity", String(skipOpacity));
-      setShowSkip(skipOpacity > 0.01);
-
       // The road is present as soon as the story starts fading in over the
       // opening, so the entrance is one continuous fade instead of a pop.
       const roadVisible = firstRect.top < viewport && lastRect.bottom > viewport * 0.45;
@@ -111,18 +98,6 @@ export function Journey() {
   return (
       <div className="relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
-       <Button
-         ref={skipRef}
-         type="button"
-         variant="secondary"
-         tabIndex={showSkip ? 0 : -1}
-         aria-hidden={!showSkip}
-         onClick={() => sectionRefs.current[8]?.scrollIntoView({ behavior: "smooth", block: "start" })}
-          className={`journey-skip fixed bottom-7 left-1/2 z-30 h-9 -translate-x-1/2 rounded-full border border-border px-4 font-sans text-xs shadow-soft md:bottom-10 ${showSkip ? "" : "pointer-events-none"}`}
-       >
-         Skip to Day 154
-       </Button>
-
        {scenes.slice(0, 7)}
        <section className="post-story-evidence relative z-20" aria-label="Research on parents of children with cancer">
          <div className="post-story-evidence-frame sticky top-0 flex h-svh items-center justify-center bg-card px-8 py-8 md:px-24 md:py-12">
