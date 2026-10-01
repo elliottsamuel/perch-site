@@ -489,9 +489,8 @@
 .wellbeing .poster-image { object-position: 80% center; }
 @media (max-width: 767px) {
   /* Safari's svh remains at the toolbar-open height after the toolbar retracts.
-     The sequence posters have less image overscan than the later posters, so
-     size their sticky frame to the largest viewport to avoid a bottom gap. */
-  .sequence-stage { height: 100lvh; }
+     Keep the sticky poster frame in step with the visible viewport. */
+  .sequence-stage { height: 100dvh; }
   .guilt .poster-image { object-position: 70% center; }
   .emotions .poster-image { object-position: 58% 40%; }
   .wellbeing .poster-image { object-position: 84% center; }
