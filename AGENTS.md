@@ -12,6 +12,7 @@
 - Keep the illustrative journey’s moments and generated scene image mappings in `src/components/journey-data.ts` so the dated timeline and scene presentation stay synchronized.
 - Keep journey motion in `src/styles.css` on each scene’s view timeline, and preload priority poster images from the index route head; this keeps the scroll choreography synchronized while reducing image arrival delay.
 - Use the repeating road behind the family snapshots, then let the final photographic posters slide over the story; this preserves the visual handoff into the conclusion.
+- Keep the post-story quote between the final snapshot and What if on its own view timeline, with What if fading over its receding panel; this preserves the held quotation and seamless poster handoff.
 - Keep three opening research frames and the platform statement ahead of the family story; this gives the evidence a continuous opening chapter.
 - Keep the bios in a sticky full-height chapter so they pause briefly during scrolling after the photographic conclusion.
 - Keep the final contact invitation in its own sticky full-height chapter after the bios, with a sage background and callable action; the ending slides over the bios and rests in place.

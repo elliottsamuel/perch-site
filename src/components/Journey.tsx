@@ -99,6 +99,15 @@ export function Journey() {
       <div className="relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
        {scenes.slice(0, 6)}
+        <section className="post-story-quote relative" aria-label="A reflection on family and illness">
+          <div className="post-story-quote-stage sticky top-0 h-svh overflow-hidden">
+            <div className="post-story-quote-backdrop absolute inset-0" aria-hidden="true" />
+            <div className="post-story-quote-panel absolute inset-0 flex flex-col items-center justify-center bg-card px-8 py-12 text-center md:px-24">
+              <blockquote className="max-w-5xl font-serif text-[clamp(2rem,5vw,4.75rem)] leading-[1.15] text-ink">“Any major illness transforms a patient’s—really, an entire family’s—life.”</blockquote>
+              <p className="mt-8 max-w-3xl font-sans text-sm leading-relaxed text-muted-foreground md:mt-12 md:text-lg">Paul Kalanithi, neurosurgeon and author of <cite>When Breath Becomes Air</cite> (2016)</p>
+            </div>
+          </div>
+        </section>
        {scenes.slice(6)}
     </div>
   );
