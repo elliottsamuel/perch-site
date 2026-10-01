@@ -67,7 +67,7 @@ export const moments: Moment[] = [
   {
     id: "guilt", date: "OCT 01, 2025", day: 182, title: "Releasing Guilt",
     line: "The first Perch program gives Mom space to release the guilt she hadn’t realized she was carrying.",
-    moment: 5.8, baseline: 6.2, image: guilt, imageAlt: "A mother sits upright and takes a steady breath by a hospital lounge window",
+    moment: 5.8, baseline: 6.2, image: emotions, imageAlt: "A mother sits quietly on a bench outside the hospital",
     callout: "Baseline turning for the first time", color: true, presentation: "poster", eyebrow: "The first Perch program",
   },
   {
@@ -79,7 +79,7 @@ export const moments: Moment[] = [
   {
     id: "emotions", date: "JAN 21, 2026", day: 294, title: "Navigating Difficult Emotions",
     line: "Months of anxiety and worry finally have somewhere to go.",
-    moment: 4.8, baseline: 5.2, image: emotions, imageAlt: "A mother sits quietly on a bench outside the hospital",
+    moment: 4.8, baseline: 5.2, image: guilt, imageAlt: "A mother sits upright and takes a steady breath by a hospital lounge window",
     callout: "Baseline below its previous low", color: true, presentation: "poster", eyebrow: "The second Perch program",
   },
   {
