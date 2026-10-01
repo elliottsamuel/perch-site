@@ -161,8 +161,8 @@ function Index() {
             <div className="evidence-first relative h-[150svh]">
              <div className="evidence-frame evidence-first-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                        <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 14 studies of parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
-                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, Mullins, et al., 2020</p>
+                    <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">63 million Americans are caring for a loved one with a serious health condition.</p>
+                   <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">AARP and National Alliance for Caregiving, 2025</p>
                </div>
              </div>
             </div>
@@ -174,14 +174,6 @@ function Index() {
                </div>
              </div>
             </div>
-             <div className="evidence-third relative h-[170svh]">
-              <div className="evidence-frame evidence-third-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
-                <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                   <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">63 million Americans are caring for a loved one with a serious health condition.</p>
-                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">AARP and National Alliance for Caregiving, 2025</p>
-                </div>
-              </div>
-             </div>
          </section>
 
           <div ref={openingRef} className="opening-overlay pointer-events-none fixed inset-0 z-10" aria-hidden="true">
@@ -202,24 +194,10 @@ function Index() {
 
           <div ref={journeyRef} className="journey-entrance relative"><Journey /></div>
 
-        {/* Where we are */}
-          <section id="after-journey" className="closing-chapter relative z-10 bg-background">
-          <div className="sticky top-0 flex min-h-svh items-center bg-background px-8 py-16 md:px-24 md:py-24">
-          <div className="grid w-full max-w-5xl gap-10 md:grid-cols-[14rem_1fr]">
-            <p className="label-eyebrow md:pt-2">Where we are</p>
-            <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Perch is in its early stages, a concept we’re deeply committed to
-              building. We already have valuable partners on board, and we’re
-               looking for other aligned, interested parties to help bring it to life.
-            </p>
-          </div>
-          </div>
-        </section>
-
         {/* Team */}
           <section className="closing-chapter relative z-10 bg-background">
           <div className="sticky top-0 flex min-h-svh flex-col justify-center bg-background px-8 py-6 md:px-24 md:py-24">
-          <p className="label-eyebrow">Who we are</p>
+          <p className="label-eyebrow">Who’s building Perch</p>
           <div className="mt-6 grid max-w-5xl gap-9 md:mt-14 md:grid-cols-2 md:gap-16">
             {team.map((p) => (
               <div key={p.name}>
@@ -239,23 +217,19 @@ function Index() {
         </section>
 
          {/* Final invitation */}
-         <section id="contact" className="contact-chapter closing-chapter relative z-20 bg-background">
-           <div className="contact-wash pointer-events-none fixed inset-0 bg-contact-sage" aria-hidden="true" />
-            <div className="contact-frame sticky top-0 flex h-svh flex-col items-center px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
+         <section id="contact" className="contact-chapter closing-chapter relative z-20 bg-sage">
+           <div className="contact-wash pointer-events-none fixed inset-0 bg-sage" aria-hidden="true" />
+            <div className="contact-frame sticky top-0 flex h-svh flex-col items-center bg-sage px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
                <div className="flex w-full flex-1 flex-col items-center justify-center gap-[clamp(3.25rem,10svh,7rem)]">
              <div className="flex flex-col items-center">
                <img src={logo.url} alt="Perch" className="h-auto w-[min(61vw,280px)] brightness-0 invert opacity-90 md:w-[min(27vw,340px)]" />
                <p className="mt-2 font-serif text-[clamp(1rem,2.8vw,1.4rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
              </div>
               <div className="flex flex-col items-center">
-                 <p className="max-w-[min(82vw,650px)] font-serif text-[clamp(1.9rem,5.3vw,3.7rem)] font-normal leading-[1.08] text-linen"><span className="block">Leave us a</span><span className="block">message with</span><span className="block">your thoughts.</span></p>
+                 <p className="max-w-[min(82vw,650px)] font-serif text-[clamp(1.9rem,5.3vw,3.7rem)] font-normal leading-[1.08] text-linen">Perch is currently in its first pilot. We're just getting started, and we'd love to hear from you.</p>
                  <a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="contact-call mt-8 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.3rem,3.8vw,2.2rem)] leading-none text-ink md:mt-10 md:min-h-20 md:px-12">
-                 (833) 56-PERCH
+                 Stay in touch.
                </a>
-                <div className="mt-5 flex flex-col items-center gap-1 font-sans text-xs text-linen/80" aria-hidden="true">
-                  <ArrowDown className="h-5 w-5 rotate-180 stroke-[1.25]" />
-                  <span>Try it now</span>
-                </div>
              </div>
               </div>
               <p className="shrink-0 text-xs text-linen/55">© {new Date().getFullYear()} Perch</p>

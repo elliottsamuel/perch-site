@@ -13,7 +13,7 @@ export function Journey() {
     let frame = 0;
     const updateVisibility = () => {
       const first = sectionRefs.current[0];
-      const last = sectionRefs.current[sectionRefs.current.length - 1];
+      const last = sectionRefs.current[6];
       if (!first || !last) return;
       const viewport = window.innerHeight;
       const firstRect = first.getBoundingClientRect();
@@ -27,8 +27,7 @@ export function Journey() {
         return;
       }
       const dayTwo = sectionRefs.current[1]?.getBoundingClientRect();
-      const perchScene = document.querySelector<HTMLElement>(".perch-sequence")?.getBoundingClientRect();
-      // Perch starts appearing at 13% of its view timeline and settles at 20%.
+      const perchScene = sectionRefs.current[8]?.getBoundingClientRect();
       const dayTwoLeaving = Boolean(dayTwo && (viewport - dayTwo.top) / (dayTwo.height + viewport) >= 0.65);
       const perchProgress = perchScene ? (viewport - perchScene.top) / (perchScene.height + viewport) : 0;
       const skipOpacity = dayTwoLeaving ? Math.min(1, Math.max(0, (0.2 - perchProgress) / 0.07)) : 0;
@@ -57,30 +56,11 @@ export function Journey() {
     };
   }, []);
 
-  const sequenceMoments = moments.slice(6, 10);
-  const arrival = sequenceMoments[0];
-  const guilt = sequenceMoments[1];
-  const scan = sequenceMoments[2];
-  const emotions = sequenceMoments[3];
-  if (!arrival || !guilt || !scan || !emotions) return null;
-
   const programTitle = (title: string) => {
     const marker = "Perch Program: ";
     if (!title.startsWith(marker)) return title;
     return (<>Perch Program: <em className="italic">{title.slice(marker.length)}</em></>);
   };
-
-  const posterCopy = (m: typeof arrival) => (
-    <div className="poster-copy relative z-10 mb-36 ml-9 mr-5 max-w-2xl text-card md:mb-24 md:ml-20 lg:ml-28">
-      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
-        <span className="rounded-md border border-card/60 px-2.5 py-1 text-card/90">Day {m.day}</span>
-      </div>
-      {m.eyebrow && <p className="mb-3"><span className="inline-block bg-gold px-2.5 py-1 font-sans text-xs font-bold uppercase text-ink">{m.eyebrow}</span></p>}
-      <h2 className="text-4xl leading-[1.05] md:text-7xl">{programTitle(m.title)}</h2>
-      <p className="mt-3 max-w-lg text-sm leading-relaxed md:mt-4 md:text-xl">{m.line}</p>
-      {m.phone && <div className="mt-6"><a href="tel:8335673724" target="_top" aria-label="Call Perch at 833-567-3724" className="relative z-20 inline-block touch-manipulation font-serif text-2xl underline decoration-gold underline-offset-8 md:text-4xl">(833) 56-PERCH</a></div>}
-    </div>
-  );
 
   const scenes = moments.map((m, i) => {
     const poster = Boolean(m.presentation);
@@ -89,7 +69,7 @@ export function Journey() {
         key={m.id}
         data-idx={i}
         ref={(el) => { sectionRefs.current[i] = el; }}
-        className={`journey-scene relative isolate overflow-clip ${poster ? "poster-scene" : "snapshot-scene"} ${m.id === "perch-arrives" ? "arrival-scene" : ""} ${m.id}`}
+        className={`journey-scene relative isolate overflow-clip ${poster ? "poster-scene" : "snapshot-scene"} ${m.id}`}
         aria-label={`Day ${m.day}: ${m.title}`}
       >
         {poster ? (
@@ -128,43 +108,6 @@ export function Journey() {
     );
   });
 
-  const perchSequence = (
-    <section className="perch-sequence relative isolate" aria-label="Perch support journey">
-      <span ref={(el) => { sectionRefs.current[6] = el; }} className="sequence-marker marker-arrival" aria-hidden="true" />
-      <div className="sequence-stage sticky top-0 h-svh min-h-[600px] overflow-hidden">
-
-        <div className="sequence-poster sequence-emotions emotions absolute inset-0 flex items-end overflow-hidden">
-           <img src={emotions.image} alt={emotions.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
-          <div className="poster-shade absolute inset-0" />
-          {posterCopy(emotions)}
-        </div>
-
-        <div className="sequence-poster sequence-guilt guilt absolute inset-0 flex items-end overflow-hidden">
-           <img src={guilt.image} alt={guilt.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
-          <div className="poster-shade absolute inset-0" />
-          {posterCopy(guilt)}
-        </div>
-
-        <div className="sequence-poster sequence-arrival absolute inset-0 flex items-end overflow-hidden">
-           <img src={arrival.image} alt={arrival.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
-          <div className="poster-shade absolute inset-0" />
-          {posterCopy(arrival)}
-        </div>
-
-        <div className="sequence-scan absolute inset-0">
-            <div className="sequence-scan-photo absolute left-[8%] top-[18%] w-[84%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(86vw,74svh,980px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(82vw,78svh,1020px)]">
-             <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="lazy" className="h-full w-full object-cover" /></div>
-          </div>
-            <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[84%] max-w-2xl bg-card px-6 py-6 text-sage-deep shadow-label md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-7 md:py-5 lg:px-8 lg:py-6">
-             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-sage-deep/80"><span className="rounded-md border border-sage/50 px-2.5 py-1 text-sage-deep/80">Day {scan.day}</span></div>
-              <h2 className="text-[2rem] leading-[1.05] md:text-[2rem] lg:text-[2.5rem]">{programTitle(scan.title)}</h2>
-              <p className="mt-2 max-w-lg text-base leading-relaxed text-sage-deep/80 md:mt-1 md:max-w-none md:text-lg lg:text-[1.1875rem]">{scan.line}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-
   return (
       <div className="relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
@@ -174,15 +117,22 @@ export function Journey() {
          variant="secondary"
          tabIndex={showSkip ? 0 : -1}
          aria-hidden={!showSkip}
-         onClick={() => sectionRefs.current[6]?.scrollIntoView({ behavior: "smooth", block: "start" })}
+         onClick={() => sectionRefs.current[8]?.scrollIntoView({ behavior: "smooth", block: "start" })}
           className={`journey-skip fixed bottom-7 left-1/2 z-30 h-9 -translate-x-1/2 rounded-full border border-border px-4 font-sans text-xs shadow-soft md:bottom-10 ${showSkip ? "" : "pointer-events-none"}`}
        >
          Skip to Day 154
        </Button>
 
-       {scenes.slice(0, 6)}
-       {perchSequence}
-      {scenes.slice(10)}
+       {scenes.slice(0, 7)}
+       <section className="post-story-evidence relative z-20" aria-label="Research on parents of children with cancer">
+         <div className="post-story-evidence-frame sticky top-0 flex h-svh items-center justify-center bg-card px-8 py-8 md:px-24 md:py-12">
+           <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
+             <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 14 studies of parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
+             <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, Mullins, et al., 2020</p>
+           </div>
+         </div>
+       </section>
+       {scenes.slice(7)}
     </div>
   );
 }
