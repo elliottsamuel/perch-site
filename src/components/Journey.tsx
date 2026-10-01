@@ -57,14 +57,14 @@ export function Journey() {
         data-idx={i}
         ref={(el) => { sectionRefs.current[i] = el; }}
         className={`journey-scene relative isolate overflow-clip ${poster ? "poster-scene" : "snapshot-scene"} ${m.id}`}
-        aria-label={`Day ${m.day}: ${m.title}`}
+        aria-label={m.id === "remission" || m.id === "perch-arrives" ? m.title : `Day ${m.day}: ${m.title}`}
       >
         {poster ? (
           <div className="poster-stage sticky top-0 flex h-svh min-h-[600px] items-end overflow-hidden">
               <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading="lazy" className="poster-image absolute inset-0 h-full w-full object-cover" />
               <div className="poster-shade absolute inset-0" />
               <div className="poster-copy relative z-10 mb-36 ml-9 mr-5 max-w-2xl text-card md:mb-24 md:ml-20 lg:ml-28">
-              {m.id !== "remission" && (
+              {m.id !== "remission" && m.id !== "perch-arrives" && (
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[0.65rem] font-semibold uppercase text-card/90">
                  <span className="rounded-md border border-card/60 px-2.5 py-1 text-card/90">Day {m.day}</span>
               </div>
@@ -79,7 +79,7 @@ export function Journey() {
           <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
               <div className="scene-photo absolute left-[8%] top-[22%] w-[84%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:relative md:left-auto md:top-auto md:w-[min(86vw,74svh,980px)] md:max-w-none md:shrink-0 md:p-3 md:pb-8 lg:w-[min(82vw,78svh,1020px)]">
               <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
-                  <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
+                  <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className="h-full w-full object-cover" />
               </div>
             </div>
               <div className="scene-caption absolute left-[8%] top-[55%] z-10 w-[84%] max-w-2xl bg-card px-6 py-6 text-sage-deep shadow-label md:relative md:left-auto md:right-auto md:top-auto md:mx-0 md:w-max md:max-w-[calc(100%-3rem)] md:shrink-0 md:px-7 md:py-5 lg:px-8 lg:py-6">

@@ -62,13 +62,13 @@ export const moments: Moment[] = [
   },
   {
     id: "remission", date: "AUG 03, 2026", day: 488, title: "What if?",
-    line: "If better support was available for the emotional journey of complex medical care, what might that make possible?\n\nHow might family experiences—and even clinical outcomes—be improved?",
+    line: "If better support was available for caregivers navigating the emotional journey of complex medical care, what might that make possible?\n\nHow might family experiences—and even clinical outcomes—be improved?",
     moment: 2.3, baseline: 2.6, image: home, imageAlt: "A mother, father, and daughter walking hand in hand beneath trees",
     color: true, presentation: "poster",
   },
   {
     id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "A Place to Land",
-    line: "A nurse shares the phone number for Perch—a new service designed to help families navigate the emotional side of medical care.",
+    line: "Perch helps caregivers, and their families, navigate the emotional journey of long-term medical care.",
     moment: 7.2, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
     phone: true, color: true, presentation: "poster",
   },

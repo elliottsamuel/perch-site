@@ -183,7 +183,7 @@ function Index() {
             <section ref={platformRef} className="platform-scroll pointer-events-none relative z-30">
             <div className="platform-frame pointer-events-none sticky top-0 flex h-svh flex-col items-center justify-center px-5 md:px-12">
                  <div className="platform-card flex aspect-square w-[min(82vw,48svh,560px)] items-center justify-center bg-card px-6 py-6 text-center shadow-soft md:w-[min(72vw,58svh,720px)] md:shrink-0 md:px-12">
-                    <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink md:text-[clamp(1.9rem,3vw,2.8rem)]"><span className="text-gold">Perch</span> is a new company dedicated to helping <span className="text-gold">caretakers</span> navigate <span className="text-sage">the emotional journey</span> of <span className="text-gold">caring for a loved one</span>.</p>
+                    <p className="font-serif text-[clamp(1.95rem,4vw,3.3rem)] leading-[1.08] text-ink md:text-[clamp(1.9rem,3vw,2.8rem)]"><span className="text-gold">Perch</span> is a new company dedicated to helping <span className="text-gold">caregivers</span> navigate <span className="text-sage">the emotional journey</span> of <span className="text-gold">caring for a loved one</span>.</p>
              </div>
                    {journeyReady ? <a href="#journey" onClick={(event) => { event.preventDefault(); journeyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="platform-link absolute bottom-[7%] flex flex-col items-center gap-2 text-primary-foreground transition-opacity hover:opacity-70 md:bottom-[9%]" aria-label="See how Perch works">
                     <span className="ready-content flex flex-col items-center gap-0"><span className="font-serif text-center text-xl leading-tight md:whitespace-nowrap md:text-2xl">See how<br className="md:hidden" />{' '}Perch works</span>
@@ -204,7 +204,7 @@ function Index() {
                 <img
                   src={p.photo}
                   alt={p.name}
-                  className="h-24 w-24 rounded-full object-cover grayscale md:h-40 md:w-40"
+                  className="h-24 w-24 rounded-full object-cover md:h-40 md:w-40"
                 />
                 <h3 className="mt-3 text-2xl md:mt-7">{p.name}</h3>
                   <p className="mt-1 max-w-md text-[0.9375rem] leading-relaxed text-muted-foreground md:mt-4">
@@ -226,7 +226,10 @@ function Index() {
                <p className="mt-2 font-serif text-[clamp(1rem,2.8vw,1.4rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
              </div>
               <div className="flex flex-col items-center">
-                 <p className="max-w-[min(82vw,650px)] font-serif text-[clamp(1.9rem,5.3vw,3.7rem)] font-normal leading-[1.08] text-linen">Perch is currently in its first pilot. We're just getting started, and we'd love to hear from you.</p>
+                 <div className="max-w-[min(82vw,650px)] font-serif text-[clamp(1.9rem,5.3vw,3.7rem)] font-normal leading-[1.08] text-linen">
+                   <p>Perch is currently in its first pilot.</p>
+                   <p className="mt-5">We’re just getting started, and we’d love to hear from you.</p>
+                 </div>
                  <a href="tel:8335673724" target="_top" aria-label="Stay in touch: call Perch at 833-567-3724" className="contact-call mt-8 inline-flex min-h-16 touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-9 py-4 font-serif text-[clamp(1.3rem,3.8vw,2.2rem)] leading-none text-ink md:mt-10 md:min-h-20 md:px-12">
                  Stay in touch.
                </a>
