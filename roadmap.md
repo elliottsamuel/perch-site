@@ -127,3 +127,4 @@
 - [x] Reorder the opening research, revise Day 254, and place the 14-studies evidence, What if?, and A Place to Land after the family story.
 - [x] Remove program frames and Where we are, rename the bios heading, revise the final invitation, and verify phone and desktop scroll order.
 - [x] Start the research-card scale-out sooner and carry it to black; update caregivers and poster copy, remove the Day 154 badge and grayscale filters, and split the closing copy.
+- [x] Hide the road behind the shrinking research frame, revise Days 16 and 98 and A Place to Land copy, and lower/enlarge the contact button.

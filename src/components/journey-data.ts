@@ -41,7 +41,7 @@ export const moments: Moment[] = [
   },
   {
     id: "more-tests", date: "APR 18, 2025", day: 16, title: "The waiting",
-    line: "Each new result seems to bring another question.", moment: 7.5, baseline: 7.5,
+    line: "Each new result brings another question.", moment: 7.5, baseline: 7.5,
     image: waiting, imageAlt: "A parent waiting by a hospital window",
   },
   {
@@ -51,7 +51,7 @@ export const moments: Moment[] = [
   },
   {
     id: "treatment", date: "JUL 09, 2025", day: 98, title: "The long middle",
-    line: "Appointments, treatments, and life outside of illness.", moment: 7.8, baseline: 7.8,
+    line: "Appointments, treatments, and a life that doesn't stop because of illness.", moment: 7.8, baseline: 7.8,
     image: hospital, imageAlt: "A quiet hospital room with a parent beside the bed",
   },
   {
@@ -68,7 +68,7 @@ export const moments: Moment[] = [
   },
   {
     id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "A Place to Land",
-    line: "Perch helps caregivers, and their families, navigate the emotional journey of long-term medical care.",
+    line: "Perch helps caregivers, and their families, navigate the emotional journey of long-term medical care via a mobile app and 24/7 toll-free support line.",
     moment: 7.2, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
     phone: true, color: true, presentation: "poster",
   },
