@@ -124,5 +124,5 @@
 - [x] Fade in the statement invitation as its square centers; tighten and recolor snapshot labels, synchronize image-label opacity, and restore continuous upward travel.
 
 - [x] Discharge frame: removed the Day label and replaced the copy with "What if?" plus the two open questions.
-- [ ] Reorder the opening research, revise Day 254, and place the 14-studies evidence, What if?, and A Place to Land after the family story.
-- [ ] Remove program frames and Where we are, rename the bios heading, revise the final invitation, and verify phone and desktop scroll order.
+- [x] Reorder the opening research, revise Day 254, and place the 14-studies evidence, What if?, and A Place to Land after the family story.
+- [x] Remove program frames and Where we are, rename the bios heading, revise the final invitation, and verify phone and desktop scroll order.
