@@ -456,15 +456,15 @@
 }
 @keyframes sequence-scan-photo {
   0%, 57% { transform: translateY(15svh); }
-  66% { transform: translateY(5svh); }
-  76% { transform: translateY(-5svh); }
-  82%, 100% { transform: translateY(-10svh); }
+  66% { transform: translateY(3svh); }
+  76% { transform: translateY(-9svh); }
+  82%, 100% { transform: translateY(-16svh); }
 }
 @keyframes sequence-scan-caption {
   0%, 57% { transform: translateY(15svh); }
-  66% { transform: translateY(5svh); }
-  76% { transform: translateY(-5svh); }
-  82%, 100% { transform: translateY(-10svh); }
+  66% { transform: translateY(6svh); }
+  76% { transform: translateY(-1svh); }
+  82%, 100% { transform: translateY(-5svh); }
 }
 @keyframes sequence-emotions {
   0%, 76% { opacity: 0; }
@@ -480,10 +480,10 @@
   24% { opacity: 0; transform: translateY(40svh) scale(.96); }
   33% { opacity: .45; transform: translateY(35svh) scale(.98); }
   42% { opacity: 1; transform: translateY(14svh) scale(1); }
-  65% { opacity: 1; transform: translateY(-10svh) scale(1.03); }
-  75% { opacity: 1; transform: translateY(-19svh) scale(1.03); }
-  81% { opacity: 0; transform: translateY(-40svh) scale(.98); }
-  88% { opacity: 0; transform: translateY(-45svh) scale(.96); }
+  65% { opacity: 1; transform: translateY(-16svh) scale(1.03); }
+  75% { opacity: 1; transform: translateY(-28svh) scale(1.03); }
+  81% { opacity: 0; transform: translateY(-44svh) scale(.98); }
+  88% { opacity: 0; transform: translateY(-52svh) scale(.96); }
   100% { opacity: 0; transform: translateY(-95svh) scale(.95); }
 }
 @keyframes caption-pass {
@@ -491,11 +491,11 @@
   24% { opacity: 0; transform: translateY(20svh); }
   33% { opacity: .45; transform: translateY(18svh); }
   42% { opacity: 1; transform: translateY(14svh); }
-  65% { opacity: 1; transform: translateY(-10svh); }
-  75% { opacity: 1; transform: translateY(-19svh); }
-  81% { opacity: 0; transform: translateY(-40svh); }
-  88% { opacity: 0; transform: translateY(-45svh); }
-  100% { opacity: 0; transform: translateY(-95svh); }
+  65% { opacity: 1; transform: translateY(-5svh); }
+  75% { opacity: 1; transform: translateY(-12svh); }
+  81% { opacity: 0; transform: translateY(-28svh); }
+  88% { opacity: 0; transform: translateY(-34svh); }
+  100% { opacity: 0; transform: translateY(-75svh); }
 }
 
 .wellbeing .poster-image { object-position: 80% center; }
