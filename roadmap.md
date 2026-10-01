@@ -108,3 +108,4 @@
 - [x] Adjust Releasing Guilt to a straight-backed, cup-free exhale and restore the unchanged Emotions image with reliable loading.
 - [x] Enlarge and center both opening evidence blocks, adjust the Perch statement emphasis, return to the earbud-free Emotions image, and revise Surgery and Long Middle copy.
 - [x] Finish snapshot fades during the outward swipe, slow their entrance, and enlarge both opening quotes slightly.
+- [x] Make the desktop statement square larger and keep snapshot captions centered, beneath images, and wide enough for unbroken copy.

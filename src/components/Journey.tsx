@@ -103,18 +103,18 @@ export function Journey() {
           </div>
         ) : (
           <div className="scene-stage sticky top-0 h-svh min-h-[600px]">
-            <div className="scene-photo absolute left-[7%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:left-[7%] md:w-[76%] md:p-3 md:pb-11">
+             <div className="scene-photo absolute left-[7%] top-[22%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:left-[10%] md:w-[80%] md:p-3 md:pb-11">
               <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]">
                   <img src={m.image} alt={m.imageAlt} width={1536} height={1024} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`h-full w-full object-cover ${m.color ? "" : "grayscale"}`} />
               </div>
             </div>
-            <div className="scene-caption absolute left-[8%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[17%] md:top-[56%] md:w-[55%] md:px-9 md:py-9">
+             <div className="scene-caption absolute left-[8%] top-[55%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-0 md:right-0 md:top-[60%] md:mx-auto md:w-max md:max-w-[calc(100%-3rem)] md:px-9 md:py-9">
               <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground">
                  <span className="bg-sage-soft px-2.5 py-1 text-ink">Day {m.day}</span>
                 <span>{m.date}</span>
               </div>
               <h2 className="text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{m.title}</h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed md:text-lg">{m.line}</p>
+               <p className="mt-4 max-w-lg text-sm leading-relaxed md:max-w-none md:text-lg">{m.line}</p>
             </div>
           </div>
         )}
@@ -146,13 +146,13 @@ export function Journey() {
         </div>
 
         <div className="sequence-scan absolute inset-0">
-          <div className="sequence-scan-photo absolute left-[7%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:left-[7%] md:w-[76%] md:p-3 md:pb-11">
+           <div className="sequence-scan-photo absolute left-[7%] top-[18%] w-[80%] max-w-5xl bg-card p-2 pb-8 shadow-soft md:left-[10%] md:w-[80%] md:p-3 md:pb-11">
              <div className="aspect-[4/3] overflow-hidden md:aspect-[3/2]"><img src={scan.image} alt={scan.imageAlt} width={1536} height={1024} loading="lazy" className="h-full w-full object-cover" /></div>
           </div>
-          <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-[17%] md:top-[55%] md:w-[55%] md:px-9 md:py-9">
+           <div className="sequence-scan-caption absolute left-[8%] top-[52%] z-10 w-[80%] max-w-2xl bg-card px-5 py-5 text-foreground shadow-soft md:left-0 md:right-0 md:top-[58%] md:mx-auto md:w-max md:max-w-[calc(100%-3rem)] md:px-9 md:py-9">
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[0.65rem] font-medium uppercase text-muted-foreground"><span className="bg-sage-soft px-2.5 py-1 text-ink">Day {scan.day}</span><span>{scan.date}</span></div>
             <h2 className="text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{scan.title}</h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed md:text-lg">{scan.line}</p>
+             <p className="mt-4 max-w-lg text-sm leading-relaxed md:max-w-none md:text-lg">{scan.line}</p>
           </div>
         </div>
       </div>
