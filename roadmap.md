@@ -133,3 +133,4 @@
 - [x] Rebalance the final invitation and add a full-screen contact form that saves submissions.
 - [x] Verify the story handoff and contact submission on phone and desktop.
 - [x] Tighten final-screen typography and spacing, update the research quote and callout, dissolve What if after the long middle, and open the form without field focus.
+- [ ] Restore a white Kalanithi quote after the family snapshots, pause and scale/darken it beneath a slowly appearing What if poster, then hold that poster before A Place to Land; break the final headline after “in”.
