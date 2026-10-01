@@ -59,7 +59,7 @@ export const moments: Moment[] = [
   },
   {
     id: "perch-arrives", date: "SEP 03, 2025", day: 154, title: "Perch arrives",
-    line: "The family is given a phone number. For the first time in months, they feel confident and empowered.",
+    line: "The family calls Perch. For the first time in months, they can breathe easier.",
     moment: 7.2, baseline: 7.5, image: perch, imageAlt: "A small bird perched in spring leaves",
     phone: true, color: true, presentation: "poster",
   },
