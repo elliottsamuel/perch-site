@@ -366,12 +366,10 @@
 .guilt .poster-image { object-position: 70% center; }
 .emotions .poster-image { object-position: 60% 22%; }
 .scene-photo {
-  transform: rotate(-2deg);
   animation: photo-pass linear both;
   animation-timeline: --scene;
   animation-range: entry 0% exit 100%;
 }
-.journey-scene:nth-of-type(even) .scene-photo { transform: rotate(2deg); animation-name: photo-pass-reverse; }
 .scene-caption {
   animation: caption-pass linear both;
   animation-timeline: --scene;
@@ -457,16 +455,16 @@
   82%, 100% { opacity: 0; }
 }
 @keyframes sequence-scan-photo {
-  0%, 57% { transform: translateX(-28%) rotate(-7deg); }
-  66% { transform: translate(-6%, 5svh) rotate(-2deg); }
-  76% { transform: translate(2%, -5svh) rotate(-1deg); }
-  82%, 100% { transform: translate(28%, -10svh) rotate(6deg); }
+  0%, 57% { transform: translateY(15svh); }
+  66% { transform: translateY(5svh); }
+  76% { transform: translateY(-5svh); }
+  82%, 100% { transform: translateY(-10svh); }
 }
 @keyframes sequence-scan-caption {
-  0%, 57% { transform: translateX(30%) rotate(7deg); }
-  66% { transform: translate(6%, 5svh) rotate(2deg); }
-  76% { transform: translate(-2%, -5svh) rotate(1deg); }
-  82%, 100% { transform: translate(-30%, -10svh) rotate(-6deg); }
+  0%, 57% { transform: translateY(15svh); }
+  66% { transform: translateY(5svh); }
+  76% { transform: translateY(-5svh); }
+  82%, 100% { transform: translateY(-10svh); }
 }
 @keyframes sequence-emotions {
   0%, 76% { opacity: 0; }
@@ -478,37 +476,26 @@
   100% { opacity: 1; transform: translateY(-7rem); }
 }
 @keyframes photo-pass {
-  0% { opacity: 0; transform: translate(-27%, 95svh) rotate(-7deg) scale(.96); }
-  24% { opacity: 0; transform: translate(-27%, 40svh) rotate(-7deg) scale(.96); }
-  33% { opacity: .45; transform: translate(-21%, 35svh) rotate(-5deg) scale(.98); }
-  42% { opacity: 1; transform: translate(-5%, 14svh) rotate(-3deg) scale(1); }
-  65% { opacity: 1; transform: translate(5%, -10svh) rotate(-1deg) scale(1.03); }
-  75% { opacity: 1; transform: translate(10%, -19svh) rotate(0deg) scale(1.03); }
-  81% { opacity: 0; transform: translate(32%, -40svh) rotate(5deg) scale(.98); }
-  88% { opacity: 0; transform: translate(32%, -45svh) rotate(6deg) scale(.96); }
-  100% { opacity: 0; transform: translate(32%, -95svh) rotate(9deg) scale(.95); }
-}
-@keyframes photo-pass-reverse {
-  0% { opacity: 0; transform: translate(-27%, 95svh) rotate(7deg) scale(.96); }
-  24% { opacity: 0; transform: translate(-27%, 40svh) rotate(7deg) scale(.96); }
-  33% { opacity: .45; transform: translate(-21%, 35svh) rotate(5deg) scale(.98); }
-  42% { opacity: 1; transform: translate(-5%, 14svh) rotate(3deg) scale(1); }
-  65% { opacity: 1; transform: translate(5%, -10svh) rotate(1deg) scale(1.03); }
-  75% { opacity: 1; transform: translate(10%, -19svh) rotate(0deg) scale(1.03); }
-  81% { opacity: 0; transform: translate(32%, -40svh) rotate(-5deg) scale(.98); }
-  88% { opacity: 0; transform: translate(32%, -45svh) rotate(-6deg) scale(.96); }
-  100% { opacity: 0; transform: translate(32%, -95svh) rotate(-9deg) scale(.95); }
+  0% { opacity: 0; transform: translateY(95svh) scale(.96); }
+  24% { opacity: 0; transform: translateY(40svh) scale(.96); }
+  33% { opacity: .45; transform: translateY(35svh) scale(.98); }
+  42% { opacity: 1; transform: translateY(14svh) scale(1); }
+  65% { opacity: 1; transform: translateY(-10svh) scale(1.03); }
+  75% { opacity: 1; transform: translateY(-19svh) scale(1.03); }
+  81% { opacity: 0; transform: translateY(-40svh) scale(.98); }
+  88% { opacity: 0; transform: translateY(-45svh) scale(.96); }
+  100% { opacity: 0; transform: translateY(-95svh) scale(.95); }
 }
 @keyframes caption-pass {
-  0% { opacity: 0; transform: translate(29%, 95svh) rotate(7deg); }
-  24% { opacity: 0; transform: translate(29%, 20svh) rotate(7deg); }
-  33% { opacity: .45; transform: translate(23%, 18svh) rotate(5deg); }
-  42% { opacity: 1; transform: translate(5%, 14svh) rotate(2deg); }
-  65% { opacity: 1; transform: translate(-5%, -10svh) rotate(-1deg); }
-  75% { opacity: 1; transform: translate(-10%, -19svh) rotate(-2deg); }
-  81% { opacity: 0; transform: translate(-34%, -40svh) rotate(-5deg); }
-  88% { opacity: 0; transform: translate(-34%, -45svh) rotate(-7deg); }
-  100% { opacity: 0; transform: translate(-34%, -95svh) rotate(-9deg); }
+  0% { opacity: 0; transform: translateY(95svh); }
+  24% { opacity: 0; transform: translateY(20svh); }
+  33% { opacity: .45; transform: translateY(18svh); }
+  42% { opacity: 1; transform: translateY(14svh); }
+  65% { opacity: 1; transform: translateY(-10svh); }
+  75% { opacity: 1; transform: translateY(-19svh); }
+  81% { opacity: 0; transform: translateY(-40svh); }
+  88% { opacity: 0; transform: translateY(-45svh); }
+  100% { opacity: 0; transform: translateY(-95svh); }
 }
 
 .wellbeing .poster-image { object-position: 80% center; }
