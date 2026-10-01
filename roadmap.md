@@ -121,3 +121,4 @@
 - [x] Faster photo entrance (reach full opacity sooner) and larger rise during fade-in
 - [x] Mobile Safari: sequence posters fill the full viewport (100dvh on .sequence-stage under 768px)
 - [x] Day 154 copy → "A Place to Land" with nurse-shares-number line; Releasing Guilt and Navigating Difficult Emotions secondary copy rewritten
+- [x] Fade in the statement invitation as its square centers; tighten and recolor snapshot labels, synchronize image-label opacity, and restore continuous upward travel.
