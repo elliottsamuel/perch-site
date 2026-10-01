@@ -10,7 +10,7 @@ export function Journey() {
     let frame = 0;
     const updateVisibility = () => {
       const first = sectionRefs.current[0];
-      const last = sectionRefs.current[6];
+      const last = sectionRefs.current[5];
       if (!first || !last) return;
       const viewport = window.innerHeight;
       const firstRect = first.getBoundingClientRect();
@@ -98,8 +98,8 @@ export function Journey() {
   return (
       <div className="relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
-       {scenes.slice(0, 7)}
-       {scenes.slice(7)}
+       {scenes.slice(0, 6)}
+       {scenes.slice(6)}
     </div>
   );
 }

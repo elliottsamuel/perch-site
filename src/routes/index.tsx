@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Journey } from "@/components/Journey";
+import { ContactDialog } from "@/components/ContactDialog";
+import { Button } from "@/components/ui/button";
 import { moments } from "@/components/journey-data";
 import logo from "@/assets/perch-logo.png.asset.json";
 import christina from "@/assets/christina.jpg.asset.json";
@@ -38,7 +40,7 @@ const team = [
   {
     name: "Christina Cha Lemberger",
     photo: christina.url,
-    bio: "National Board Certified Health & Wellness Coach and former corporate communications executive. Came up with the idea behind Perch while caring for her mother through early-onset dementia.",
+    bio: "Christina co-founded Perch after her mother was diagnosed with early-onset dementia. She is a National Board Certified Health & Wellness Coach and former corporate communications executive.",
   },
   {
     name: "Elliott Lemberger",
@@ -49,6 +51,7 @@ const team = [
 
 function Index() {
   const [journeyReady, setJourneyReady] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const evidenceRef = useRef<HTMLElement>(null);
   const platformRef = useRef<HTMLElement>(null);
   const openingRef = useRef<HTMLDivElement>(null);
@@ -230,25 +233,26 @@ function Index() {
          <section id="contact" className="contact-chapter closing-chapter relative z-20 bg-sage">
            <div className="contact-wash pointer-events-none fixed inset-0 bg-sage" aria-hidden="true" />
             <div className="contact-frame sticky top-0 flex h-svh flex-col items-center bg-sage px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
-               <div className="flex w-full flex-1 flex-col items-center justify-center gap-[clamp(3.25rem,10svh,7rem)]">
+               <div className="flex w-full flex-1 flex-col items-center justify-between gap-8 pt-[clamp(1.5rem,5svh,4rem)] pb-[clamp(1rem,4svh,3rem)]">
              <div className="flex flex-col items-center">
-                <img src={logo.url} alt="Perch" className="h-auto w-[min(68vw,310px)] brightness-0 invert opacity-90 md:w-[min(35vw,460px)]" />
-               <p className="mt-2 font-serif text-[clamp(1rem,2.8vw,1.4rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
+                <img src={logo.url} alt="Perch" className="h-auto w-[min(79vw,390px)] brightness-0 invert opacity-90 md:w-[min(43vw,570px)]" />
+               <p className="mt-2 font-serif text-[clamp(1.15rem,3vw,1.7rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
              </div>
               <div className="flex flex-col items-center">
                   <div className="max-w-[min(82vw,650px)] text-linen">
-                    <h2 className="font-serif text-[clamp(1.75rem,4.7vw,3.25rem)] font-normal leading-[1.08]">Perch is currently in its first pilot.</h2>
+                     <h2 className="font-serif text-[clamp(2rem,5vw,3.6rem)] font-normal leading-[1.08]">Perch is currently in its first pilot.</h2>
                     <p className="mt-5 font-sans text-[clamp(1.25rem,2.7vw,1.65rem)] leading-snug">We’re just getting started, and we’d love to hear from you.</p>
                  </div>
-                 <a href="tel:8335673724" target="_top" aria-label="Stay in touch: call Perch at 833-567-3724" className="contact-call mt-12 inline-flex min-h-[4.5rem] touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-11 py-4 font-serif text-[clamp(1.45rem,4vw,2.4rem)] leading-none text-ink md:mt-14 md:min-h-[5.5rem] md:px-14">
+                 <Button type="button" onClick={() => setContactOpen(true)} className="contact-call mt-12 inline-flex min-h-[4.5rem] touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-11 py-4 font-serif text-[clamp(1.45rem,4vw,2.4rem)] font-normal leading-none text-ink hover:bg-linen/90 md:mt-14 md:min-h-[5.5rem] md:px-14">
                  Stay in touch.
-               </a>
+               </Button>
              </div>
               </div>
               <p className="shrink-0 text-xs text-linen/55">© {new Date().getFullYear()} Perch</p>
            </div>
          </section>
       </main>
+      <ContactDialog open={contactOpen} onOpenChange={setContactOpen} />
     </div>
   );
 }
