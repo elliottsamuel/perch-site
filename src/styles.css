@@ -301,9 +301,9 @@
 @keyframes quote-pause-and-recede {
   0%, 21% { opacity: 0; transform: scale(1); filter: brightness(1); }
   36%, 57% { opacity: 1; transform: scale(1); filter: brightness(1); }
-  78%, 100% { opacity: 0; transform: scale(.72); filter: brightness(0); }
+  78%, 100% { opacity: 1; transform: scale(.72); filter: brightness(0); }
 }
-.remission { z-index: 21; height: 250svh; min-height: 1500px; background: transparent; margin-top: -190svh; }
+.remission { z-index: 21; height: 320svh; min-height: 1920px; background: transparent; margin-top: -190svh; }
 .remission .poster-stage {
   animation: what-if-arrival linear both;
   animation-timeline: --scene;
@@ -312,11 +312,11 @@
 .remission .poster-image { animation: what-if-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .remission .poster-copy { animation: none; }
 @keyframes what-if-arrival {
-  0%, 29% { opacity: 0; }
-  54%, 100% { opacity: 1; }
+  0%, 25% { opacity: 0; }
+  45%, 100% { opacity: 1; }
 }
 @keyframes what-if-drift {
-  0%, 29% { transform: scale(1.05) translateY(2%); }
+  0%, 25% { transform: scale(1.05) translateY(2%); }
   100% { transform: scale(1.13) translateY(-5%); }
 }
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
