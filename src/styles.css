@@ -304,21 +304,17 @@
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
 .post-story-quote { height: 390svh; min-height: 2340px; margin-top: -70svh; z-index: 20; view-timeline-name: --post-story-quote; view-timeline-axis: block; }
 /* The quote fades in only once its stage is pinned (contain 0%), so no edge
-   slides through the viewport. Its recede and darkening run on What if's own
-   entry range: they begin the instant What if starts rising and reach full
-   darkness exactly as What if settles, in every browser and viewport height. */
+   slides through the viewport. It stays still as What if slides over it;
+   a translucent wash darkens the entire frame without reaching black. */
 .post-story-quote-backdrop { background: var(--ink); opacity: 0; animation: quote-in linear both; animation-timeline: --post-story-quote; animation-range: contain 0% contain 45svh; will-change: opacity; }
 .post-story-quote-panel {
-  animation: quote-in linear both, quote-recede linear both;
-  animation-timeline: --post-story-quote, --what-if;
-  animation-range: contain 0% contain 45svh, entry 0% entry 100%;
-  transform-origin: center;
-  will-change: opacity, transform;
+  animation: quote-in linear both;
+  animation-timeline: --post-story-quote;
+  animation-range: contain 0% contain 45svh;
 }
 .post-story-quote-panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--ink); opacity: 0; animation: quote-darken linear both; animation-timeline: --what-if; animation-range: entry 0% entry 100%; }
-@keyframes quote-darken { from { opacity: 0; } to { opacity: 1; } }
+@keyframes quote-darken { from { opacity: 0; } to { opacity: .68; } }
 @keyframes quote-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes quote-recede { from { transform: scale(1); } to { transform: scale(.72); } }
 /* What if rises naturally with the scroll (no scripted or keyframed slide),
    beginning 80svh after the quote is fully shown. Its bottom edge stays where
    it was so everything after it keeps the same timing. */
@@ -539,8 +535,7 @@
   .post-story-quote-stage,
   .remission .poster-stage,
   .perch-arrives .poster-stage { height: 100lvh; }
-  /* Overscan the quote's painted surface below Safari's moving viewport edge.
-     Both backing layers enter and darken on the same timelines as the quote. */
+  /* Overscan the quote's painted surface below Safari's moving viewport edge. */
   .safari-journey .post-story-quote-stage { overflow: visible; }
   .safari-journey .post-story-quote-stage::before {
     content: "";
@@ -552,6 +547,7 @@
     animation-range: contain 0% contain 45svh;
   }
   .safari-journey .post-story-quote-backdrop { bottom: -35lvh; }
+  .safari-journey .post-story-quote-panel::after { bottom: -35lvh; }
   .guilt .poster-image { object-position: 70% center; }
   .emotions .poster-image { object-position: 58% 40%; }
   .wellbeing .poster-image { object-position: 84% center; }
