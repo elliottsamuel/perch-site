@@ -15,7 +15,7 @@
 - Keep the post-story quote between the final snapshot and What if on its own view timeline, with What if sliding over its earlier-darkening panel; this preserves the held quotation and seamless poster handoff.
 - Keep three opening research frames and the platform statement ahead of the family story; this gives the evidence a continuous opening chapter.
 - Keep the bios in a sticky full-height chapter so they pause briefly during scrolling after the photographic conclusion.
-- Keep the final contact invitation in its own sticky full-height chapter after the bios, with a fixed sage wash fading behind unchanged content motion; this avoids a hard background edge while preserving the callable ending.
+- Keep the final contact invitation in its own sticky full-height chapter after the bios, with a timeline-faded sage wash behind unchanged content motion; hide the opening overlay after the opening so it cannot mask the ending.
 - Preload only opening-critical images in the index head, then load remaining journey imagery in small background batches without gating the opening scroll; this preserves bandwidth and keeps the introduction immediately usable.
 - Move the opening quotes and statement card with native sticky scrolling and run its fades on the root scroll timeline (script only as fallback); scripted scroll transforms lag the finger on phones and caused the choppiness.
 - Keep each opening evidence statement in its own vertically centered sticky frame; maintain one continuous white background through the first two holds before the sage-to-statement handoff.

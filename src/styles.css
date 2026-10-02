@@ -306,6 +306,8 @@
   72%, 100% { opacity: 0; transform: scale(.72); filter: brightness(0); }
 }
 .remission { z-index: 21; height: 175svh; min-height: 1000px; background: transparent; margin-top: -160svh; }
+.remission .poster-stage,
+.perch-arrives .poster-stage { min-height: 0; }
 .perch-arrives { height: 175svh; min-height: 1000px; }
 .remission .poster-stage {
   animation: what-if-arrival linear both;

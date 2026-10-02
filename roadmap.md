@@ -135,4 +135,4 @@
 - [x] Tighten final-screen typography and spacing, update the research quote and callout, dissolve What if after the long middle, and open the form without field focus.
 - [x] Restore a white Kalanithi quote after the family snapshots, pause and scale/darken it beneath a slowly appearing What if poster, then hold that poster before A Place to Land; break the final headline after “in”.
 - [x] Match the Kalanithi quote to the opening evidence treatment, overlap its earlier exit with What if, and crossfade both sage background transitions.
-- [ ] Slow the third-quote-to-sage fade across the next frame, match the What if and extended A Place to Land holds, update Kalanithi’s credit, and complete the final sage fade.
+- [x] Slow the third-quote-to-sage fade across the next frame, match the What if and extended A Place to Land holds, update Kalanithi’s credit, and complete the final sage fade.
