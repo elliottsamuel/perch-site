@@ -134,3 +134,4 @@
 - [x] Verify the story handoff and contact submission on phone and desktop.
 - [x] Tighten final-screen typography and spacing, update the research quote and callout, dissolve What if after the long middle, and open the form without field focus.
 - [x] Restore a white Kalanithi quote after the family snapshots, pause and scale/darken it beneath a slowly appearing What if poster, then hold that poster before A Place to Land; break the final headline after “in”.
+- [x] Match the Kalanithi quote to the opening evidence treatment, overlap its earlier exit with What if, and crossfade both sage background transitions.
