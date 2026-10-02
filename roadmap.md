@@ -141,3 +141,4 @@
 - [x] Slide the third quote up as the sage begins, hold the Kalanithi quote longer, slide an opaque What if over it, and break the final headline after “in”.
 - [x] Align Safari's What if entrance with the receding quote and eliminate the third-quote background seam before the Perch statement.
 - [x] Cover Safari's expanded viewport behind the post-story quote, advance What if slightly, and avoid repaint-heavy filtering during its slide.
+- [x] Sync quote recede/darken with What if slide on all browsers; cover Safari bottom strip on What if / A Place to Land
