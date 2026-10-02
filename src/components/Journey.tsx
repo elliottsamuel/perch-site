@@ -23,7 +23,7 @@ export function Journey() {
         whatIfStage.style.animation = "none";
         const quoteRect = quote.getBoundingClientRect();
         const timeline = Math.min(1, Math.max(0, (viewport - quoteRect.top) / (viewport + quoteRect.height)));
-        const arrival = Math.min(1, Math.max(0, (timeline - 0.4) / 0.32));
+        const arrival = Math.min(1, Math.max(0, (timeline - 0.32) / 0.28));
         whatIfStage.style.opacity = String(arrival);
         whatIfStage.style.transform = `translateY(${Math.round((1 - arrival) * viewport)}px)`;
       }
