@@ -23,8 +23,8 @@ export function Journey() {
         whatIfStage.style.animation = "none";
         const quoteRect = quote.getBoundingClientRect();
         const timeline = Math.min(1, Math.max(0, (viewport - quoteRect.top) / (viewport + quoteRect.height)));
-        const arrival = Math.min(1, Math.max(0, (timeline - 0.32) / 0.28));
-        whatIfStage.style.opacity = String(arrival);
+        const arrival = Math.min(1, Math.max(0, (timeline - 0.492) / 0.161));
+        whatIfStage.style.opacity = "1";
         whatIfStage.style.transform = `translateY(${Math.round((1 - arrival) * viewport)}px)`;
       }
       // The story is far below the opening for several screens. Avoid reading
