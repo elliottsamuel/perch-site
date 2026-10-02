@@ -121,6 +121,8 @@ function Index() {
           if (journeyRef.current) journeyRef.current.style.zIndex = storyAbove ? "40" : "";
         }
          if (cssDriven || scrolled > 8) return;
+        const thirdCard = evidenceRef.current?.querySelector<HTMLElement>(".evidence-third-frame .evidence-card");
+        if (thirdCard) thirdCard.style.transform = `translateY(${-100 * clamp((scrolled - 4.95) / 0.95)}svh)`;
         const pinned = scrolled >= 1;
          const green = clamp((scrolled - 4.95) / 1.05);
          const callout = clamp((scrolled - 6) / 0.15);
@@ -242,7 +244,7 @@ function Index() {
              </div>
               <div className="flex flex-col items-center">
                   <div className="max-w-[min(76vw,560px)] text-linen">
-                     <h2 className="font-sans text-[clamp(1.25rem,2.7vw,1.65rem)] font-normal leading-snug">Perch is currently in its first pilot.</h2>
+                     <h2 className="font-sans text-[clamp(1.25rem,2.7vw,1.65rem)] font-normal leading-snug">Perch is currently in<br />its first pilot.</h2>
                     <p className="mt-5 font-sans text-[clamp(1.25rem,2.7vw,1.65rem)] leading-snug">We’re just getting started, and we’d love to hear from you.</p>
                  </div>
                  <Button type="button" onClick={() => setContactOpen(true)} className="contact-call mt-12 inline-flex min-h-[4.5rem] touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-11 py-4 font-serif text-[clamp(1.45rem,4vw,2.4rem)] font-normal leading-none text-ink hover:bg-linen/90 md:mt-14 md:min-h-[5.5rem] md:px-14">
