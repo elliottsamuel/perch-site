@@ -23,7 +23,10 @@ export function Journey() {
         whatIfStage.style.animation = "none";
         const quoteRect = quote.getBoundingClientRect();
         const timeline = Math.min(1, Math.max(0, (viewport - quoteRect.top) / (viewport + quoteRect.height)));
-        const arrival = Math.min(1, Math.max(0, (timeline - 0.492) / 0.161));
+        // WebKit's sticky poster begins below the viewport while the quote is
+        // already receding. Start its travel earlier so the two remain visible
+        // together even when Safari's toolbar changes the visual viewport.
+        const arrival = Math.min(1, Math.max(0, (timeline - 0.4) / 0.18));
         whatIfStage.style.opacity = "1";
         whatIfStage.style.transform = `translateY(${Math.round((1 - arrival) * viewport)}px)`;
       }
