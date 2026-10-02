@@ -227,7 +227,7 @@
 @supports (animation-timeline: scroll()) {
   .evidence-first-frame::before { animation: opening-white-off steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .evidence-second-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 250svh 320svh; }
-  .evidence-third-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 470svh 500svh; }
+  .evidence-third-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 495svh 600svh; }
   .opening-base { animation: opening-white-on steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 470svh 765svh; }
   .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 733.5svh 765svh; }
@@ -236,7 +236,7 @@
 }
 @keyframes opening-white-off { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-white-on { from { opacity: 0; } to { opacity: 1; } }
-@keyframes opening-green { 0% { opacity: 0; } 10.17% { opacity: 1; } 89.32% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes opening-green { 0%, 8.47% { opacity: 0; } 44.07%, 89.32% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-statement-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-callout { 0% { opacity: 0; } 5.715% { opacity: 0; } 14.285% { opacity: 1; } 48.57% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-story-in { from { opacity: 0; } to { opacity: 1; } }
@@ -247,6 +247,7 @@
   view-timeline-axis: block;
 }
 .contact-wash {
+  z-index: 1;
   opacity: 0;
   animation: contact-wash-in linear both;
   animation-timeline: --contact-chapter;
@@ -305,7 +306,8 @@
   62% { opacity: 1; transform: scale(.72); filter: brightness(0); }
   72%, 100% { opacity: 0; transform: scale(.72); filter: brightness(0); }
 }
-.remission { z-index: 21; height: 320svh; min-height: 1920px; background: transparent; margin-top: -205svh; }
+.remission { z-index: 21; height: 175svh; min-height: 1000px; background: transparent; margin-top: -160svh; }
+.perch-arrives { height: 175svh; min-height: 1000px; }
 .remission .poster-stage {
   animation: what-if-arrival linear both;
   animation-timeline: --scene;

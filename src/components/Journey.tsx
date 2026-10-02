@@ -105,7 +105,7 @@ export function Journey() {
             <div className="post-story-quote-panel absolute inset-0 flex items-center justify-center bg-card px-8 py-8 md:px-24 md:py-12">
               <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
                 <blockquote className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">“Any major illness transforms a patient’s—really, an entire family’s—life.”</blockquote>
-                <p className="mt-5 max-w-3xl font-sans text-xs leading-relaxed text-muted-foreground md:text-sm">Paul Kalanithi, neurosurgeon and author of <cite>When Breath Becomes Air</cite></p>
+                <p className="mt-5 max-w-3xl font-sans text-xs leading-relaxed text-muted-foreground md:text-sm">Paul Kalanithi, neurosurgeon and New York Times bestselling author of <cite>When Breath Becomes Air</cite></p>
               </div>
             </div>
           </div>
