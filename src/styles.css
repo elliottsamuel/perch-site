@@ -227,7 +227,9 @@
 @supports (animation-timeline: scroll()) {
   .evidence-first-frame::before { animation: opening-white-off steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .evidence-second-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 250svh 320svh; }
-  .evidence-third-frame::before { animation: opening-third-out linear both; animation-timeline: scroll(root block); animation-range: 470svh 575svh; }
+  /* The fixed opening wash already supplies the white-to-sage fade. A second
+     white layer clipped to this sticky frame leaves a visible edge in Safari. */
+  .evidence-third-frame::before { opacity: 0; }
   .evidence-third-frame .evidence-card { animation: opening-third-rise linear both; animation-timeline: scroll(root block); animation-range: 495svh 590svh; }
   .opening-base { animation: opening-white-on steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 455svh 765svh; }
