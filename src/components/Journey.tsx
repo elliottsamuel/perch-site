@@ -16,6 +16,17 @@ export function Journey() {
       const viewport = window.innerHeight;
       const firstRect = first.getBoundingClientRect();
       const lastRect = last.getBoundingClientRect();
+      const safari = /AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|CriOS)/.test(navigator.userAgent);
+      const quote = quoteRef.current;
+      const whatIfStage = sectionRefs.current[6]?.querySelector<HTMLElement>(".poster-stage");
+      if (safari && quote && whatIfStage) {
+        whatIfStage.style.animation = "none";
+        const quoteRect = quote.getBoundingClientRect();
+        const timeline = Math.min(1, Math.max(0, (viewport - quoteRect.top) / (viewport + quoteRect.height)));
+        const arrival = Math.min(1, Math.max(0, (timeline - 0.4) / 0.32));
+        whatIfStage.style.opacity = String(arrival);
+        whatIfStage.style.transform = `translateY(${Math.round((1 - arrival) * viewport)}px)`;
+      }
       // The story is far below the opening for several screens. Avoid reading
       // every scene or repainting the fixed road while the opening animates.
       if (firstRect.top > viewport || lastRect.bottom < 0) {
@@ -29,17 +40,6 @@ export function Journey() {
        // Anchor the parallax to the first scene's entrance, not the page origin:
        // this keeps the background at zero until the story arrives without a jump.
        if (roadVisible) roadRef.current?.style.setProperty("--road-offset", `${Math.round(Math.min(0, firstRect.top) * 0.45)}px`);
-       const safari = /AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|CriOS)/.test(navigator.userAgent);
-       const quote = quoteRef.current;
-       const whatIfStage = sectionRefs.current[6]?.querySelector<HTMLElement>(".poster-stage");
-       if (safari && quote && whatIfStage) {
-         whatIfStage.style.animation = "none";
-         const quoteRect = quote.getBoundingClientRect();
-         const timeline = Math.min(1, Math.max(0, (viewport - quoteRect.top) / (viewport + quoteRect.height)));
-         const arrival = Math.min(1, Math.max(0, (timeline - 0.4) / 0.32));
-         whatIfStage.style.opacity = String(arrival);
-         whatIfStage.style.transform = `translateY(${Math.round((1 - arrival) * viewport)}px)`;
-       }
     };
     const scheduleUpdate = () => {
       if (frame) return;
