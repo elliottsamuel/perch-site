@@ -14,20 +14,20 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [logo.url, road, moments[0]?.image].filter((href): href is string => Boolean(href)).map((href) => ({ rel: "preload", as: "image", href, fetchPriority: "high" })),
     meta: [
-      { title: "Perch — Supporting the emotional journey of healing" },
+      { title: "Perch – Giving caregivers a place to land" },
       {
         name: "description",
         content:
-          "Perch is evidence-informed software supporting the emotional journey of healing, starting with caretakers.",
+          "Perch gives caregivers a place to land — evidence-informed software for the emotional journey of caring for a loved one.",
       },
       {
         property: "og:title",
-        content: "Perch — Supporting the emotional journey of healing",
+        content: "Perch – Giving caregivers a place to land",
       },
       {
         property: "og:description",
         content:
-          "Evidence-informed software supporting the emotional journey of healing, starting with caretakers.",
+          "Perch gives caregivers a place to land — evidence-informed software for the emotional journey of caring for a loved one.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.my-perch.com/og-perch.jpg" },
