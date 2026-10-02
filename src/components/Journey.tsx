@@ -102,9 +102,11 @@ export function Journey() {
         <section className="post-story-quote relative" aria-label="A reflection on family and illness">
           <div className="post-story-quote-stage sticky top-0 h-svh overflow-hidden">
             <div className="post-story-quote-backdrop absolute inset-0" aria-hidden="true" />
-            <div className="post-story-quote-panel absolute inset-0 flex flex-col items-center justify-center bg-card px-8 py-12 text-center md:px-24">
-              <blockquote className="max-w-5xl font-serif text-[clamp(2rem,5vw,4.75rem)] leading-[1.15] text-ink">“Any major illness transforms a patient’s—really, an entire family’s—life.”</blockquote>
-              <p className="mt-8 max-w-3xl font-sans text-sm leading-relaxed text-muted-foreground md:mt-12 md:text-lg">Paul Kalanithi, neurosurgeon and author of <cite>When Breath Becomes Air</cite> (2016)</p>
+            <div className="post-story-quote-panel absolute inset-0 flex items-center justify-center bg-card px-8 py-8 md:px-24 md:py-12">
+              <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
+                <blockquote className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">“Any major illness transforms a patient’s—really, an entire family’s—life.”</blockquote>
+                <p className="mt-5 max-w-3xl font-sans text-xs leading-relaxed text-muted-foreground md:text-sm">Paul Kalanithi, neurosurgeon and author of <cite>When Breath Becomes Air</cite></p>
+              </div>
             </div>
           </div>
         </section>

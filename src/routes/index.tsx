@@ -230,9 +230,9 @@ function Index() {
         </section>
 
          {/* Final invitation */}
-         <section id="contact" className="contact-chapter closing-chapter relative z-20 bg-sage">
+         <section id="contact" className="contact-chapter closing-chapter relative z-20">
            <div className="contact-wash pointer-events-none fixed inset-0 bg-sage" aria-hidden="true" />
-            <div className="contact-frame sticky top-0 flex h-svh flex-col items-center bg-sage px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
+            <div className="contact-frame sticky top-0 flex h-svh flex-col items-center px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
                <div className="flex w-full flex-1 flex-col items-center justify-between gap-8 pt-[clamp(2rem,6svh,4.75rem)] pb-[clamp(1rem,4svh,3rem)]">
              <div className="flex flex-col items-center">
                 <img src={logo.url} alt="Perch" className="h-auto w-[min(79vw,390px)] brightness-0 invert opacity-90 md:w-[min(43vw,570px)]" />

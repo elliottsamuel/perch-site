@@ -249,7 +249,7 @@
   opacity: 0;
   animation: contact-wash-in linear both;
   animation-timeline: --contact-chapter;
-  animation-range: entry 50% entry 100%;
+  animation-range: entry 0% entry 100%;
 }
 .contact-frame {
   color: var(--linen);
@@ -291,19 +291,20 @@
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; z-index: 1; }
 .snapshot-scene + .snapshot-scene { margin-top: -90svh; }
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
-.post-story-quote { height: 360svh; min-height: 2160px; margin-top: -70svh; z-index: 20; view-timeline-name: --post-story-quote; view-timeline-axis: block; }
+.post-story-quote { height: 330svh; min-height: 1980px; margin-top: -70svh; z-index: 20; view-timeline-name: --post-story-quote; view-timeline-axis: block; }
 .post-story-quote-backdrop { background: var(--ink); opacity: 0; animation: quote-darken linear both; animation-timeline: --post-story-quote; animation-range: entry 0% exit 100%; }
 .post-story-quote-panel { animation: quote-pause-and-recede linear both; animation-timeline: --post-story-quote; animation-range: entry 0% exit 100%; transform-origin: center; }
 @keyframes quote-darken {
-  0%, 57% { opacity: 0; }
-  68%, 100% { opacity: 1; }
+  0%, 42% { opacity: 0; }
+  58%, 100% { opacity: 1; }
 }
 @keyframes quote-pause-and-recede {
-  0%, 21% { opacity: 0; transform: scale(1); filter: brightness(1); }
-  36%, 57% { opacity: 1; transform: scale(1); filter: brightness(1); }
-  78%, 100% { opacity: 1; transform: scale(.72); filter: brightness(0); }
+  0%, 18% { opacity: 0; transform: scale(1); filter: brightness(1); }
+  30%, 42% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  62% { opacity: 1; transform: scale(.72); filter: brightness(0); }
+  72%, 100% { opacity: 0; transform: scale(.72); filter: brightness(0); }
 }
-.remission { z-index: 21; height: 320svh; min-height: 1920px; background: transparent; margin-top: -190svh; }
+.remission { z-index: 21; height: 320svh; min-height: 1920px; background: transparent; margin-top: -205svh; }
 .remission .poster-stage {
   animation: what-if-arrival linear both;
   animation-timeline: --scene;
@@ -312,11 +313,11 @@
 .remission .poster-image { animation: what-if-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .remission .poster-copy { animation: none; }
 @keyframes what-if-arrival {
-  0%, 25% { opacity: 0; }
-  45%, 100% { opacity: 1; }
+  0%, 6% { opacity: 0; transform: translateY(100svh); }
+  30%, 100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes what-if-drift {
-  0%, 25% { transform: scale(1.05) translateY(2%); }
+  0%, 30% { transform: scale(1.05) translateY(2%); }
   100% { transform: scale(1.13) translateY(-5%); }
 }
 .arrival-scene { height: 290svh; min-height: 1740px; background: transparent; }
