@@ -33,6 +33,7 @@ export function Journey() {
        const quote = quoteRef.current;
        const whatIfStage = sectionRefs.current[6]?.querySelector<HTMLElement>(".poster-stage");
        if (safari && quote && whatIfStage) {
+         whatIfStage.style.animation = "none";
          const quoteRect = quote.getBoundingClientRect();
          const timeline = Math.min(1, Math.max(0, (viewport - quoteRect.top) / (viewport + quoteRect.height)));
          const arrival = Math.min(1, Math.max(0, (timeline - 0.4) / 0.32));
