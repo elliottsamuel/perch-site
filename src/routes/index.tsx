@@ -104,6 +104,7 @@ function Index() {
         const scrolled = window.scrollY / unit; // in svh units / 100
          // Once the opening has passed, keep its fixed logo out of later handoffs.
          if (introRef.current) introRef.current.style.visibility = scrolled > 2.5 ? "hidden" : "visible";
+         if (openingRef.current) openingRef.current.style.visibility = scrolled > 8 ? "hidden" : "visible";
          const story = clamp((scrolled - 6.75) / 0.9);
         if (story !== lastStory) {
           lastStory = story;
