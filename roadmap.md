@@ -137,3 +137,4 @@
 - [x] Match the Kalanithi quote to the opening evidence treatment, overlap its earlier exit with What if, and crossfade both sage background transitions.
 - [x] Slow the third-quote-to-sage fade across the next frame, match the What if and extended A Place to Land holds, update Kalanithi’s credit, and complete the final sage fade.
 - [x] Replace the third opening study, remove the sage transition edge, slow and synchronize What if across Safari, and rebalance the final invitation.
+- [x] Let the third research quote scroll upward naturally, and start What if sliding over the still-visible Kalanithi quote in Safari and other browsers.
