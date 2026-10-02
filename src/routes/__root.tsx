@@ -80,18 +80,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#7B9E8A" },
-      { title: "Perch" },
+      { title: "Perch – Giving caregivers a place to land" },
       {
         name: "description",
         content:
-          "Evidence-informed software supporting the emotional journey of healing.",
+          "Perch gives caregivers a place to land — evidence-informed software for the emotional journey of caring for a loved one.",
       },
       { name: "author", content: "Perch" },
-      { property: "og:title", content: "Perch" },
+      { property: "og:title", content: "Perch – Giving caregivers a place to land" },
       {
         property: "og:description",
         content:
-          "Evidence-informed software supporting the emotional journey of healing.",
+          "Perch gives caregivers a place to land — evidence-informed software for the emotional journey of caring for a loved one.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
