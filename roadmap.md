@@ -144,3 +144,4 @@
 - [x] Sync quote recede/darken with What if slide on all browsers; cover Safari bottom strip on What if / A Place to Land
 - [x] Move the journey road from its first visible pixel, lengthen the team chapter, and cover the quote's Safari bottom strip.
 - [x] Tint Safari's outer area to match the ending and replace the social preview with the Perch logo and tagline.
+- [ ] Reduce the final invitation body text without forced breaks, and darken the static quote beneath the sliding What if frame without scaling or blacking out.
