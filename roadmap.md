@@ -138,3 +138,4 @@
 - [x] Slow the third-quote-to-sage fade across the next frame, match the What if and extended A Place to Land holds, update Kalanithi’s credit, and complete the final sage fade.
 - [x] Replace the third opening study, remove the sage transition edge, slow and synchronize What if across Safari, and rebalance the final invitation.
 - [x] Let the third research quote scroll upward naturally, and start What if sliding over the still-visible Kalanithi quote in Safari and other browsers.
+- [x] Slide the third quote up as the sage begins, hold the Kalanithi quote longer, slide an opaque What if over it, and break the final headline after “in”.
