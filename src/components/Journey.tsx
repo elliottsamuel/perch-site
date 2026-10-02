@@ -96,7 +96,7 @@ export function Journey() {
   });
 
   return (
-      <div className="relative z-10" id="journey">
+      <div className="journey-flow relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
        {scenes.slice(0, 6)}
         <section className="post-story-quote relative" aria-label="A reflection on family and illness">

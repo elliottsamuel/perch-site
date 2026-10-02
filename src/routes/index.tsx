@@ -183,8 +183,8 @@ function Index() {
              <div className="evidence-third relative h-[170svh]">
               <div className="evidence-frame evidence-third-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                 <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
-                  <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 14 studies of parents of children with cancer, when parents struggled emotionally, their children suffered, too.</p>
-                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Bakula, Mullins, et al., 2020</p>
+                  <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 23 trials of parents of children with chronic illness, helping parents cope improved quality of life for both parents and their children.</p>
+                  <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground md:text-sm">Zhou et al., <cite>JAMA Pediatrics</cite>, 2024</p>
                 </div>
               </div>
              </div>
@@ -235,14 +235,14 @@ function Index() {
          {/* Final invitation */}
          <section id="contact" className="contact-chapter closing-chapter relative z-20">
             <div className="contact-frame sticky top-0 flex h-svh flex-col items-center px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
-               <div className="flex w-full flex-1 flex-col items-center justify-between gap-8 pt-[clamp(2rem,6svh,4.75rem)] pb-[clamp(1rem,4svh,3rem)]">
-             <div className="flex flex-col items-center">
+               <div className="flex w-full flex-1 flex-col items-center gap-8 pb-[clamp(1rem,4svh,3rem)]">
+             <div className="flex min-h-0 flex-1 flex-col items-center justify-center pt-[clamp(1.5rem,5svh,4rem)]">
                 <img src={logo.url} alt="Perch" className="h-auto w-[min(79vw,390px)] brightness-0 invert opacity-90 md:w-[min(43vw,570px)]" />
                <p className="mt-2 font-serif text-[clamp(1.45rem,4.2vw,2.5rem)] leading-snug text-linen/80 md:mt-3">Giving caregivers a place to land</p>
              </div>
               <div className="flex flex-col items-center">
                   <div className="max-w-[min(76vw,560px)] text-linen">
-                     <h2 className="font-serif text-[clamp(2rem,5vw,3.6rem)] font-normal leading-[1.08]">Perch is currently in<br />its first pilot.</h2>
+                     <h2 className="font-sans text-[clamp(1.25rem,2.7vw,1.65rem)] font-normal leading-snug">Perch is currently in its first pilot.</h2>
                     <p className="mt-5 font-sans text-[clamp(1.25rem,2.7vw,1.65rem)] leading-snug">We’re just getting started, and we’d love to hear from you.</p>
                  </div>
                  <Button type="button" onClick={() => setContactOpen(true)} className="contact-call mt-12 inline-flex min-h-[4.5rem] touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-11 py-4 font-serif text-[clamp(1.45rem,4vw,2.4rem)] font-normal leading-none text-ink hover:bg-linen/90 md:mt-14 md:min-h-[5.5rem] md:px-14">

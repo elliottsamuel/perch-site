@@ -136,3 +136,4 @@
 - [x] Restore a white Kalanithi quote after the family snapshots, pause and scale/darken it beneath a slowly appearing What if poster, then hold that poster before A Place to Land; break the final headline after “in”.
 - [x] Match the Kalanithi quote to the opening evidence treatment, overlap its earlier exit with What if, and crossfade both sage background transitions.
 - [x] Slow the third-quote-to-sage fade across the next frame, match the What if and extended A Place to Land holds, update Kalanithi’s credit, and complete the final sage fade.
+- [ ] Replace the third opening study, remove the sage transition edge, slow and synchronize What if across Safari, and rebalance the final invitation.
