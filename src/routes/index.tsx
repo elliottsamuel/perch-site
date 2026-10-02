@@ -180,7 +180,7 @@ function Index() {
                </div>
              </div>
              </div>
-             <div className="evidence-third relative h-[170svh]">
+             <div className="evidence-third relative h-[270svh]">
               <div className="evidence-frame evidence-third-frame sticky top-0 flex h-svh items-center justify-center px-8 py-8 md:px-24 md:py-12">
                 <div className="evidence-card mx-auto w-full max-w-4xl text-foreground">
                   <p className="font-serif text-[1.8125rem] leading-snug md:text-[2.625rem]">Across 23 trials of parents of children with chronic illness, helping parents cope improved quality of life for both parents and their children.</p>

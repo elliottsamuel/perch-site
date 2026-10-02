@@ -216,7 +216,7 @@
 .evidence-first .evidence-card { animation: quotes-in linear both; animation-timeline: --evidence-intro; animation-range: entry 0% entry 50%; }
 @keyframes intro-dim-in { from { opacity: 0; } to { opacity: .28; } }
 @keyframes quotes-in { from { opacity: .65; } to { opacity: 1; } }
-.platform-scroll { height: 175svh; margin-top: 10svh; }
+.platform-scroll { height: 175svh; margin-top: -90svh; }
 .journey-entrance { margin-top: -10svh; }
 .opening-base { opacity: var(--opening-base-opacity, 0); }
 .opening-green { opacity: var(--green-opacity, 0); will-change: opacity; }
@@ -227,7 +227,7 @@
 @supports (animation-timeline: scroll()) {
   .evidence-first-frame::before { animation: opening-white-off steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .evidence-second-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 250svh 320svh; }
-  .evidence-third-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 485svh 590svh; }
+  .evidence-third-frame { animation: opening-third-out linear both; animation-timeline: scroll(root block); animation-range: 485svh 590svh; }
   .opening-base { animation: opening-white-on steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 470svh 765svh; }
   .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 733.5svh 765svh; }
@@ -235,6 +235,7 @@
   .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 675svh 765svh; }
 }
 @keyframes opening-white-off { from { opacity: 1; } to { opacity: 0; } }
+@keyframes opening-third-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-white-on { from { opacity: 0; } to { opacity: 1; } }
 @keyframes opening-green { 0%, 8.47% { opacity: 0; } 44.07%, 89.32% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-statement-out { from { opacity: 1; } to { opacity: 0; } }

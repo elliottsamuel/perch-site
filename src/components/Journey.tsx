@@ -5,6 +5,7 @@ import road from "@/assets/journey-river-sparse.jpg";
 export function Journey() {
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const roadRef = useRef<HTMLDivElement | null>(null);
+  const quoteRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -28,6 +29,16 @@ export function Journey() {
        // Anchor the parallax to the first scene's entrance, not the page origin:
        // this keeps the background at zero until the story arrives without a jump.
        if (roadVisible) roadRef.current?.style.setProperty("--road-offset", `${Math.round(Math.min(0, firstRect.top) * 0.45)}px`);
+       const safari = /AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|CriOS)/.test(navigator.userAgent);
+       const quote = quoteRef.current;
+       const whatIfStage = sectionRefs.current[6]?.querySelector<HTMLElement>(".poster-stage");
+       if (safari && quote && whatIfStage) {
+         const quoteRect = quote.getBoundingClientRect();
+         const timeline = Math.min(1, Math.max(0, (viewport - quoteRect.top) / (viewport + quoteRect.height)));
+         const arrival = Math.min(1, Math.max(0, (timeline - 0.4) / 0.32));
+         whatIfStage.style.opacity = String(arrival);
+         whatIfStage.style.transform = `translateY(${Math.round((1 - arrival) * viewport)}px)`;
+       }
     };
     const scheduleUpdate = () => {
       if (frame) return;
@@ -99,7 +110,7 @@ export function Journey() {
       <div className="journey-flow relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
        {scenes.slice(0, 6)}
-        <section className="post-story-quote relative" aria-label="A reflection on family and illness">
+        <section ref={quoteRef} className="post-story-quote relative" aria-label="A reflection on family and illness">
           <div className="post-story-quote-stage sticky top-0 h-svh overflow-hidden">
             <div className="post-story-quote-backdrop absolute inset-0" aria-hidden="true" />
             <div className="post-story-quote-panel absolute inset-0 flex items-center justify-center bg-card px-8 py-8 md:px-24 md:py-12">
