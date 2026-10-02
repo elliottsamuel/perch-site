@@ -207,7 +207,7 @@ function Index() {
 
           <div ref={journeyRef} className="journey-entrance relative"><Journey /></div>
 
-         <div className="contact-transition-scope relative bg-background">
+         <div className="contact-transition-scope relative">
           <div className="contact-wash pointer-events-none fixed inset-0 z-0 bg-sage" aria-hidden="true" />
          {/* Team */}
           <section className="closing-chapter relative z-10">
