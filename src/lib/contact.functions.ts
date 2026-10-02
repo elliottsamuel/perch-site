@@ -36,6 +36,7 @@ export const submitContact = createServerFn({ method: "POST" })
       await sendTemplateEmail("contact-notification", "elliottlemberger@gmail.com", {
         templateData: { name: data.name, email: data.email, message: data.message || "" },
         idempotencyKey: `contact-notification-${row.id}`,
+        replyTo: data.email,
       });
     } catch (sendError) {
       console.error("Contact notification email failed", sendError);
