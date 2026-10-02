@@ -29,9 +29,9 @@ export function Journey() {
       // opening, so the entrance is one continuous fade instead of a pop.
       const roadVisible = firstRect.top < viewport && lastRect.bottom > viewport * 0.45;
       roadRef.current?.style.setProperty("--road-opacity", roadVisible ? "1" : "0");
-       // Anchor the parallax to the first scene's entrance, not the page origin:
-       // this keeps the background at zero until the story arrives without a jump.
-       if (roadVisible) roadRef.current?.style.setProperty("--road-offset", `${Math.round(Math.min(0, firstRect.top) * 0.45)}px`);
+       // Begin the parallax as soon as the road enters the viewport, even while
+       // the opening is still fading over it.
+       if (roadVisible) roadRef.current?.style.setProperty("--road-offset", `${Math.round((viewport - firstRect.top) * -0.45)}px`);
     };
     const scheduleUpdate = () => {
       if (frame) return;

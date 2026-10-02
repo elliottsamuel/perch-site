@@ -160,6 +160,9 @@
 }
 
 @layer base {
+  html {
+    background-color: var(--sage);
+  }
   * {
     border-color: var(--color-border);
   }
@@ -246,6 +249,7 @@
 @keyframes opening-callout { 0% { opacity: 0; } 5.715% { opacity: 0; } 14.285% { opacity: 1; } 48.57% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-story-in { from { opacity: 0; } to { opacity: 1; } }
 .closing-chapter { min-height: 125svh; }
+.contact-transition-scope > .closing-chapter:first-of-type { min-height: 150svh; }
 .contact-transition-scope { timeline-scope: --contact-chapter; z-index: 1; }
 .contact-chapter {
   view-timeline-name: --contact-chapter;
@@ -535,6 +539,19 @@
   .post-story-quote-stage,
   .remission .poster-stage,
   .perch-arrives .poster-stage { height: 100lvh; }
+  /* Overscan the quote's painted surface below Safari's moving viewport edge.
+     Both backing layers enter and darken on the same timelines as the quote. */
+  .safari-journey .post-story-quote-stage { overflow: visible; }
+  .safari-journey .post-story-quote-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -35lvh;
+    background: var(--card);
+    animation: quote-in linear both;
+    animation-timeline: --post-story-quote;
+    animation-range: contain 0% contain 45svh;
+  }
+  .safari-journey .post-story-quote-backdrop { bottom: -35lvh; }
   .guilt .poster-image { object-position: 70% center; }
   .emotions .poster-image { object-position: 58% 40%; }
   .wellbeing .poster-image { object-position: 84% center; }
