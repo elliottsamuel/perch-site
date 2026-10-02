@@ -216,18 +216,18 @@
 .evidence-first .evidence-card { animation: quotes-in linear both; animation-timeline: --evidence-intro; animation-range: entry 0% entry 50%; }
 @keyframes intro-dim-in { from { opacity: 0; } to { opacity: .28; } }
 @keyframes quotes-in { from { opacity: .65; } to { opacity: 1; } }
-.platform-scroll { height: 175svh; margin-top: 10svh; }
+.platform-scroll { height: 175svh; margin-top: -90svh; }
 .journey-entrance { margin-top: -10svh; }
 .opening-base { opacity: var(--opening-base-opacity, 0); }
 .opening-green { opacity: var(--green-opacity, 0); will-change: opacity; }
-.platform-frame { opacity: var(--statement-opacity, 1); }
+.platform-frame { opacity: var(--statement-opacity, 1); backface-visibility: hidden; }
 .platform-card { will-change: transform; }
 .platform-link { opacity: var(--callout-opacity, 0); pointer-events: var(--statement-links, none); }
 .journey-scene[data-idx="0"] .scene-stage { opacity: var(--story-opacity, 0); }
 @supports (animation-timeline: scroll()) {
   .evidence-first-frame::before { animation: opening-white-off steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .evidence-second-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 250svh 320svh; }
-  .evidence-third-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 495svh 600svh; }
+  .evidence-third-frame { animation: opening-third-out linear both; animation-timeline: scroll(root block); animation-range: 485svh 590svh; }
   .opening-base { animation: opening-white-on steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 470svh 765svh; }
   .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 733.5svh 765svh; }
@@ -235,6 +235,7 @@
   .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 675svh 765svh; }
 }
 @keyframes opening-white-off { from { opacity: 1; } to { opacity: 0; } }
+@keyframes opening-third-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-white-on { from { opacity: 0; } to { opacity: 1; } }
 @keyframes opening-green { 0%, 8.47% { opacity: 0; } 44.07%, 89.32% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-statement-out { from { opacity: 1; } to { opacity: 0; } }
@@ -288,13 +289,14 @@
 .journey-scene { background: var(--ink); }
 .diagnosis { background: transparent; }
 .difficult-scan { background: transparent; }
+.journey-flow { timeline-scope: --post-story-quote; }
 .journey-scene { view-timeline-name: --scene; view-timeline-axis: block; }
 .snapshot-scene { height: 300svh; min-height: 1800px; background: transparent; z-index: 1; }
 .snapshot-scene + .snapshot-scene { margin-top: -90svh; }
 .poster-scene { height: 150svh; min-height: 850px; z-index: 2; }
 .post-story-quote { height: 330svh; min-height: 1980px; margin-top: -70svh; z-index: 20; view-timeline-name: --post-story-quote; view-timeline-axis: block; }
-.post-story-quote-backdrop { background: var(--ink); opacity: 0; animation: quote-darken linear both; animation-timeline: --post-story-quote; animation-range: entry 0% exit 100%; }
-.post-story-quote-panel { animation: quote-pause-and-recede linear both; animation-timeline: --post-story-quote; animation-range: entry 0% exit 100%; transform-origin: center; }
+.post-story-quote-backdrop { background: var(--ink); opacity: 0; animation: quote-darken linear both; animation-timeline: --post-story-quote; animation-range: entry 0% exit 100%; will-change: opacity; }
+.post-story-quote-panel { animation: quote-pause-and-recede linear both; animation-timeline: --post-story-quote; animation-range: entry 0% exit 100%; transform-origin: center; will-change: opacity, transform, filter; }
 @keyframes quote-darken {
   0%, 42% { opacity: 0; }
   58%, 100% { opacity: 1; }
@@ -311,14 +313,14 @@
 .perch-arrives { height: 175svh; min-height: 1000px; }
 .remission .poster-stage {
   animation: what-if-arrival linear both;
-  animation-timeline: --scene;
+  animation-timeline: --post-story-quote;
   animation-range: entry 0% exit 100%;
 }
 .remission .poster-image { animation: what-if-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .remission .poster-copy { animation: none; }
 @keyframes what-if-arrival {
-  0%, 6% { opacity: 0; transform: translateY(100svh); }
-  30%, 100% { opacity: 1; transform: translateY(0); }
+  0%, 40% { opacity: 0; transform: translateY(100svh); }
+  72%, 100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes what-if-drift {
   0%, 30% { transform: scale(1.05) translateY(2%); }
