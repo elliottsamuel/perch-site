@@ -33,7 +33,7 @@ const ContactNotification = ({ name, email, message }: Props) => (
 
 export const template = {
   component: ContactNotification,
-  subject: (d: Record<string, any>) => `New Perch message from ${d.name || 'a visitor'}`,
+  subject: (d: Record<string, any>) => `New Perch message from ${d['name'] || 'a visitor'}`,
   displayName: 'Contact form notification',
   to: 'elliottlemberger@gmail.com',
   previewData: { name: 'Jane Doe', email: 'jane@example.com', message: 'I would love to learn more about Perch.' },
