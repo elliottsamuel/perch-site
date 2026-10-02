@@ -247,7 +247,6 @@
   view-timeline-axis: block;
 }
 .contact-wash {
-  z-index: 1;
   opacity: 0;
   animation: contact-wash-in linear both;
   animation-timeline: --contact-chapter;
