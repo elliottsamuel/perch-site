@@ -307,7 +307,7 @@
    slides through the viewport. Its recede and darkening run on What if's own
    entry range: they begin the instant What if starts rising and reach full
    darkness exactly as What if settles, in every browser and viewport height. */
-.post-story-quote-backdrop { background: var(--ink); opacity: 0; animation: quote-darken linear both; animation-timeline: --what-if; animation-range: entry 0% entry 100%; will-change: opacity; }
+.post-story-quote-backdrop { background: var(--ink); opacity: 0; animation: quote-in linear both; animation-timeline: --post-story-quote; animation-range: contain 0% contain 45svh; will-change: opacity; }
 .post-story-quote-panel {
   animation: quote-in linear both, quote-recede linear both;
   animation-timeline: --post-story-quote, --what-if;
@@ -325,7 +325,7 @@
 .remission { z-index: 21; height: 182svh; min-height: 1000px; background: transparent; margin-top: -165svh; view-timeline-name: --scene, --what-if; view-timeline-axis: block, block; }
 .remission .poster-stage,
 .perch-arrives .poster-stage { min-height: 0; }
-.perch-arrives { height: 175svh; min-height: 1000px; }
+.perch-arrives { height: 240svh; min-height: 1400px; z-index: 22; }
 .remission .poster-image { animation: what-if-drift linear both; animation-timeline: --scene; animation-range: entry 0% exit 100%; }
 .remission .poster-copy { animation: none; }
 @keyframes what-if-drift {
