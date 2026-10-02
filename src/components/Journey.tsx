@@ -6,9 +6,16 @@ export function Journey() {
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const roadRef = useRef<HTMLDivElement | null>(null);
   const quoteRef = useRef<HTMLElement | null>(null);
+  const flowRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let frame = 0;
+    const safari = /AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|CriOS)/.test(navigator.userAgent);
+    const whatIfStage = sectionRefs.current[6]?.querySelector<HTMLElement>(".poster-stage");
+    if (safari) {
+      flowRef.current?.classList.add("safari-journey");
+      if (whatIfStage) whatIfStage.style.animation = "none";
+    }
     const updateVisibility = () => {
       const first = sectionRefs.current[0];
       const last = sectionRefs.current[5];
@@ -16,19 +23,15 @@ export function Journey() {
       const viewport = window.innerHeight;
       const firstRect = first.getBoundingClientRect();
       const lastRect = last.getBoundingClientRect();
-      const safari = /AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|CriOS)/.test(navigator.userAgent);
       const quote = quoteRef.current;
-      const whatIfStage = sectionRefs.current[6]?.querySelector<HTMLElement>(".poster-stage");
       if (safari && quote && whatIfStage) {
-        whatIfStage.style.animation = "none";
         const quoteRect = quote.getBoundingClientRect();
         const timeline = Math.min(1, Math.max(0, (viewport - quoteRect.top) / (viewport + quoteRect.height)));
-        // WebKit's sticky poster begins below the viewport while the quote is
-        // already receding. Start its travel earlier so the two remain visible
-        // together even when Safari's toolbar changes the visual viewport.
-        const arrival = Math.min(1, Math.max(0, (timeline - 0.45) / 0.19));
-        whatIfStage.style.opacity = "1";
-        whatIfStage.style.transform = `translateY(${Math.round((1 - arrival) * viewport)}px)`;
+        // Safari's sticky stage is still below the viewport at the start of
+        // this interval, so begin its travel before the quote darkens.
+        const arrival = Math.min(1, Math.max(0, (timeline - 0.42) / 0.22));
+        const offset = (1 - arrival) * viewport;
+        whatIfStage.style.transform = `translate3d(0, ${offset}px, 0)`;
       }
       // The story is far below the opening for several screens. Avoid reading
       // every scene or repainting the fixed road while the opening animates.
@@ -111,7 +114,7 @@ export function Journey() {
   });
 
   return (
-      <div className="journey-flow relative z-10" id="journey">
+      <div ref={flowRef} className="journey-flow relative z-10" id="journey">
        <div ref={roadRef} aria-hidden="true" className="journey-road pointer-events-none fixed inset-0 z-0" style={{ backgroundImage: `url(${road})` }} />
        {scenes.slice(0, 6)}
         <section ref={quoteRef} className="post-story-quote relative" aria-label="A reflection on family and illness">

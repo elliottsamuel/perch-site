@@ -140,3 +140,4 @@
 - [x] Let the third research quote scroll upward naturally, and start What if sliding over the still-visible Kalanithi quote in Safari and other browsers.
 - [x] Slide the third quote up as the sage begins, hold the Kalanithi quote longer, slide an opaque What if over it, and break the final headline after “in”.
 - [x] Align Safari's What if entrance with the receding quote and eliminate the third-quote background seam before the Perch statement.
+- [x] Cover Safari's expanded viewport behind the post-story quote, advance What if slightly, and avoid repaint-heavy filtering during its slide.
