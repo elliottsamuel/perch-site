@@ -241,7 +241,7 @@
 @keyframes opening-callout { 0% { opacity: 0; } 5.715% { opacity: 0; } 14.285% { opacity: 1; } 48.57% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-story-in { from { opacity: 0; } to { opacity: 1; } }
 .closing-chapter { min-height: 125svh; }
-.contact-transition-scope { timeline-scope: --contact-chapter; }
+.contact-transition-scope { timeline-scope: --contact-chapter; z-index: 1; }
 .contact-chapter {
   view-timeline-name: --contact-chapter;
   view-timeline-axis: block;
