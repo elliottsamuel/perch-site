@@ -92,6 +92,15 @@ function Index() {
     // scroll timeline. Script only handles discrete switches, the road, and
     // fades for browsers without scroll timelines.
     const cssDriven = typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
+    // WebKit reports scroll-timeline support but composites the fixed sage wash
+    // and moving third quote a frame late. Drive those two surfaces together.
+    const safari = /AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|CriOS)/.test(navigator.userAgent);
+    const openingGreen = openingRef.current?.querySelector<HTMLElement>(".opening-green");
+    const thirdCard = evidenceRef.current?.querySelector<HTMLElement>(".evidence-third-frame .evidence-card");
+    if (safari) {
+      openingGreen?.style.setProperty("animation", "none");
+      thirdCard?.style.setProperty("animation", "none");
+    }
     let storyAbove: boolean | null = null;
     let linksOn: boolean | null = null;
     let lastStory = -1;
@@ -120,9 +129,13 @@ function Index() {
           storyAbove = shouldBeAbove;
           if (journeyRef.current) journeyRef.current.style.zIndex = storyAbove ? "40" : "";
         }
-         if (cssDriven || scrolled > 8) return;
-        const thirdCard = evidenceRef.current?.querySelector<HTMLElement>(".evidence-third-frame .evidence-card");
-        if (thirdCard) thirdCard.style.transform = `translateY(${-100 * clamp((scrolled - 4.95) / 0.95)}svh)`;
+          if (safari && scrolled <= 8) {
+            openingGreen?.style.setProperty("opacity", String(clamp((scrolled - 4.7) / 1.05) * (1 - clamp((scrolled - 7.335) / 0.315))));
+          }
+          if ((!cssDriven || safari) && scrolled <= 8 && thirdCard) {
+            thirdCard.style.transform = `translateY(${-100 * clamp((scrolled - 4.95) / 0.95)}svh)`;
+          }
+          if (cssDriven || scrolled > 8) return;
         const pinned = scrolled >= 1;
          const green = clamp((scrolled - 4.95) / 1.05);
          const callout = clamp((scrolled - 6) / 0.15);
