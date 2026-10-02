@@ -24,12 +24,22 @@ export const submitContact = createServerFn({ method: "POST" })
       .gte("created_at", since);
     if (countError) throw new Error("We couldn't send your message. Please try again.");
     if ((count ?? 0) >= 5) throw new Error("Too many messages right now. Please try again later.");
-    const { error } = await supabaseAdmin.from("contact_submissions").insert({
+    const { data: row, error } = await supabaseAdmin.from("contact_submissions").insert({
       name: data.name,
       email: data.email,
       message: data.message || null,
       origin_hash: originHash,
-    });
-    if (error) throw new Error("We couldn't send your message. Please try again.");
+    }).select("id").single();
+    if (error || !row) throw new Error("We couldn't send your message. Please try again.");
+    try {
+      const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+      await sendTemplateEmail("contact-notification", "elliottlemberger@gmail.com", {
+        templateData: { name: data.name, email: data.email, message: data.message || "" },
+        idempotencyKey: `contact-notification-${row.id}`,
+        replyTo: data.email,
+      });
+    } catch (sendError) {
+      console.error("Contact notification email failed", sendError);
+    }
     return { success: true };
   });
