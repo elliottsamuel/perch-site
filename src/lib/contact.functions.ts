@@ -31,15 +31,18 @@ export const submitContact = createServerFn({ method: "POST" })
       origin_hash: originHash,
     }).select("id").single();
     if (error || !row) throw new Error("We couldn't send your message. Please try again.");
-    try {
-      const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-      await sendTemplateEmail("contact-notification", "elliottlemberger@gmail.com", {
-        templateData: { name: data.name, email: data.email, message: data.message || "" },
-        idempotencyKey: `contact-notification-${row.id}`,
-        replyTo: data.email,
-      });
-    } catch (sendError) {
-      console.error("Contact notification email failed", sendError);
-    }
+    const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+    const recipients = ["elliottlemberger@gmail.com", "christina.cha@gmail.com"];
+    await Promise.all(recipients.map(async (to) => {
+      try {
+        await sendTemplateEmail("contact-notification", to, {
+          templateData: { name: data.name, email: data.email, message: data.message || "" },
+          idempotencyKey: `contact-notification-${row.id}-${to}`,
+          replyTo: data.email,
+        });
+      } catch (sendError) {
+        console.error("Contact notification email failed", to, sendError);
+      }
+    }));
     return { success: true };
   });
