@@ -11,11 +11,7 @@ export function Journey() {
   useEffect(() => {
     let frame = 0;
     const safari = /AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|CriOS)/.test(navigator.userAgent);
-    const whatIfStage = sectionRefs.current[6]?.querySelector<HTMLElement>(".poster-stage");
-    if (safari) {
-      flowRef.current?.classList.add("safari-journey");
-      if (whatIfStage) whatIfStage.style.animation = "none";
-    }
+    if (safari) flowRef.current?.classList.add("safari-journey");
     const updateVisibility = () => {
       const first = sectionRefs.current[0];
       const last = sectionRefs.current[5];
@@ -23,16 +19,6 @@ export function Journey() {
       const viewport = window.innerHeight;
       const firstRect = first.getBoundingClientRect();
       const lastRect = last.getBoundingClientRect();
-      const quote = quoteRef.current;
-      if (safari && quote && whatIfStage) {
-        const quoteRect = quote.getBoundingClientRect();
-        const timeline = Math.min(1, Math.max(0, (viewport - quoteRect.top) / (viewport + quoteRect.height)));
-        // Safari's sticky stage is still below the viewport at the start of
-        // this interval, so begin its travel before the quote darkens.
-        const arrival = Math.min(1, Math.max(0, (timeline - 0.42) / 0.22));
-        const offset = (1 - arrival) * viewport;
-        whatIfStage.style.transform = `translate3d(0, ${offset}px, 0)`;
-      }
       // The story is far below the opening for several screens. Avoid reading
       // every scene or repainting the fixed road while the opening animates.
       if (firstRect.top > viewport || lastRect.bottom < 0) {
