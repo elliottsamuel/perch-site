@@ -104,6 +104,7 @@ function Index() {
         const scrolled = window.scrollY / unit; // in svh units / 100
          // Once the opening has passed, keep its fixed logo out of later handoffs.
          if (introRef.current) introRef.current.style.visibility = scrolled > 2.5 ? "hidden" : "visible";
+         if (openingRef.current) openingRef.current.style.visibility = scrolled > 8 ? "hidden" : "visible";
          const story = clamp((scrolled - 6.75) / 0.9);
         if (story !== lastStory) {
           lastStory = story;
@@ -121,7 +122,7 @@ function Index() {
         }
          if (cssDriven || scrolled > 8) return;
         const pinned = scrolled >= 1;
-         const green = clamp((scrolled - 4.7) / 0.3);
+         const green = clamp((scrolled - 4.95) / 1.05);
          const callout = clamp((scrolled - 6) / 0.15);
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", pinned ? "0" : "1");
@@ -208,7 +209,7 @@ function Index() {
           <div ref={journeyRef} className="journey-entrance relative"><Journey /></div>
 
          <div className="contact-transition-scope relative">
-          <div className="contact-wash pointer-events-none fixed inset-0 z-0 bg-sage" aria-hidden="true" />
+          <div className="contact-wash pointer-events-none absolute inset-0 z-0 bg-sage" aria-hidden="true" />
          {/* Team */}
           <section className="closing-chapter relative z-10">
           <div className="sticky top-0 flex min-h-svh flex-col justify-center px-8 py-6 md:px-24 md:py-24">
