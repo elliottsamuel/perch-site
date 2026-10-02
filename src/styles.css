@@ -227,20 +227,21 @@
 @supports (animation-timeline: scroll()) {
   .evidence-first-frame::before { animation: opening-white-off steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
   .evidence-second-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 250svh 320svh; }
-  .evidence-third-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 500svh 570svh; }
+  .evidence-third-frame::before { animation: opening-white-off linear both; animation-timeline: scroll(root block); animation-range: 470svh 500svh; }
   .opening-base { animation: opening-white-on steps(1, end) both; animation-timeline: scroll(root block); animation-range: 0svh 100svh; }
-  .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 500svh 765svh; }
+  .opening-green { animation: opening-green linear both; animation-timeline: scroll(root block); animation-range: 470svh 765svh; }
   .platform-frame { animation: opening-statement-out linear both; animation-timeline: scroll(root block); animation-range: 733.5svh 765svh; }
   .platform-link { animation: opening-callout linear both; animation-timeline: scroll(root block); animation-range: 590svh 765svh; }
   .journey-scene[data-idx="0"] .scene-stage { animation: opening-story-in linear both; animation-timeline: scroll(root block); animation-range: 675svh 765svh; }
 }
 @keyframes opening-white-off { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-white-on { from { opacity: 0; } to { opacity: 1; } }
-@keyframes opening-green { 0% { opacity: 0; } 26.415% { opacity: 1; } 88.113% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes opening-green { 0% { opacity: 0; } 10.17% { opacity: 1; } 89.32% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-statement-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes opening-callout { 0% { opacity: 0; } 5.715% { opacity: 0; } 14.285% { opacity: 1; } 48.57% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes opening-story-in { from { opacity: 0; } to { opacity: 1; } }
- .closing-chapter { min-height: 125svh; }
+.closing-chapter { min-height: 125svh; }
+.contact-transition-scope { timeline-scope: --contact-chapter; }
 .contact-chapter {
   view-timeline-name: --contact-chapter;
   view-timeline-axis: block;

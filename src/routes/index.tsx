@@ -121,7 +121,7 @@ function Index() {
         }
          if (cssDriven || scrolled > 8) return;
         const pinned = scrolled >= 1;
-         const green = clamp((scrolled - 5) / 0.7);
+         const green = clamp((scrolled - 4.7) / 0.3);
          const callout = clamp((scrolled - 6) / 0.15);
         const statementFade = 1 - clamp((story - 0.65) / 0.35);
         evidenceRef.current?.style.setProperty("--evidence-bg-opacity", pinned ? "0" : "1");
@@ -207,9 +207,11 @@ function Index() {
 
           <div ref={journeyRef} className="journey-entrance relative"><Journey /></div>
 
-        {/* Team */}
-          <section className="closing-chapter relative z-10 bg-background">
-          <div className="sticky top-0 flex min-h-svh flex-col justify-center bg-background px-8 py-6 md:px-24 md:py-24">
+         <div className="contact-transition-scope relative bg-background">
+          <div className="contact-wash pointer-events-none fixed inset-0 z-0 bg-sage" aria-hidden="true" />
+         {/* Team */}
+          <section className="closing-chapter relative z-10">
+          <div className="sticky top-0 flex min-h-svh flex-col justify-center px-8 py-6 md:px-24 md:py-24">
           <p className="label-eyebrow">Who’s building Perch</p>
           <div className="mt-6 grid max-w-5xl gap-9 md:mt-14 md:grid-cols-2 md:gap-16">
             {team.map((p) => (
@@ -231,7 +233,6 @@ function Index() {
 
          {/* Final invitation */}
          <section id="contact" className="contact-chapter closing-chapter relative z-20">
-           <div className="contact-wash pointer-events-none fixed inset-0 bg-sage" aria-hidden="true" />
             <div className="contact-frame sticky top-0 flex h-svh flex-col items-center px-6 pb-6 pt-6 text-center md:pb-8 md:pt-8">
                <div className="flex w-full flex-1 flex-col items-center justify-between gap-8 pt-[clamp(2rem,6svh,4.75rem)] pb-[clamp(1rem,4svh,3rem)]">
              <div className="flex flex-col items-center">
@@ -251,6 +252,7 @@ function Index() {
               <p className="shrink-0 text-xs text-linen/55">© {new Date().getFullYear()} Perch</p>
            </div>
          </section>
+         </div>
       </main>
       <ContactDialog open={contactOpen} onOpenChange={setContactOpen} />
     </div>
