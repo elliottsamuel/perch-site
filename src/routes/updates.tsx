@@ -262,7 +262,7 @@ function Content() {
           </ol>
         </Section>
 
-        <Section eyebrow="About Perch">
+        <Section id="about" eyebrow="About Perch">
           <div className="space-y-4 leading-relaxed">
             <p>Perch is a wellbeing platform for parents and caregivers of children receiving treatment for cancer and other serious diagnoses. It is delivered through a mobile app and a 24/7 phone line, providing tools, content and emotional support for the long middle of complex medical care.</p>
             <p>The evidence is clear: when parents struggle emotionally, their children’s quality of life declines. Perch was built to give caregivers a place to land.</p>
@@ -270,7 +270,7 @@ function Content() {
           <a href={MAIN_SITE_URL} className="mt-6 inline-block border-b border-sage pb-0.5 text-sage">Learn more about Perch →</a>
         </Section>
 
-        <Section eyebrow="The pilot plan" title="Who does what">
+        <Section id="plan" eyebrow="The pilot plan" title="Who does what">
           <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl bg-background p-6">
               <h3 className="font-serif text-xl">What Perch provides</h3>
@@ -294,7 +294,7 @@ function Content() {
           <p className="mt-3 leading-relaxed">Families enrolled in the Perch pilot receive access to the full platform for the duration of the pilot, at no cost. This includes structured content designed for the emotional experience of caregiving, connection with other families in similar circumstances, and 24/7 phone support. Their participation involves completing a brief wellbeing assessment at the start and close of the pilot. All data is anonymized and reported in aggregate only.</p>
         </Section>
 
-        <Section eyebrow="Timeline" title="The path to launch">
+        <Section id="timeline" eyebrow="Timeline" title="The path to launch">
           <ol className="relative ml-2 border-l border-ink/15">
             {TIMELINE.map((s) => (
               <li key={s.when} className={`relative pb-10 pl-7 last:pb-0 ${s.key ? "-ml-px" : ""}`}>
@@ -317,18 +317,18 @@ function Content() {
           </ol>
         </Section>
 
-        <Section eyebrow="What keeps us on track">
+        <Section id="next-step" eyebrow="What keeps us on track">
           <div className="rounded-2xl bg-sage p-7 text-linen md:p-9">
             <p className="font-serif text-2xl leading-snug md:text-3xl">A brief call this week to confirm logistics and identify the right Child Life contact to coordinate family introductions. Everything else is on us.</p>
             <a href={callHref} target={SCHEDULING_LINK ? "_blank" : undefined} rel="noreferrer" className="mt-7 inline-flex min-h-12 items-center rounded-full bg-linen px-7 text-ink transition-opacity hover:opacity-90">Schedule a call</a>
           </div>
         </Section>
 
-        <Section eyebrow="One thing to confirm together">
+        <Section id="confirm" eyebrow="One thing to confirm together">
           <p className="rounded-2xl border border-ink/10 p-6 text-[0.95rem] leading-relaxed text-muted-foreground"><span className="text-ink">Wellbeing assessments:</span> we’d like to confirm with you whether the brief pre and post assessments need any review at UCLA (such as IRB), or whether they can proceed as program evaluation. We’re happy to adapt them to whatever works best.</p>
         </Section>
 
-        <Section eyebrow="Share Perch" title="Spread the word">
+        <Section id="share" eyebrow="Share Perch" title="Spread the word">
           <p className="leading-relaxed">Feel free to share Perch with anyone at the hospital who might be interested. Here’s everything you need.</p>
           <div className="mt-8 space-y-8">
             <div className="rounded-2xl bg-background p-6">
@@ -358,7 +358,7 @@ function Content() {
           </div>
         </Section>
 
-        <Section eyebrow="The team">
+        <Section id="team" eyebrow="The team">
           <div className="space-y-10">
             {[
               { name: "Christina Lemberger", photo: PHOTOS.christina, bio: "National Board Certified Health & Wellness Coach and former Vice President at a publicly held international investment company. Founded Perch after her mother’s diagnosis with early-onset dementia." },
