@@ -149,13 +149,47 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
   );
 }
 
-function Section({ eyebrow, title, children }: { eyebrow: string; title?: string; children: ReactNode }) {
+function scrollToId(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function Section({ eyebrow, title, id, children }: { eyebrow: string; title?: string; id?: string; children: ReactNode }) {
   return (
-    <section className="updates-fade border-t border-ink/10 py-14 md:py-20">
+    <section id={id} className="updates-fade scroll-mt-20 border-t border-ink/10 py-14 md:py-20">
       <p className="text-xs uppercase tracking-[0.2em] text-sage">{eyebrow}</p>
       {title && <h2 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{title}</h2>}
       <div className="mt-6">{children}</div>
     </section>
+  );
+}
+
+const MENU = [
+  { id: "latest", label: "Latest update" },
+  { id: "about", label: "About Perch" },
+  { id: "plan", label: "Pilot plan" },
+  { id: "timeline", label: "Timeline" },
+  { id: "next-step", label: "Next step" },
+  { id: "confirm", label: "Assessments" },
+  { id: "share", label: "Share Perch" },
+  { id: "team", label: "The team" },
+];
+
+function MenuNav() {
+  return (
+    <nav aria-label="Page sections" className="sticky top-0 z-30 -mx-6 border-b border-ink/10 bg-linen/95 px-6 py-3 backdrop-blur-sm">
+      <div className="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+        {MENU.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => scrollToId(m.id)}
+            className="whitespace-nowrap rounded-full border border-ink/20 bg-background px-4 py-2 text-sm transition-colors hover:bg-ink/5"
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+    </nav>
   );
 }
 
@@ -174,7 +208,49 @@ function Content() {
           <p className="mt-3 font-serif text-xl text-muted-foreground">Giving caregivers a place to land</p>
         </header>
 
-        <Section eyebrow="Latest update">
+        <section className="updates-fade rounded-3xl bg-ink p-7 text-linen md:p-9">
+          <p className="text-xs uppercase tracking-[0.2em] text-gold">The short version</p>
+          <p className="mt-4 font-serif text-2xl leading-snug md:text-3xl">
+            Perch is launching a free pilot for up to 20 families through the Chase Child Life Program at UCLA Mattel — and our team is on-site October 13–15.
+          </p>
+          <ul className="mt-6 space-y-4 text-[0.95rem] leading-relaxed">
+            <li className="flex gap-3">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+              <span><span className="text-gold">What's happening:</span> enrolled families receive the Perch app, 24/7 phone support and connection with other families, at no cost. Perch doesn't access medical records or clinical data.</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+              <span><span className="text-gold">What we ask of you:</span> a brief call this week to confirm logistics and a Child Life point of contact. Everything else is on us.</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+              <span><span className="text-gold">On this page:</span> the full update, pilot plan, timeline, materials to share with colleagues, and the team.</span>
+            </li>
+          </ul>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={callHref}
+              target={SCHEDULING_LINK ? "_blank" : undefined}
+              rel="noreferrer"
+              className="inline-flex min-h-12 items-center rounded-full bg-linen px-6 text-ink transition-opacity hover:opacity-90"
+            >
+              Schedule a call
+            </a>
+            <button
+              type="button"
+              onClick={() => scrollToId("latest")}
+              className="inline-flex min-h-12 items-center rounded-full border border-linen/40 px-6 transition-colors hover:bg-linen/10"
+            >
+              Read the full update
+            </button>
+          </div>
+        </section>
+
+        <div className="mt-10">
+          <MenuNav />
+        </div>
+
+        <Section id="latest" eyebrow="Latest update">
           <ol className="space-y-10">
             {UPDATES.map((u) => (
               <li key={u.date + u.title} className="border-l-2 border-gold pl-5">
