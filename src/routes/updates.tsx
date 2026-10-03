@@ -176,7 +176,7 @@ const MENU = [
 
 function MenuNav() {
   return (
-    <nav aria-label="Page sections" className="sticky top-0 z-30 -mx-6 border-b border-ink/10 bg-linen/95 px-6 py-3 backdrop-blur-sm">
+    <nav aria-label="Page sections" className="sticky top-0 z-30 -mx-6 mt-10 border-b border-ink/10 bg-linen/95 px-6 py-3 backdrop-blur-sm">
       <div className="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
         {MENU.map((m) => (
           <button
@@ -246,9 +246,7 @@ function Content() {
           </div>
         </section>
 
-        <div className="mt-10">
-          <MenuNav />
-        </div>
+        <MenuNav />
 
         <Section id="latest" eyebrow="Latest update">
           <ol className="space-y-10">
