@@ -22,4 +22,5 @@
 - Keep the timeline removed; upright centered snapshots rise and fade vertically on original timing.
 - Save contact messages through a validated, rate-limited server function to a private Cloud table; this prevents anonymous access to visitor details while ensuring submissions persist.
 
-- Keep the private updates page as one accordion-based briefing with shared assignment badges, a permanently expanded team section, and asset-pointer audio; this keeps responsibilities and supporting materials self-contained.
+- Keep the private updates page as one accordion-based briefing with shared To do blocks, a permanently expanded team section, and asset-pointer audio; this keeps responsibilities and supporting materials self-contained.
+- Keep the updates password in server-only secrets and deliver briefing content only through an encrypted-session-gated server function; this prevents locked visitors from receiving private copy or the password.
