@@ -148,4 +148,4 @@
 
 - [x] Unify the private update into concise expandable sections with a prominent Kelli action and owner-labelled timeline.
 - [x] Add colored assignment badges, assess meditation impact with playable sample, revise colleague-sharing drafts with brunch details, open evidence separately, and keep bios visible; verify the briefing.
-- [ ] Standardize To do blocks, soften the call request, revise meditation and sharing text, update the password safely, and verify access and presentation.
+- [x] Standardize To do blocks, soften the call request, revise meditation and sharing text, update the password safely, and verify access and presentation.
