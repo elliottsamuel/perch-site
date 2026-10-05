@@ -147,3 +147,4 @@
 - [x] Reduce the final invitation body text without forced breaks, and darken the static quote beneath the sliding What if frame without scaling or blacking out.
 
 - [x] Unify the private update into concise expandable sections with a prominent Kelli action and owner-labelled timeline.
+- [ ] Add colored assignment badges, assess meditation impact with playable sample, revise colleague-sharing drafts with brunch details, open evidence separately, and keep bios visible; verify the briefing.
