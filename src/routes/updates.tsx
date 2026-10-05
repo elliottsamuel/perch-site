@@ -164,8 +164,9 @@ function Section({ eyebrow, title, id, children }: { eyebrow: string; title?: st
 }
 
 const MENU = [
-  { id: "latest", label: "Latest update" },
-  { id: "about", label: "About Perch" },
+  { id: "latest", label: "What's happening" },
+  { id: "why", label: "What we believe" },
+  { id: "pilot", label: "The pilot" },
   { id: "plan", label: "Pilot plan" },
   { id: "timeline", label: "Timeline" },
   { id: "next-step", label: "Next step" },
@@ -213,20 +214,26 @@ function Content() {
           <p className="mt-4 font-serif text-2xl leading-snug md:text-3xl">
             Perch is launching a free pilot for up to 20 families through the Chase Child Life Program at UCLA Mattel — and our team is on-site October 13–15.
           </p>
-          <ul className="mt-6 space-y-4 text-[0.95rem] leading-relaxed">
-            <li className="flex gap-3">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-              <span><span className="text-gold">What's happening:</span> enrolled families receive the Perch app, 24/7 phone support and connection with other families, at no cost. Perch doesn't access medical records or clinical data.</span>
+          <p className="mt-4 text-[0.95rem] leading-relaxed text-linen/75">
+            Three things are worth knowing. Skim them here, then dive into whichever you'd like more detail on.
+          </p>
+          <ol className="mt-6">
+            <li className="pt-0">
+              <p className="font-serif text-lg leading-snug"><span className="mr-2 text-gold">1.</span>What's happening right now</p>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-linen/75">A free pilot for up to 20 families through Child Life, with our team on-site October 13–15. Our one ask of you: a brief call this week.</p>
+              <button type="button" onClick={() => scrollToId("latest")} className="mt-2 text-sm text-gold underline-offset-4 hover:underline">Dive in →</button>
             </li>
-            <li className="flex gap-3">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-              <span><span className="text-gold">What we ask of you:</span> a brief call this week to confirm logistics and a Child Life point of contact. Everything else is on us.</span>
+            <li className="border-t border-linen/15 pt-6 mt-6">
+              <p className="font-serif text-lg leading-snug"><span className="mr-2 text-gold">2.</span>What we believe</p>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-linen/75">Our core hypothesis: better supporting caregivers emotionally through a loved one's treatment can improve clinical outcomes — and the data backs it up.</p>
+              <button type="button" onClick={() => scrollToId("why")} className="mt-2 text-sm text-gold underline-offset-4 hover:underline">Dive in →</button>
             </li>
-            <li className="flex gap-3">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-              <span><span className="text-gold">On this page:</span> the full update, pilot plan, timeline, materials to share with colleagues, and the team.</span>
+            <li className="border-t border-linen/15 pt-6 mt-6">
+              <p className="font-serif text-lg leading-snug"><span className="mr-2 text-gold">3.</span>What this pilot is</p>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-linen/75">Meeting families to understand their needs, and exploring the effect of easy access to a guided meditation library created specifically for caregivers.</p>
+              <button type="button" onClick={() => scrollToId("pilot")} className="mt-2 text-sm text-gold underline-offset-4 hover:underline">Dive in →</button>
             </li>
-          </ul>
+          </ol>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href={callHref}
@@ -260,12 +267,28 @@ function Content() {
           </ol>
         </Section>
 
-        <Section id="about" eyebrow="About Perch">
+        <Section id="why" eyebrow="What we believe" title="Why we're doing this">
           <div className="space-y-4 leading-relaxed">
-            <p>Perch is a wellbeing platform for parents and caregivers of children receiving treatment for cancer and other serious diagnoses. It is delivered through a mobile app and a 24/7 phone line, providing tools, content and emotional support for the long middle of complex medical care.</p>
-            <p>The evidence is clear: when parents struggle emotionally, their children’s quality of life declines. Perch was built to give caregivers a place to land.</p>
+            <p className="font-serif text-2xl leading-snug md:text-[1.65rem]">Our core hypothesis: when caregivers of a loved one going through medical treatment are better supported in the emotional parts of their journey, clinical outcomes can improve.</p>
+            <p>This is a belief, but it isn't a guess — it's grounded in data. The research is clear that when parents struggle emotionally, their children's quality of life suffers. Our website walks through that evidence in full; it's the clearest picture of what we're thinking and why we built Perch.</p>
+            <p>Perch is the answer we're testing: a wellbeing platform for parents and caregivers of children receiving treatment for cancer and other serious diagnoses — a mobile app and a 24/7 phone line offering tools, content and emotional support for the long middle of complex medical care.</p>
           </div>
-          <a href={MAIN_SITE_URL} className="mt-6 inline-block border-b border-sage pb-0.5 text-sage">Learn more about Perch →</a>
+          <a href={MAIN_SITE_URL} className="mt-6 inline-block border-b border-sage pb-0.5 text-sage">See the evidence on our website →</a>
+        </Section>
+
+        <Section id="pilot" eyebrow="The pilot" title="What this pilot is">
+          <p className="leading-relaxed">The pilot has two purposes — one about listening, one about learning:</p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <div className="rounded-2xl bg-background p-6">
+              <h3 className="font-serif text-xl">Meet families, understand their needs</h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed">We want to sit with families and hear what the emotional side of caregiving actually looks like for them — and learn what would genuinely help. Before anything else, this pilot is about listening.</p>
+            </div>
+            <div className="rounded-2xl bg-background p-6">
+              <h3 className="font-serif text-xl">Explore access to meditations built for caregivers</h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed">At the heart of the app is a library of guided meditations created by Christina Lemberger, a National Board Certified Health & Wellness Coach, specifically to support caregivers of loved ones in treatment. We want to learn what happens when families simply have easy access to it.</p>
+            </div>
+          </div>
+          <p className="mt-6 text-[0.95rem] leading-relaxed text-muted-foreground">Who's behind it: Christina and Elliott Lemberger — meet the whole team at the bottom of this page. Participation is voluntary and at no cost to families, and Perch does not access medical records or clinical data.</p>
         </Section>
 
         <Section id="plan" eyebrow="The pilot plan" title="Who does what">
