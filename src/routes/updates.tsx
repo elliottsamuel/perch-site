@@ -156,7 +156,7 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
 
 function AssignmentBadges({ assignments }: { assignments: string }) {
   return <div className="mt-3 flex flex-wrap gap-2">{assignments.split(" · ").flatMap((assignment) => {
-    const [names, task] = assignment.split(": ");
+    const [names = "", task] = assignment.split(": ");
     return names.split(" + ").map((name) => {
       const label = name === "Perch" ? "Perch team" : name === "Child Life" ? "UCLA Child Life" : name;
       const color = label === "Kelli" ? "bg-assignee-kelli" : label === "Perch team" ? "bg-assignee-perch" : "bg-assignee-child-life";
