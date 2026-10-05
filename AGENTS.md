@@ -21,3 +21,5 @@
 - Keep each opening evidence statement in its own vertically centered sticky frame; let the third frame scroll upward naturally while its white backing fades into sage, without fading out the quote text itself.
 - Keep the timeline removed; upright centered snapshots rise and fade vertically on original timing.
 - Save contact messages through a validated, rate-limited server function to a private Cloud table; this prevents anonymous access to visitor details while ensuring submissions persist.
+
+- Keep the private updates page as one accordion-based briefing with owner-labelled actions; this prevents duplicated summaries and keeps coordination details self-contained.
