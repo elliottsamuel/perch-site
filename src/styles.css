@@ -18,6 +18,9 @@
   --color-opening-sage: var(--opening-sage);
   --color-sage-panel: var(--sage-panel);
   --color-contact-sage: var(--contact-sage);
+  --color-assignee-kelli: var(--assignee-kelli);
+  --color-assignee-perch: var(--assignee-perch);
+  --color-assignee-child-life: var(--assignee-child-life);
 }
 
 /*
@@ -84,6 +87,9 @@
   --opening-sage: oklch(0.69 0.035 155.6);
   --sage-panel: oklch(0.43 0.045 155.6);
   --contact-sage: oklch(0.455 0.038 155.6);
+  --assignee-kelli: oklch(0.88 0.095 80);
+  --assignee-perch: oklch(0.87 0.065 210);
+  --assignee-child-life: oklch(0.88 0.06 340);
   --sage-soft: oklch(0.93 0.017 155.6);
   --gold: oklch(0.742 0.076 85.5);
   --linen: oklch(0.959 0.012 85.5);
