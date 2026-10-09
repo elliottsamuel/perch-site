@@ -13,7 +13,7 @@ async function gateSession() {
     password,
     name: "perch-updates-gate",
     maxAge: 60 * 60 * 24 * 7,
-    cookie: { httpOnly: true, secure: true, sameSite: "lax", path: "/" },
+    cookie: { httpOnly: true, secure: true, sameSite: "none", partitioned: true, path: "/" },
   });
 }
 
