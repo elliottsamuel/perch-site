@@ -105,7 +105,7 @@ function ProposalPage({ data: d, onLock }: { data: Proposal; onLock: () => Promi
       </header>
       {lockError && <p role="alert" className="pt-3 text-sm">Unable to lock the page. Please try again.</p>}
       <div className="grid items-start md:grid-cols-[180px_minmax(0,1fr)] md:gap-10 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-16">
-        <aside className="sticky top-0 z-20 -mx-5 border-b border-ink/15 bg-linen px-3 py-2 sm:-mx-8 md:top-8 md:mx-0 md:border-0 md:bg-transparent md:px-0 md:pt-12">
+        <aside className="sticky top-0 z-20 -mx-5 min-w-0 border-b border-ink/15 bg-linen px-3 py-2 sm:-mx-8 md:top-8 md:mx-0 md:border-0 md:bg-transparent md:px-0 md:pt-12">
           <p className="mb-4 hidden text-xs text-muted-foreground md:block">{d.navigationLabel}</p>
           <nav aria-label={d.navigationLabel} className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
             {d.sections.map((s, i) => <Button key={s.id} variant="ghost" aria-current={active === s.id ? "location" : undefined} onClick={() => goTo(s.id)} className={`h-auto min-h-11 shrink-0 justify-start rounded-sm px-3 py-3 text-xs md:text-sm ${active === s.id ? "bg-sage-soft text-sage-deep" : "text-muted-foreground hover:bg-sage-soft hover:text-ink"}`}><span className="hidden w-5 text-xs md:inline">{String(i + 1).padStart(2, "0")}</span>{s.label}</Button>)}
