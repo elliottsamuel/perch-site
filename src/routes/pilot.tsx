@@ -1,8 +1,9 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight, Check, LockKeyhole, LoaderCircle, Eye, EyeOff } from "lucide-react";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
+import { ArrowDown, ArrowUpRight, Check, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getPilot, lockBriefing, unlockUpdates } from "@/lib/updates.functions";
+import { BriefingPasswordGate } from "@/components/BriefingPasswordGate";
+import { getPilot, lockBriefing } from "@/lib/updates.functions";
 import logo from "@/assets/perch-logo.png.asset.json";
 
 export const Route = createFileRoute("/pilot")({
@@ -24,41 +25,7 @@ type Proposal = NonNullable<Awaited<ReturnType<typeof getPilot>>>;
 function PilotPage() {
   const data = Route.useLoaderData();
   const router = useRouter();
-  return data ? <ProposalPage data={data} onLock={async () => { await lockBriefing(); await router.invalidate(); }} /> : <PasswordGate onUnlock={() => router.invalidate()} />;
-}
-
-function PasswordGate({ onUnlock }: { onUnlock: () => Promise<void> }) {
-  const [password, setPassword] = useState("");
-  const [visible, setVisible] = useState(false);
-  const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    setPending(true);
-    setError("");
-    try {
-      const result = await unlockUpdates({ data: { password } });
-      if (result.ok) await onUnlock();
-      else setError("That password didn’t match. Please try again.");
-    } catch { setError("We couldn’t open the page. Please try again."); }
-    finally { setPending(false); }
-  }
-  return <main className="flex min-h-svh items-center justify-center bg-linen px-6 text-ink">
-    <form className="w-full max-w-sm py-16" onSubmit={submit}>
-      <img src={logo.url} alt="Perch" className="h-16 w-auto" />
-      <p className="mt-10 text-xs text-sage-deep">PRIVATE PROPOSAL</p>
-      <h1 className="mt-3 font-serif text-4xl">A place to land.</h1>
-      <p className="mt-4 leading-relaxed text-muted-foreground">Enter the password to view the pilot proposal.</p>
-      <label htmlFor="pilot-password" className="mt-8 block text-sm">Password</label>
-      <div className="relative mt-2">
-        <input id="pilot-password" type={visible ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={password} onChange={e => { setPassword(e.target.value); setError(""); }} aria-describedby={error ? "pilot-gate-error" : undefined} aria-invalid={Boolean(error)} className="h-12 w-full rounded-sm border border-ink/20 bg-card pl-4 pr-14 text-base outline-none focus:border-sage-deep focus:ring-1 focus:ring-sage-deep" />
-        <Button type="button" variant="ghost" size="icon" aria-label={visible ? "Hide password" : "Show password"} title={visible ? "Hide password" : "Show password"} aria-controls="pilot-password" aria-pressed={visible} onClick={() => setVisible(v => !v)} className="absolute right-1 top-1 h-10 w-10 text-sage-deep hover:bg-sage-soft">{visible ? <EyeOff /> : <Eye />}</Button>
-      </div>
-      {error && <p id="pilot-gate-error" role="alert" className="mt-3 text-sm text-muted-foreground">{error}</p>}
-      <Button type="submit" disabled={pending} className="mt-5 h-12 w-full bg-ink text-linen hover:bg-sage-deep">{pending ? <LoaderCircle aria-label="Opening" className="animate-spin motion-reduce:animate-none" /> : <>Open proposal <ArrowUpRight /></>}</Button>
-      <div className="mt-8 flex items-center gap-2 text-xs text-muted-foreground"><LockKeyhole className="h-3 w-3" aria-hidden="true" /> Perch · Private</div>
-    </form>
-  </main>;
+  return data ? <ProposalPage data={data} onLock={async () => { await lockBriefing(); await router.invalidate(); }} /> : <BriefingPasswordGate onUnlock={() => router.invalidate()} />;
 }
 
 function Owner({ name, children }: { name: string; children?: ReactNode }) {
@@ -122,7 +89,7 @@ function ProposalPage({ data: d, onLock }: { data: Proposal; onLock: () => Promi
             <h1 className="mt-4 max-w-2xl font-serif text-4xl leading-tight lg:text-5xl">{d.title}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{d.intro}</p>
             <div className="mt-7 border-l-2 border-gold pl-4"><p className="text-xs text-muted-foreground">{d.preparedLabel}</p><p className="mt-1 font-medium">{d.preparedFor}</p><p className="mt-1 text-sm text-muted-foreground">{d.preparedRole}</p></div>
-            <dl className="mt-9 grid grid-cols-1 gap-5 border-y border-ink/15 py-6 sm:grid-cols-3 sm:gap-3">{d.facts.map(f => <div key={f.value}><dd className="font-serif text-2xl text-sage-deep">{f.value}</dd><dt className="mt-1 text-xs text-muted-foreground">{f.label}</dt></div>)}</dl>
+            <dl className="mt-9 grid grid-cols-1 gap-5 border-y border-ink/15 py-6 sm:grid-cols-3 sm:gap-3">{d.facts.map(f => <div key={f.value}><dd className="font-serif text-2xl text-sage-deep">{f.value}</dd><dt className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted-foreground">{f.label}{f.value === "No cost" && <Button asChild variant="link" className="h-auto whitespace-normal p-0 text-left text-xs text-sage-deep underline underline-offset-4"><Link to="/sponsorship">sponsorship opportunities</Link></Button>}</dt></div>)}</dl>
             <Button variant="ghost" onClick={() => goTo("about")} className="mt-5 -ml-3 text-sage-deep hover:bg-sage-soft">{d.sections[0]?.label}<ArrowDown /></Button>
           </div>
           <Chapter id="about" label={sectionLabel(0)} title={d.about.title}>
