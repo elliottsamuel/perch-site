@@ -3,8 +3,6 @@ import { useSession } from "@tanstack/react-start/server";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { getBriefingContent } from "./updates-content.server";
-import { getPilotContent } from "./pilot-content.server";
-import { getSponsorshipContent } from "./sponsorship-content.server";
 import { setResponseHeader } from "@tanstack/react-start/server";
 
 async function gateSession() {
