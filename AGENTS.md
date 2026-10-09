@@ -24,3 +24,4 @@
 
 - Keep the private updates page as one accordion-based briefing with shared To do blocks, a permanently expanded team section, and asset-pointer audio; this keeps responsibilities and supporting materials self-contained.
 - Keep the updates password in server-only secrets and deliver briefing content only through an encrypted-session-gated server function; this prevents locked visitors from receiving private copy or the password.
+- Deliver the pilot proposal from its own server-only content module through the existing encrypted briefing gate; render a navigable document with visible essentials so private content stays protected without hiding important information.

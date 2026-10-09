@@ -149,3 +149,5 @@
 - [x] Unify the private update into concise expandable sections with a prominent Kelli action and owner-labelled timeline.
 - [x] Add colored assignment badges, assess meditation impact with playable sample, revise colleague-sharing drafts with brunch details, open evidence separately, and keep bios visible; verify the briefing.
 - [x] Standardize To do blocks, soften the call request, revise meditation and sharing text, update the password safely, and verify access and presentation.
+- [ ] Add the uploaded proposal at /pilot with private access, clear section navigation, complete content, and on-brand presentation.
+- [ ] Verify locked access, password entry, persistent access, navigation, and narrow-screen layout.
