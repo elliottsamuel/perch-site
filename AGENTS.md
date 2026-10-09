@@ -26,3 +26,4 @@
 - Keep the updates password in server-only secrets and deliver briefing content only through an encrypted-session-gated server function; this prevents locked visitors from receiving private copy or the password.
 - Deliver the pilot proposal from its own server-only content module through the existing encrypted briefing gate; render a navigable document with visible essentials so private content stays protected without hiding important information.
 - Keep the shared briefing session cookie HttpOnly, Secure, SameSite=None, and Partitioned so encrypted access persists inside the cross-site preview without sharing cookies between embedding sites.
+- Deliver sponsorship content from its own server-only module through the shared briefing gate, and reuse the pilot password form; this keeps donor details private and access consistent between documents.
