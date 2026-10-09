@@ -4,6 +4,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { getBriefingContent } from "./updates-content.server";
 import { getPilotContent } from "./pilot-content.server";
+import { getSponsorshipContent } from "./sponsorship-content.server";
 import { setResponseHeader } from "@tanstack/react-start/server";
 
 async function gateSession() {
@@ -43,6 +44,13 @@ export const getPilot = createServerFn({ method: "GET" }).handler(async () => {
   const session = await gateSession();
   if (!session.data.unlocked) return null;
   return getPilotContent();
+});
+
+export const getSponsorship = createServerFn({ method: "GET" }).handler(async () => {
+  setResponseHeader("Cache-Control", "private, no-store");
+  const session = await gateSession();
+  if (!session.data.unlocked) return null;
+  return getSponsorshipContent();
 });
 
 export const lockBriefing = createServerFn({ method: "POST" }).handler(async () => {

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PilotRouteImport } from './routes/pilot'
+import { Route as SponsorshipRouteImport } from './routes/sponsorship'
 import { Route as UpdatesRouteImport } from './routes/updates'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const PilotRoute = PilotRouteImport.update({
   id: '/pilot',
   path: '/pilot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorshipRoute = SponsorshipRouteImport.update({
+  id: '/sponsorship',
+  path: '/sponsorship',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UpdatesRoute = UpdatesRouteImport.update({
@@ -39,12 +45,14 @@ const LovableEmailTransactionalPreviewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pilot': typeof PilotRoute
+  '/sponsorship': typeof SponsorshipRoute
   '/updates': typeof UpdatesRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pilot': typeof PilotRoute
+  '/sponsorship': typeof SponsorshipRoute
   '/updates': typeof UpdatesRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -52,19 +60,30 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/pilot': typeof PilotRoute
+  '/sponsorship': typeof SponsorshipRoute
   '/updates': typeof UpdatesRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/pilot' | '/updates' | '/lovable/email/transactional/preview'
+    | '/'
+    | '/pilot'
+    | '/sponsorship'
+    | '/updates'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pilot' | '/updates' | '/lovable/email/transactional/preview'
+  to:
+    | '/'
+    | '/pilot'
+    | '/sponsorship'
+    | '/updates'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
     | '/pilot'
+    | '/sponsorship'
     | '/updates'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -72,6 +91,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PilotRoute: typeof PilotRoute
+  SponsorshipRoute: typeof SponsorshipRoute
   UpdatesRoute: typeof UpdatesRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -90,6 +110,13 @@ declare module '@tanstack/react-router' {
       path: '/pilot'
       fullPath: '/pilot'
       preLoaderRoute: typeof PilotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsorship': {
+      id: '/sponsorship'
+      path: '/sponsorship'
+      fullPath: '/sponsorship'
+      preLoaderRoute: typeof SponsorshipRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/updates': {
@@ -112,6 +139,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PilotRoute: PilotRoute,
+  SponsorshipRoute: SponsorshipRoute,
   UpdatesRoute: UpdatesRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
