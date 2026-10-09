@@ -151,5 +151,5 @@
 - [x] Standardize To do blocks, soften the call request, revise meditation and sharing text, update the password safely, and verify access and presentation.
 - [x] Add the uploaded proposal at /pilot with private access, clear section navigation, complete content, and on-brand presentation.
 - [x] Verify locked access, password entry, persistent access, navigation, and narrow-screen layout.
-- [ ] Add the protected sponsorship document from the PDF, link beside the no-cost family label, and provide a back button to the pilot.
-- [ ] Verify sponsorship content, protected access, and return navigation.
+- [x] Add the protected sponsorship document from the PDF, link beside the no-cost family label, and provide a back button to the pilot.
+- [x] Verify sponsorship content, protected access, and return navigation.
