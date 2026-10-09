@@ -1,6 +1,6 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight, Check, LockKeyhole, LoaderCircle } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, LockKeyhole, LoaderCircle, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getPilot, lockBriefing, unlockUpdates } from "@/lib/updates.functions";
 import logo from "@/assets/perch-logo.png.asset.json";
@@ -29,6 +29,7 @@ function PilotPage() {
 
 function PasswordGate({ onUnlock }: { onUnlock: () => Promise<void> }) {
   const [password, setPassword] = useState("");
+  const [visible, setVisible] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   async function submit(event: FormEvent) {
@@ -49,7 +50,10 @@ function PasswordGate({ onUnlock }: { onUnlock: () => Promise<void> }) {
       <h1 className="mt-3 font-serif text-4xl">A place to land.</h1>
       <p className="mt-4 leading-relaxed text-muted-foreground">Enter the password to view the pilot proposal.</p>
       <label htmlFor="pilot-password" className="mt-8 block text-sm">Password</label>
-      <input id="pilot-password" type="password" autoComplete="current-password" required value={password} onChange={e => { setPassword(e.target.value); setError(""); }} aria-describedby={error ? "pilot-gate-error" : undefined} aria-invalid={Boolean(error)} className="mt-2 h-12 w-full rounded-sm border border-ink/20 bg-card px-4 text-base outline-none focus:border-sage-deep focus:ring-1 focus:ring-sage-deep" />
+      <div className="relative mt-2">
+        <input id="pilot-password" type={visible ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={password} onChange={e => { setPassword(e.target.value); setError(""); }} aria-describedby={error ? "pilot-gate-error" : undefined} aria-invalid={Boolean(error)} className="h-12 w-full rounded-sm border border-ink/20 bg-card pl-4 pr-14 text-base outline-none focus:border-sage-deep focus:ring-1 focus:ring-sage-deep" />
+        <Button type="button" variant="ghost" size="icon" aria-label={visible ? "Hide password" : "Show password"} title={visible ? "Hide password" : "Show password"} aria-controls="pilot-password" aria-pressed={visible} onClick={() => setVisible(v => !v)} className="absolute right-1 top-1 h-10 w-10 text-sage-deep hover:bg-sage-soft">{visible ? <EyeOff /> : <Eye />}</Button>
+      </div>
       {error && <p id="pilot-gate-error" role="alert" className="mt-3 text-sm text-muted-foreground">{error}</p>}
       <Button type="submit" disabled={pending} className="mt-5 h-12 w-full bg-ink text-linen hover:bg-sage-deep">{pending ? <LoaderCircle aria-label="Opening" className="animate-spin motion-reduce:animate-none" /> : <>Open proposal <ArrowUpRight /></>}</Button>
       <div className="mt-8 flex items-center gap-2 text-xs text-muted-foreground"><LockKeyhole className="h-3 w-3" aria-hidden="true" /> Perch · Private</div>
