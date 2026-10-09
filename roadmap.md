@@ -149,7 +149,4 @@
 - [x] Unify the private update into concise expandable sections with a prominent Kelli action and owner-labelled timeline.
 - [x] Add colored assignment badges, assess meditation impact with playable sample, revise colleague-sharing drafts with brunch details, open evidence separately, and keep bios visible; verify the briefing.
 - [x] Standardize To do blocks, soften the call request, revise meditation and sharing text, update the password safely, and verify access and presentation.
-- [x] Add the uploaded proposal at /pilot with private access, clear section navigation, complete content, and on-brand presentation.
-- [x] Verify locked access, password entry, persistent access, navigation, and narrow-screen layout.
-- [x] Add the protected sponsorship document from the PDF, link beside the no-cost family label, and provide a back button to the pilot.
-- [x] Verify sponsorship content, protected access, and return navigation.
+- [x] Remove the /pilot proposal and /sponsorship pages per Elliott — not going to be used.
