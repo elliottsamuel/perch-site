@@ -18,18 +18,19 @@ export const slides = [
 ] as const;
 
 export const pilotFamilyLimit = 20;
+export function getSlide(index: number) { return slides[index] ?? slides[0]; }
 export type DeckPosition = { slide: number; step: number };
 export function normalizePosition(slide: number, step: number): DeckPosition {
   const index = Math.max(0, Math.min(slides.length - 1, Number.isFinite(slide) ? Math.trunc(slide) : 0));
-  return { slide: index, step: Math.max(0, Math.min(slides[index].steps, Number.isFinite(step) ? Math.trunc(step) : 0)) };
+  return { slide: index, step: Math.max(0, Math.min(getSlide(index).steps, Number.isFinite(step) ? Math.trunc(step) : 0)) };
 }
 export function advancePosition(position: DeckPosition, direction: 1 | -1): DeckPosition {
   const current = normalizePosition(position.slide, position.step);
   if (direction === 1) {
-    if (current.step < slides[current.slide].steps) return { ...current, step: current.step + 1 };
+    if (current.step < getSlide(current.slide).steps) return { ...current, step: current.step + 1 };
     return normalizePosition(current.slide + 1, 0);
   }
   if (current.step > 0) return { ...current, step: current.step - 1 };
   const previous = Math.max(0, current.slide - 1);
-  return normalizePosition(previous, slides[previous].steps);
+  return normalizePosition(previous, getSlide(previous).steps);
 }

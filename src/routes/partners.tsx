@@ -4,11 +4,11 @@ import { ArrowLeft, ArrowRight, Check, Copy, Grid2X2, Maximize, Minimize, PanelB
 import { Button } from "@/components/ui/button";
 import { PartnerSlide } from "@/components/partners/PartnerSlides";
 import { ScaledSlide } from "@/components/partners/ScaledSlide";
-import { advancePosition, normalizePosition, slides } from "@/components/partners/deck-data";
+import { advancePosition, getSlide, normalizePosition, slides } from "@/components/partners/deck-data";
 import logo from "@/assets/perch-logo.png.asset.json";
 
 export const Route = createFileRoute("/partners")({
-  validateSearch: (search: Record<string, unknown>) => ({ slide: Math.max(1, Math.min(11, Number(search.slide) || 1)), step: Number(search.step) || 0, print: search.print === true || search.print === "true", presenter: search.presenter === true || search.presenter === "true" }),
+  validateSearch: (search: Record<string, unknown>) => ({ slide: Math.max(1, Math.min(11, Number(search['slide']) || 1)), step: Number(search['step']) || 0, print: search['print'] === true || search['print'] === "true", presenter: search['presenter'] === true || search['presenter'] === "true" }),
   head: () => ({ meta: [
     { title: "Perch — A presentation for partners" },
     { name: "description", content: "Meet Perch: our founders, the research behind caregiver well-being and post-traumatic growth, and our pediatric illness pilot." },
@@ -33,7 +33,7 @@ function Partners() {
   const touch = useRef<{ x: number; y: number } | null>(null);
   const channel = useRef<BroadcastChannel | null>(null);
   const timerStart = useRef(0);
-  const current = slides[position.slide];
+  const current = getSlide(position.slide);
   const go = useCallback((slide: number, step = 0) => {
     const next = normalizePosition(slide, step);
     void navigate({ search: { ...search, slide: next.slide + 1, step: next.step }, replace: true });
@@ -79,7 +79,8 @@ function Partners() {
   }, []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLButtonElement) return;
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+      if (event.key === " " && event.target instanceof HTMLButtonElement) return;
       if (["ArrowRight", "ArrowDown", " "].includes(event.key)) { event.preventDefault(); advance(1); }
       if (["ArrowLeft", "ArrowUp"].includes(event.key)) { event.preventDefault(); advance(-1); }
       if (event.key.toLowerCase() === "g") setGrid(value => !value);
@@ -112,7 +113,7 @@ function Partners() {
       <div className="partner-canvas" onTouchStart={event => { const point = event.touches[0]; if (point) touch.current = { x: point.clientX, y: point.clientY }; }} onTouchEnd={event => { const point = event.changedTouches[0]; const start = touch.current; touch.current = null; if (point && start && Math.abs(point.clientX - start.x) > 50 && Math.abs(point.clientX - start.x) > Math.abs(point.clientY - start.y)) advance(point.clientX < start.x ? 1 : -1); }}>
         <ScaledSlide label={`Slide ${position.slide + 1}: ${current.title}`}><PartnerSlide index={position.slide} step={position.step} growth={growth} onGrowth={setGrowth} /></ScaledSlide>
       </div>
-      {search.presenter && <aside className="partner-presenter-side"><div className="partner-presenter-time">{Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}</div><p className="text-sm text-muted-foreground">Next</p><div className="partner-next-preview"><ScaledSlide label="Next slide"><PartnerSlide index={Math.min(10, position.slide + 1)} step={slides[Math.min(10, position.slide + 1)].steps} /></ScaledSlide></div><p className="text-sm leading-relaxed whitespace-pre-line">{customNotes[position.slide] ?? current.notes}</p></aside>}
+      {search.presenter && <aside className="partner-presenter-side"><div className="partner-presenter-time">{Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}</div><p className="text-sm text-muted-foreground">Next</p><div className="partner-next-preview"><ScaledSlide label="Next slide"><PartnerSlide index={Math.min(10, position.slide + 1)} step={getSlide(Math.min(10, position.slide + 1)).steps} /></ScaledSlide></div><p className="text-sm leading-relaxed whitespace-pre-line">{customNotes[position.slide] ?? current.notes}</p></aside>}
     </div>}
     {(notes || search.presenter) && !grid && <section className="partner-notes"><label htmlFor="partner-notes">Presenter notes</label><textarea id="partner-notes" value={customNotes[position.slide] ?? current.notes} onChange={event => { const updated = { ...customNotes, [position.slide]: event.target.value }; setCustomNotes(updated); try { localStorage.setItem("perch-partner-notes", JSON.stringify(updated)); } catch { /* Storage may be unavailable. */ } }} /></section>}
     <footer className="partner-navigation">
