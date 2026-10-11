@@ -9,6 +9,7 @@ import christina from "@/assets/christina.jpg.asset.json";
 import elliott from "@/assets/elliott.jpg.asset.json";
 import road from "@/assets/journey-river-sparse.jpg";
 import { ArrowDown } from "lucide-react";
+import { founderBios } from "@/components/partners/deck-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,12 +43,12 @@ const team = [
   {
     name: "Christina Cha Lemberger",
     photo: christina.url,
-    bio: "Christina co-founded Perch after her mother was diagnosed with early-onset dementia. She is a National Board Certified Health & Wellness Coach and former corporate communications executive.",
+    bio: founderBios.christina,
   },
   {
     name: "Elliott Lemberger",
     photo: elliott.url,
-    bio: "Former head of design at Tesla. Stanford d.school lecturer. Named inventor on 100+ patents. Dedicated to helping more people heal.",
+    bio: founderBios.elliott,
   },
 ];
 
