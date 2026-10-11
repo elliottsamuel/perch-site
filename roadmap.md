@@ -154,3 +154,5 @@
 - [x] Update homepage founder bios and verify presentation navigation, sharing, print, and screen layouts.
 - [x] Refine partner slide copy, hierarchy, spacing, and website typography; remove cover and closing birds.
 - [x] Reformat slides for tablet and phone; keep navigation visible before fullscreen and verify all slides and immediate evidence content.
+- [ ] Simplify partner navigation to screen taps and desktop fullscreen with subtle tap feedback.
+- [ ] Redesign slides as quiet image-led chapters, add circular theme illustrations and automatic plant/line animation, reuse homepage scenes, and verify screens and interactions.
