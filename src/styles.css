@@ -275,6 +275,7 @@
 .partner-reveal { opacity: 0; transform: translateY(16px); transition: opacity 650ms ease, transform 650ms ease; pointer-events: none; }
 .partner-reveal.is-revealed { opacity: 1; transform: none; pointer-events: auto; }
 .partner-definition { max-width: 1450px; margin-top: 56px; font-size: 64px !important; line-height: 1.2; }
+.partner-slide-4 .slide-title { font-size: 44px; color: var(--sage-deep); }
 .partner-testimony { display: grid; grid-template-columns: 220px 1fr; gap: 56px; margin-top: 72px; align-items: center; }
 .shivani-portrait { width: 220px; height: 220px; }
 .partner-testimony blockquote { max-width: 1110px; }
@@ -369,6 +370,7 @@
   .partner-adaptive .life-portrait { width: 140px; height: 140px; margin-bottom: 20px; }
   .partner-adaptive .partner-lives h2 { font-size: 26px; margin-bottom: 18px; }
   .partner-adaptive .partner-definition { font-size: 36px !important; margin-top: 36px; }
+  .partner-adaptive .partner-slide-4 .slide-title { font-size: 28px; }
   .partner-adaptive .partner-testimony { grid-template-columns: 120px minmax(0,1fr); gap: 28px; margin-top: 44px; }
   .partner-adaptive .shivani-portrait { width: 120px; height: 120px; }
   .partner-adaptive .partner-testimony blockquote { font-size: 20px; }
@@ -422,6 +424,7 @@
   .partner-adaptive .partner-lives h2 { font-size: 25px; margin: 0; text-align: left; }
   .partner-adaptive .partner-life-copy { grid-column: 1 / -1; }
   .partner-adaptive .partner-definition { font-size: 30px !important; margin-top: 28px; }
+  .partner-adaptive .partner-slide-4 .slide-title { font-size: 24px; }
   .partner-adaptive .partner-testimony { grid-template-columns: 68px minmax(0,1fr); gap: 18px; align-items: start; }
   .partner-adaptive .shivani-portrait { width: 68px; height: 68px; }
   .partner-adaptive .partner-testimony blockquote { font-size: 18px; }
