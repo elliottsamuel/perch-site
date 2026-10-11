@@ -25,5 +25,5 @@
 - Keep the private updates page as one accordion-based briefing with shared To do blocks, a permanently expanded team section, and asset-pointer audio; this keeps responsibilities and supporting materials self-contained.
 - Keep the updates password in server-only secrets and deliver briefing content only through an encrypted-session-gated server function; this prevents locked visitors from receiving private copy or the password.
 - Keep the shared briefing session cookie HttpOnly, Secure, SameSite=None, and Partitioned so encrypted access persists inside the cross-site preview without sharing cookies between embedding sites.
-- Keep the public partner deck in a central slide registry with a single 1920×1080 ScaledSlide and global slide tokens; URL slide/step coordinates preserve shared links and reveal state across viewing contexts.
+- Keep the public partner deck in a central slide registry with a single ScaledSlide and global slide tokens: the 1920×1080 master serves wide presentation, thumbnails, and print, while its adaptive mode reflows the same slide content on narrower screens; URL slide/step coordinates preserve shared links and reveal state across viewing contexts.
 - Share founder biography copy between the homepage and partner deck so edits stay synchronized.

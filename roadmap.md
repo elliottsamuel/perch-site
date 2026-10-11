@@ -152,3 +152,5 @@
 - [x] Remove the /pilot proposal and /sponsorship pages per Elliott — not going to be used.
 - [x] Build the public /partners cover and ten-slide presentation with supplied portraits and interactive reveals.
 - [x] Update homepage founder bios and verify presentation navigation, sharing, print, and screen layouts.
+- [x] Refine partner slide copy, hierarchy, spacing, and website typography; remove cover and closing birds.
+- [x] Reformat slides for tablet and phone; keep navigation visible before fullscreen and verify all slides and immediate evidence content.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export function ScaledSlide({ children, label }: { children: ReactNode; label: string }) {
+export function ScaledSlide({ children, label, adaptive = false }: { children: ReactNode; label: string; adaptive?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   useEffect(() => {
@@ -12,7 +12,7 @@ export function ScaledSlide({ children, label }: { children: ReactNode; label: s
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  return <div ref={ref} className="partner-scaled-container" aria-label={label}>
+  return <div ref={ref} className={`partner-scaled-container ${adaptive ? "partner-adaptive" : ""}`} aria-label={label}>
     <div className="partner-slide-wrapper" style={{ transform: `scale(${scale})` }}>{children}</div>
   </div>;
 }
