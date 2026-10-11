@@ -150,5 +150,5 @@
 - [x] Add colored assignment badges, assess meditation impact with playable sample, revise colleague-sharing drafts with brunch details, open evidence separately, and keep bios visible; verify the briefing.
 - [x] Standardize To do blocks, soften the call request, revise meditation and sharing text, update the password safely, and verify access and presentation.
 - [x] Remove the /pilot proposal and /sponsorship pages per Elliott — not going to be used.
-- [ ] Build the public /partners cover and ten-slide presentation with supplied portraits and interactive reveals.
-- [ ] Update homepage founder bios and verify presentation navigation, sharing, print, and screen layouts.
+- [x] Build the public /partners cover and ten-slide presentation with supplied portraits and interactive reveals.
+- [x] Update homepage founder bios and verify presentation navigation, sharing, print, and screen layouts.
