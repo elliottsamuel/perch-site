@@ -230,7 +230,7 @@
 .partner-toolbar-label { font-size: 12px; color: var(--muted-foreground); }
 .partner-toolbar-actions { display: flex; gap: 8px; margin-left: auto; align-items: center; }
 .partner-workspace { flex: 1; min-height: 0; padding: 28px 36px; display: flex; background: var(--muted); }
-.partner-canvas { min-width: 0; flex: 1; min-height: 0; position: relative; touch-action: pan-y; }
+.partner-canvas { min-width: 0; flex: 1; min-height: 0; position: relative; touch-action: pan-y; container-type: size; }
 .partner-scaled-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .partner-slide-wrapper { position: absolute; width: 1920px; height: 1080px; top: 50%; left: 50%; margin-top: -540px; margin-left: -960px; transform-origin: center; }
 .partner-slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--slide-paper); color: var(--slide-ink); box-shadow: var(--slide-shadow); letter-spacing: 0; transition: background 650ms; }
@@ -348,7 +348,7 @@
   .partner-adaptive .partner-slide {
     --slide-title-lg: 48px; --slide-title: 42px; --slide-subtitle: 28px;
     --slide-body-lg: 22px; --slide-body: 19px; --slide-caption: 15px; --slide-chrome: 12px;
-    width: 100%; height: auto; min-height: 100%; padding: 30px 44px 24px;
+    width: 100%; height: auto; min-height: 100cqh; padding: 30px 44px 24px;
     display: flex; flex-direction: column; box-shadow: none;
   }
   .partner-adaptive .partner-slide-header { position: static; gap: 16px; margin-bottom: 42px; }
