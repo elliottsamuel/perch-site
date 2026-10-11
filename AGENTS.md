@@ -27,3 +27,6 @@
 - Keep the shared briefing session cookie HttpOnly, Secure, SameSite=None, and Partitioned so encrypted access persists inside the cross-site preview without sharing cookies between embedding sites.
 - Keep the public partner deck in a central slide registry with a single ScaledSlide and global slide tokens: the 1920×1080 master serves wide presentation, thumbnails, and print, while its adaptive mode reflows the same slide content on narrower screens; URL slide/step coordinates preserve shared links and reveal state across viewing contexts.
 - Share founder biography copy between the homepage and partner deck so edits stay synchronized.
+- Keep partner theme artwork and homepage-scene references in a dedicated theme registry, rendered by one circular gallery; this preserves consistent desktop rows, tablet grids, and mobile reading flow.
+- Navigate the public deck through pointer-validated left/right taps with noninteractive feedback, skipping links and buttons and rejecting scroll gestures; this keeps the reading surface free of control chrome.
+- Animate the hypothesis copy and SVG plant on slide mount with reduced-motion alternatives, not URL reveal steps; this allows an uninterrupted automatic build.
