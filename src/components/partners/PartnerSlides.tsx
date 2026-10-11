@@ -22,7 +22,7 @@ const findings = [
   { number: "UCLA", text: "At UCLA, HIV-positive men who found meaning after losing a loved one showed slower immune decline and lower AIDS-related mortality." },
 ];
 
-function ThemeGallery({ items, numbered = false }: { items: { title: string; image?: string; text?: string }[]; numbered?: boolean }) {
+function ThemeGallery({ items, numbered = false }: { items: { title: string; image?: string | undefined; text?: string }[]; numbered?: boolean }) {
   return <div className={`partner-theme-gallery ${items.length === 5 ? "five-themes" : "three-themes"}`}>{items.map((item,i) => <figure key={item.title}><div className="partner-theme-image">{item.image && <img src={item.image} alt="" loading="lazy" width={480} height={480} />}{numbered && <span className="partner-theme-number">{String(i+1).padStart(2,"0")}</span>}</div><figcaption><h2 className="slide-subtitle">{item.title}</h2>{item.text && <p className="slide-body">{item.text}</p>}</figcaption></figure>)}</div>;
 }
 export function SlideLayout({ index, children, tone = "paper", source }: { index: number; children: ReactNode; tone?: string; source?: string }) {
