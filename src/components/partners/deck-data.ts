@@ -10,7 +10,7 @@ export const slides = [
   { title: "Post-traumatic growth", chapter: "The human experience", steps: 0, notes: "Positive psychological change that comes from struggling with a major life crisis.\n\nShivani Bhojak, mother of a son treated for leukemia at UCLA Mattel Children’s Hospital." },
   { title: "Growth and health: signs point to a link", chapter: "The evidence", steps: 0, notes: "Meta-analysis of 38 studies (2010); Affleck et al., 287 patients (1987); Bower, Kemeny, Taylor & Fahey, UCLA (1998)" },
   { title: "An environment that fosters growth", chapter: "The evidence", steps: 0, notes: "Researchers have consistently found the same attributes in people who experience post-traumatic growth. No single one appears to be required. People draw on different combinations." },
-  { title: "What if growth can be cultivated?", chapter: "Our hypothesis", steps: 3, notes: "If we help caregivers cultivate these qualities, are they more likely to grow? And if caregivers grow, do the people they care for do better? This is the core hypothesis behind Perch." },
+  { title: "What if growth can be cultivated?", chapter: "Our hypothesis", steps: 0, notes: "If we help caregivers cultivate these qualities, are they more likely to grow? And if caregivers grow, do the people they care for do better? This is the core hypothesis behind Perch." },
   { title: "How a parent is doing shapes how their child is doing", chapter: "The caregiver", steps: 0, notes: "Bakula ... Mullins, Journal of Pediatric Psychology (2019); Zhou et al., JAMA Pediatrics (2024); AARP & National Alliance for Caregiving, Caregiving in the U.S. (2025)" },
   { title: "Perch: an intervention for caregivers", chapter: "The program", steps: 0, notes: "Built on Christina’s work and informed by the latest research in pediatric psychology, caregiver well-being and post-traumatic growth." },
   { title: "A place to land", chapter: "The program", steps: 0, notes: "Perch is built with deep empathy, and years of lived experience with families navigating pediatric illness." },
@@ -33,4 +33,8 @@ export function advancePosition(position: DeckPosition, direction: 1 | -1): Deck
   if (current.step > 0) return { ...current, step: current.step - 1 };
   const previous = Math.max(0, current.slide - 1);
   return normalizePosition(previous, getSlide(previous).steps);
+}
+export function tapDirection(x: number, width: number, movement: number, scrollDelta: number): 1 | -1 | null {
+  if (width <= 0 || movement > 10 || scrollDelta > 5) return null;
+  return x < width / 2 ? -1 : 1;
 }
