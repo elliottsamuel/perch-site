@@ -37,12 +37,12 @@ function SectionLabel({ children }: { children: string }) {
 function Choice({ name, label, options }: { name: string; label: string; options: string[] }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-medium">{label} <span className="text-sage-deep" aria-hidden>*</span></legend>
+      <legend className="mb-2 text-sm font-medium text-paper">{label} <span className="text-paper/70" aria-hidden>*</span></legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o, i) => (
           <label key={o} className="cursor-pointer">
             <input type="radio" name={name} value={o} required={i === 0} className="peer sr-only" />
-            <span className="inline-block rounded-full border border-sage-deep/40 px-5 py-2.5 text-sm transition-colors peer-checked:border-sage-deep peer-checked:bg-sage-deep peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-sage">{o}</span>
+            <span className="inline-block rounded-full border border-paper/60 bg-paper/10 px-5 py-2.5 text-sm text-paper transition-colors peer-checked:border-paper peer-checked:bg-paper peer-checked:text-sage-solid peer-focus-visible:ring-2 peer-focus-visible:ring-paper/70">{o}</span>
           </label>
         ))}
       </div>
@@ -83,16 +83,18 @@ function FamiliesPage() {
   return (
     <div className="min-h-dvh bg-paper text-body">
       <div className="h-1 bg-sage" />
-      <main className="mx-auto max-w-[560px] px-6 pb-20 text-[1.0625rem]">
-        <header className="border-b border-hairline py-8 text-center">
-          <Link to="/" aria-label="Perch home">
-            <img src={logo.url} alt="Perch" className="mx-auto block h-auto w-[min(44vw,190px)]" />
-          </Link>
-          <p className="mx-auto mt-2.5 max-w-[11rem] font-serif text-[0.8125rem] italic leading-snug text-sage-deep/65">Giving caregivers a place to land</p>
+      <main className="mx-auto max-w-[560px] px-6 pb-12 text-[1.0625rem]">
+        <header className="border-b border-hairline py-7">
+          <div className="flex items-center justify-center gap-3">
+            <Link to="/" aria-label="Perch home">
+              <img src={logo.url} alt="Perch" className="block h-auto w-[min(34vw,150px)]" />
+            </Link>
+            <p className="max-w-[8.5rem] font-serif text-[0.75rem] italic leading-snug text-sage-deep/65">Giving caregivers a place to land</p>
+          </div>
         </header>
 
         <section className="pt-10">
-          <h1 className="font-serif text-[clamp(1.5rem,6.5vw,2.25rem)] font-normal leading-tight text-sage-text md:text-[2.5rem]">You’re carrying a lot right now.</h1>
+          <h1 className="font-serif text-[clamp(1.5rem,6.5vw,2.25rem)] font-normal leading-tight text-ink md:text-[2.5rem]">You’re carrying a lot right now.</h1>
           <p className="mt-6 text-lg leading-[1.75]">
             When a child is diagnosed with a serious illness, the focus rightfully turns to treatment and care. But caring for a child through serious illness takes an enormous toll on the whole family. Your emotional wellbeing matters, too, and it is not a luxury. Research shows that nearly one in four caregivers of children with serious illness experience clinically significant distress.<sup className="text-[0.6em]">1</sup> Studies also show that when caregivers receive support, children do better.
           </p>
@@ -119,26 +121,26 @@ function FamiliesPage() {
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">No preparation needed. No commitment beyond the conversation. It is free and completely voluntary.</p>
         </section>
 
-        <section className="mt-10 rounded-2xl border-l-4 border-l-sage bg-linen px-6 py-7">
+        <section className="mt-10 border-l-4 border-l-sage bg-linen px-6 py-7">
           <SectionLabel>Help us build it</SectionLabel>
           <p className="mt-5 leading-relaxed">Perch is being built with caregivers, not just for them. Your experience, in your own words, is what shapes it. You do not need to have any answers. We just want to hear what your life is actually like. Everything you share is private and confidential and will never be used without your consent.</p>
         </section>
 
-        <section className="mt-12" aria-labelledby="talk-heading">
-          <h2 id="talk-heading" className="font-serif text-3xl font-normal leading-tight text-sage-text">Would you be willing to talk with us?</h2>
-          <p className="mt-3 leading-relaxed text-body">Reach out and we’ll follow up within a few days to find a time that works for you.</p>
+        <section className="mt-12 bg-sage-solid px-6 py-8" aria-labelledby="talk-heading">
+          <h2 id="talk-heading" className="font-serif text-3xl font-normal leading-tight text-paper">Would you be willing to talk with us?</h2>
+          <p className="mt-3 leading-relaxed text-paper/90">Reach out and we’ll follow up within a few days to find a time that works for you.</p>
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
             <div>
-              <label htmlFor="fam-name" className="mb-2 block text-sm font-medium">Name</label>
-              <Input id="fam-name" name="name" autoComplete="name" required maxLength={120} className="h-12 rounded-none border-sage-deep/40 bg-transparent px-4 text-base" />
+              <label htmlFor="fam-name" className="mb-2 block text-sm font-medium text-paper">Name</label>
+              <Input id="fam-name" name="name" autoComplete="name" required maxLength={120} className="h-12 rounded-none border-paper/60 bg-paper/10 px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
             </div>
             <div>
-              <label htmlFor="fam-email" className="mb-2 block text-sm font-medium">Email</label>
-              <Input id="fam-email" name="email" type="email" autoComplete="email" required maxLength={254} className="h-12 rounded-none border-sage-deep/40 bg-transparent px-4 text-base" />
+              <label htmlFor="fam-email" className="mb-2 block text-sm font-medium text-paper">Email</label>
+              <Input id="fam-email" name="email" type="email" autoComplete="email" required maxLength={254} className="h-12 rounded-none border-paper/60 bg-paper/10 px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
             </div>
             <div>
-              <label htmlFor="fam-phone" className="mb-2 block text-sm font-medium">Phone <span className="font-normal text-muted-foreground">(optional)</span></label>
-              <Input id="fam-phone" name="phone" onChange={(e) => setHasPhone(e.target.value.trim().length > 0)} type="tel" autoComplete="tel" maxLength={40} className="h-12 rounded-none border-sage-deep/40 bg-transparent px-4 text-base" />
+              <label htmlFor="fam-phone" className="mb-2 block text-sm font-medium text-paper">Phone <span className="font-normal text-paper/70">(optional)</span></label>
+              <Input id="fam-phone" name="phone" onChange={(e) => setHasPhone(e.target.value.trim().length > 0)} type="tel" autoComplete="tel" maxLength={40} className="h-12 rounded-none border-paper/60 bg-paper/10 px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
             </div>
             {hasPhone && (
               <>
@@ -146,15 +148,15 @@ function FamiliesPage() {
                 <Choice name="preferredTime" label="Preferred time of contact" options={["Morning", "Afternoon", "Evening"]} />
               </>
             )}
-            {error && <p role="alert" className="text-sm text-sage-deep">{error}</p>}
-            <Button type="submit" disabled={sending} className="h-13 w-full rounded-full bg-sage-deep py-4 font-serif text-lg text-paper hover:bg-sage-panel">
+            {error && <p role="alert" className="text-sm text-paper">{error}</p>}
+            <Button type="submit" disabled={sending} className="h-13 w-full rounded-full bg-paper py-4 font-serif text-lg text-sage-solid hover:bg-linen">
               {sending ? "Sending…" : "Send to the Perch team"}
             </Button>
           </form>
         </section>
 
-        <footer className="mt-8 border-t border-hairline pt-8 text-xs text-muted-foreground">
-          <p className="text-center"><span className="block font-serif text-2xl italic text-sage-deep">Giving caregivers a place to land.</span><a href="https://my-perch.com" className="mt-2 inline-block text-sm text-sage-deep underline-offset-4 hover:underline">my-perch.com</a></p>
+        <footer className="mt-6 border-t border-hairline pt-5 text-xs text-muted-foreground">
+          <p className="text-center"><span className="block font-serif text-2xl italic text-sage-deep">Giving caregivers a place to land.</span><a href="https://my-perch.com" className="mt-2 inline-block text-sm text-sage-deep underline decoration-sage-deep/30 underline-offset-4 hover:decoration-sage-deep/60">www.my-perch.com</a></p>
         </footer>
       </main>
 
