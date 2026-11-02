@@ -86,9 +86,9 @@ function FamiliesPage() {
       <main className="mx-auto max-w-[560px] px-6 pb-20 text-[1.0625rem]">
         <header className="border-b border-hairline py-8 text-center">
           <Link to="/" aria-label="Perch home">
-            <img src={logo.url} alt="Perch" className="mx-auto block h-auto w-[min(55vw,240px)]" />
+            <img src={logo.url} alt="Perch" className="mx-auto block h-auto w-[min(44vw,190px)]" />
           </Link>
-          <p className="mx-auto mt-3 max-w-[13.5rem] font-serif text-[0.975rem] italic leading-snug text-sage-deep/65">Giving caregivers a place to land</p>
+          <p className="mx-auto mt-2.5 max-w-[11rem] font-serif text-[0.8125rem] italic leading-snug text-sage-deep/65">Giving caregivers a place to land</p>
         </header>
 
         <section className="pt-10">
