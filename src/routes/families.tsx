@@ -86,9 +86,9 @@ function FamiliesPage() {
       <main className="mx-auto max-w-[560px] px-6 pb-20 text-[1.0625rem]">
         <header className="border-b border-sage-deep/20 py-8 text-center">
           <Link to="/" aria-label="Perch home">
-            <img src={logo.url} alt="Perch" className="mx-auto block h-auto w-[min(46vw,200px)]" />
+            <img src={logo.url} alt="Perch" className="mx-auto block h-auto w-[min(55vw,240px)]" />
           </Link>
-          <p className="mt-3 font-serif text-sm italic leading-snug text-muted-foreground">Giving caregivers a place to land</p>
+          <p className="mx-auto mt-3 max-w-[13.5rem] font-serif text-[0.975rem] italic leading-snug text-muted-foreground">Giving caregivers a place to land</p>
         </header>
 
         <section className="pt-10">
@@ -99,8 +99,8 @@ function FamiliesPage() {
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground"><sup>1</sup> Kazak et al., <em>Journal of Clinical Oncology</em>, 2005.</p>
         </section>
 
-        <section className="mt-14 rounded-2xl bg-sage px-6 py-7 text-linen">
-          <h2 className="font-serif text-2xl font-normal text-linen">We want to hear from you.</h2>
+        <section className="mt-10 rounded-2xl bg-sage px-6 py-7 text-linen">
+          <h2 className="font-serif text-[1.75rem] font-normal leading-snug text-linen">We want to hear from you.</h2>
           <p className="mt-4 text-lg leading-relaxed">Perch is a wellness resource being built for caregivers. Before we build anything, we want to understand what life is actually like for families like yours. Your experience is the foundation of what we create.</p>
         </section>
 
