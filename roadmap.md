@@ -156,3 +156,6 @@
 - [x] Reformat slides for tablet and phone; keep navigation visible before fullscreen and verify all slides and immediate evidence content.
 - [x] Simplify partner navigation to screen taps and desktop fullscreen with subtle tap feedback.
 - [x] Redesign slides as quiet image-led chapters, add circular theme illustrations and automatic plant/line animation, reuse homepage scenes, and verify screens and interactions.
+- [x] Build /families caregiver outreach page with the supplied copy, a name/email/optional-phone form, phone-only contact preferences, private submissions, and notifications to both addresses.
+- [x] Refine /families typography, boxes, bullets, header logo, footer tagline, and contact heading; verify on phone and desktop.
+- [x] Recolor /families to match the reference site: white background, soft gray body copy, neutral hairlines, white text on the sage box.
