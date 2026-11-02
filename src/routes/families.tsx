@@ -92,7 +92,7 @@ function FamiliesPage() {
         </header>
 
         <section className="pt-10">
-          <h1 className="font-serif text-4xl font-normal leading-tight text-ink md:text-[2.5rem]">You’re carrying a lot right now.</h1>
+          <h1 className="font-serif text-[clamp(1.5rem,6.5vw,2.25rem)] font-normal leading-tight text-ink md:text-[2.5rem]">You’re carrying a lot right now.</h1>
           <p className="mt-6 text-lg leading-[1.75]">
             When a child is diagnosed with a serious illness, the focus rightfully turns to treatment and care. But caring for a child through serious illness takes an enormous toll on the whole family. Your emotional wellbeing matters, too, and it is not a luxury. Research shows that nearly one in four caregivers of children with serious illness experience clinically significant distress.<sup className="text-[0.6em]">1</sup> Studies also show that when caregivers receive support, children do better.
           </p>
@@ -100,7 +100,7 @@ function FamiliesPage() {
         </section>
 
         <section className="mt-10 rounded-2xl bg-sage px-6 py-7 text-paper">
-          <h2 className="font-serif text-[1.75rem] font-normal leading-snug text-paper">We want to hear from you.</h2>
+          <h2 className="font-serif text-[1.625rem] font-normal leading-snug text-paper">We want to hear from you.</h2>
           <p className="mt-4 text-lg leading-relaxed">Perch is a wellness resource being built for caregivers. Before we build anything, we want to understand what life is actually like for families like yours. Your experience is the foundation of what we create.</p>
         </section>
 
