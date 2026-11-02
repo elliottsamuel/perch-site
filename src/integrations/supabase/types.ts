@@ -44,6 +44,33 @@ export type Database = {
         }
         Relationships: []
       }
+      family_interest: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+          origin_hash: string | null
+          phone: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          origin_hash?: string | null
+          phone?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          origin_hash?: string | null
+          phone?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
