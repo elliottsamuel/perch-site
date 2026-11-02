@@ -1,0 +1,1 @@
+ALTER TABLE public.family_interest ADD COLUMN preferred_method text, ADD COLUMN preferred_time text;

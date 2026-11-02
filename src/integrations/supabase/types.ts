@@ -52,6 +52,8 @@ export type Database = {
           name: string
           origin_hash: string | null
           phone: string | null
+          preferred_method: string | null
+          preferred_time: string | null
         }
         Insert: {
           created_at?: string
@@ -60,6 +62,8 @@ export type Database = {
           name: string
           origin_hash?: string | null
           phone?: string | null
+          preferred_method?: string | null
+          preferred_time?: string | null
         }
         Update: {
           created_at?: string
@@ -68,6 +72,8 @@ export type Database = {
           name?: string
           origin_hash?: string | null
           phone?: string | null
+          preferred_method?: string | null
+          preferred_time?: string | null
         }
         Relationships: []
       }

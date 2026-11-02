@@ -8,6 +8,13 @@
       "when": 1793658251869,
       "tag": "0000_create_family_interest",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793658643084,
+      "tag": "0001_family_interest_contact_prefs",
+      "breakpoints": true
     }
   ]
 }

@@ -2,7 +2,7 @@ import React from 'react'
 import { Body, Container, Head, Heading, Hr, Html, Preview, Section, Text } from '@react-email/components'
 import type { TemplateEntry } from './registry'
 
-interface Props { name?: string; email?: string; phone?: string }
+interface Props { name?: string; email?: string; phone?: string; method?: string; time?: string }
 
 const FamilyInterest = ({ name, email, phone }: Props) => (
   <Html lang="en" dir="ltr">
@@ -19,6 +19,8 @@ const FamilyInterest = ({ name, email, phone }: Props) => (
           <Text style={value}>{email || '—'}</Text>
           <Text style={label}>Phone</Text>
           <Text style={value}>{phone || '(Not provided)'}</Text>
+          <Text style={label}>Preferred contact</Text>
+          <Text style={value}>{[method || 'Email', time].filter(Boolean).join(' · ')}</Text>
         </Section>
         <Hr style={hr} />
         <Text style={footer}>Sent from my-perch.com/families</Text>
