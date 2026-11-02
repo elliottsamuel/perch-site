@@ -159,3 +159,4 @@
 - [x] Build /families caregiver outreach page with the supplied copy, a name/email/optional-phone form, phone-only contact preferences, private submissions, and notifications to both addresses.
 - [x] Refine /families typography, boxes, bullets, header logo, footer tagline, and contact heading; verify on phone and desktop.
 - [x] Recolor /families to match the reference site: white background, soft gray body copy, neutral hairlines, white text on the sage box.
+- [x] Recolor /families headings to readable sage, make the "Help us build it" box linen with a sage left stripe, and rewrite the text above the form.
