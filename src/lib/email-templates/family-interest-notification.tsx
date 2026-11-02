@@ -4,7 +4,7 @@ import type { TemplateEntry } from './registry'
 
 interface Props { name?: string; email?: string; phone?: string; method?: string; time?: string }
 
-const FamilyInterest = ({ name, email, phone }: Props) => (
+const FamilyInterest = ({ name, email, phone, method, time }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>{`${name || 'A family'} would like to talk with Perch`}</Preview>

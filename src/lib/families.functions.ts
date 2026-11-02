@@ -26,7 +26,7 @@ export const submitFamilyInterest = createServerFn({ method: "POST" })
     if (countError) throw new Error("We couldn't send your details. Please try again.");
     if ((count ?? 0) >= 5) throw new Error("Too many submissions right now. Please try again later.");
     const { data: row, error } = await supabaseAdmin.from("family_interest").insert({
-      name: data.name, email: data.email, phone: data.phone || null, preferred_method: data.phone ? data.preferredMethod : null, preferred_time: data.phone ? data.preferredTime : null, origin_hash: originHash,
+      name: data.name, email: data.email, phone: data.phone || null, preferred_method: (data.phone && data.preferredMethod) || null, preferred_time: (data.phone && data.preferredTime) || null, origin_hash: originHash,
     }).select("id").single();
     if (error || !row) throw new Error("We couldn't send your details. Please try again.");
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
