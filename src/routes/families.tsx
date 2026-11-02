@@ -31,7 +31,7 @@ const BUILDING = [
 ];
 
 function SectionLabel({ children }: { children: string }) {
-  return <h2 className="border-b border-hairline pb-3 text-xs font-semibold uppercase tracking-[0.14em] text-sage-deep">{children}</h2>;
+  return <h2 className="border-b border-hairline pb-3 text-xs font-semibold uppercase tracking-[0.14em] text-sage-text">{children}</h2>;
 }
 
 function Choice({ name, label, options }: { name: string; label: string; options: string[] }) {
@@ -92,7 +92,7 @@ function FamiliesPage() {
         </header>
 
         <section className="pt-10">
-          <h1 className="font-serif text-[clamp(1.5rem,6.5vw,2.25rem)] font-normal leading-tight text-ink md:text-[2.5rem]">You’re carrying a lot right now.</h1>
+          <h1 className="font-serif text-[clamp(1.5rem,6.5vw,2.25rem)] font-normal leading-tight text-sage-text md:text-[2.5rem]">You’re carrying a lot right now.</h1>
           <p className="mt-6 text-lg leading-[1.75]">
             When a child is diagnosed with a serious illness, the focus rightfully turns to treatment and care. But caring for a child through serious illness takes an enormous toll on the whole family. Your emotional wellbeing matters, too, and it is not a luxury. Research shows that nearly one in four caregivers of children with serious illness experience clinically significant distress.<sup className="text-[0.6em]">1</sup> Studies also show that when caregivers receive support, children do better.
           </p>
@@ -119,15 +119,14 @@ function FamiliesPage() {
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">No preparation needed. No commitment beyond the conversation. It is free and completely voluntary.</p>
         </section>
 
-        <section className="mt-10 rounded-2xl border border-hairline bg-sage-soft/45 px-6 py-7">
+        <section className="mt-10 rounded-2xl border-l-4 border-l-sage bg-linen px-6 py-7">
           <SectionLabel>Help us build it</SectionLabel>
           <p className="mt-5 leading-relaxed">Perch is being built with caregivers, not just for them. Your experience, in your own words, is what shapes it. You do not need to have any answers. We just want to hear what your life is actually like. Everything you share is private and confidential and will never be used without your consent.</p>
         </section>
 
         <section className="mt-12" aria-labelledby="talk-heading">
-          <h2 id="talk-heading" className="font-serif text-3xl font-normal leading-tight">Talk with Perch</h2>
-          <p className="mt-3 leading-relaxed text-sage-deep">Thank you for taking a moment to connect with us. We will reach out within a few days to find a time that works for you.</p>
-          <p className="mt-2 font-serif italic text-sage-deep">—Christina &amp; Elliott, Perch</p>
+          <h2 id="talk-heading" className="font-serif text-3xl font-normal leading-tight text-sage-text">Would you be willing to talk with us?</h2>
+          <p className="mt-3 leading-relaxed text-body">Reach out and we’ll follow up within a few days to find a time that works for you.</p>
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
             <div>
               <label htmlFor="fam-name" className="mb-2 block text-sm font-medium">Name</label>

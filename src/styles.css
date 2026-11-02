@@ -24,6 +24,7 @@
   --color-paper: var(--paper);
   --color-body: var(--body);
   --color-hairline: var(--hairline);
+  --color-sage-text: var(--sage-text);
 }
 
 /*
@@ -100,6 +101,7 @@
   --paper: oklch(1 0 0);
   --body: oklch(0.44 0.008 106);
   --hairline: oklch(0.92 0.004 155.6);
+  --sage-text: oklch(0.594 0.049 162.8);
   --stress-elevated: oklch(0.64 0.16 38);
   --stress-high: oklch(0.52 0.19 26);
   --background: oklch(0.959 0.012 85.5);
