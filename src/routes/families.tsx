@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { submitFamilyInterest } from "@/lib/families.functions";
+import logo from "@/assets/perch-logo.png.asset.json";
 
 const TITLE = "Perch – We want to hear from you";
 const DESCRIPTION = "Caring for a child through serious illness is heavy. Share your experience in a short, voluntary conversation and help shape Perch.";
@@ -153,9 +154,8 @@ function FamiliesPage() {
           </form>
         </section>
 
-        <footer className="mt-14 border-t border-sage-deep/20 pt-5 text-xs text-muted-foreground">
-          <p className="mb-10 text-center"><span className="block font-serif text-2xl italic text-sage-deep">Giving caregivers a place to land.</span><a href="https://my-perch.com" className="mt-2 inline-block text-sm text-sage-deep underline-offset-4 hover:underline">my-perch.com</a></p>
-          <p><sup>1</sup> Kazak et al., <em>Journal of Clinical Oncology</em>, 2005.</p>
+        <footer className="mt-14 border-t border-sage-deep/20 pt-8 text-xs text-muted-foreground">
+          <p className="text-center"><span className="block font-serif text-2xl italic text-sage-deep">Giving caregivers a place to land.</span><a href="https://my-perch.com" className="mt-2 inline-block text-sm text-sage-deep underline-offset-4 hover:underline">my-perch.com</a></p>
         </footer>
       </main>
 
