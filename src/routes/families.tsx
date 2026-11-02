@@ -31,7 +31,7 @@ const BUILDING = [
 ];
 
 function SectionLabel({ children }: { children: string }) {
-  return <h2 className="border-b border-sage-deep/20 pb-3 text-xs font-semibold uppercase tracking-[0.14em] text-sage-deep">{children}</h2>;
+  return <h2 className="border-b border-hairline pb-3 text-xs font-semibold uppercase tracking-[0.14em] text-sage-deep">{children}</h2>;
 }
 
 function Choice({ name, label, options }: { name: string; label: string; options: string[] }) {
@@ -42,7 +42,7 @@ function Choice({ name, label, options }: { name: string; label: string; options
         {options.map((o, i) => (
           <label key={o} className="cursor-pointer">
             <input type="radio" name={name} value={o} required={i === 0} className="peer sr-only" />
-            <span className="inline-block rounded-full border border-sage-deep/40 px-5 py-2.5 text-sm transition-colors peer-checked:border-sage-deep peer-checked:bg-sage-deep peer-checked:text-linen peer-focus-visible:ring-2 peer-focus-visible:ring-sage">{o}</span>
+            <span className="inline-block rounded-full border border-sage-deep/40 px-5 py-2.5 text-sm transition-colors peer-checked:border-sage-deep peer-checked:bg-sage-deep peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-sage">{o}</span>
           </label>
         ))}
       </div>
@@ -81,14 +81,14 @@ function FamiliesPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-background text-ink/85">
+    <div className="min-h-dvh bg-paper text-body">
       <div className="h-1 bg-sage" />
       <main className="mx-auto max-w-[560px] px-6 pb-20 text-[1.0625rem]">
-        <header className="border-b border-sage-deep/20 py-8 text-center">
+        <header className="border-b border-hairline py-8 text-center">
           <Link to="/" aria-label="Perch home">
             <img src={logo.url} alt="Perch" className="mx-auto block h-auto w-[min(55vw,240px)]" />
           </Link>
-          <p className="mx-auto mt-3 max-w-[13.5rem] font-serif text-[0.975rem] italic leading-snug text-muted-foreground">Giving caregivers a place to land</p>
+          <p className="mx-auto mt-3 max-w-[13.5rem] font-serif text-[0.975rem] italic leading-snug text-sage-deep/65">Giving caregivers a place to land</p>
         </header>
 
         <section className="pt-10">
@@ -99,8 +99,8 @@ function FamiliesPage() {
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground"><sup>1</sup> Kazak et al., <em>Journal of Clinical Oncology</em>, 2005.</p>
         </section>
 
-        <section className="mt-10 rounded-2xl bg-sage px-6 py-7 text-linen">
-          <h2 className="font-serif text-[1.75rem] font-normal leading-snug text-linen">We want to hear from you.</h2>
+        <section className="mt-10 rounded-2xl bg-sage px-6 py-7 text-paper">
+          <h2 className="font-serif text-[1.75rem] font-normal leading-snug text-paper">We want to hear from you.</h2>
           <p className="mt-4 text-lg leading-relaxed">Perch is a wellness resource being built for caregivers. Before we build anything, we want to understand what life is actually like for families like yours. Your experience is the foundation of what we create.</p>
         </section>
 
@@ -115,11 +115,11 @@ function FamiliesPage() {
 
         <section className="mt-10">
           <SectionLabel>What we are asking of you</SectionLabel>
-          <p className="mt-5 border-b border-sage-deep/20 pb-5 leading-relaxed">A 20 to 30 minute conversation with a Perch co-founder. We want to hear what your experience has been like: what is hard, what helps and what you wish existed.</p>
+          <p className="mt-5 border-b border-hairline pb-5 leading-relaxed">A 20 to 30 minute conversation with a Perch co-founder. We want to hear what your experience has been like: what is hard, what helps and what you wish existed.</p>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">No preparation needed. No commitment beyond the conversation. It is free and completely voluntary.</p>
         </section>
 
-        <section className="mt-10 rounded-2xl border border-sage/40 bg-card/50 px-6 py-7">
+        <section className="mt-10 rounded-2xl border border-hairline bg-sage-soft/45 px-6 py-7">
           <SectionLabel>Help us build it</SectionLabel>
           <p className="mt-5 leading-relaxed">Perch is being built with caregivers, not just for them. Your experience, in your own words, is what shapes it. You do not need to have any answers. We just want to hear what your life is actually like. Everything you share is private and confidential and will never be used without your consent.</p>
         </section>
@@ -148,24 +148,24 @@ function FamiliesPage() {
               </>
             )}
             {error && <p role="alert" className="text-sm text-sage-deep">{error}</p>}
-            <Button type="submit" disabled={sending} className="h-13 w-full rounded-full bg-sage-deep py-4 font-serif text-lg text-linen hover:bg-sage-panel">
+            <Button type="submit" disabled={sending} className="h-13 w-full rounded-full bg-sage-deep py-4 font-serif text-lg text-paper hover:bg-sage-panel">
               {sending ? "Sending…" : "Send to the Perch team"}
             </Button>
           </form>
         </section>
 
-        <footer className="mt-8 border-t border-sage-deep/20 pt-8 text-xs text-muted-foreground">
+        <footer className="mt-8 border-t border-hairline pt-8 text-xs text-muted-foreground">
           <p className="text-center"><span className="block font-serif text-2xl italic text-sage-deep">Giving caregivers a place to land.</span><a href="https://my-perch.com" className="mt-2 inline-block text-sm text-sage-deep underline-offset-4 hover:underline">my-perch.com</a></p>
         </footer>
       </main>
 
       <Dialog open={done} onOpenChange={setDone}>
-        <DialogContent className="max-w-md rounded-none border-0 bg-linen px-8 py-10 text-center text-ink">
+        <DialogContent className="max-w-md rounded-none border-0 bg-paper px-8 py-10 text-center text-body">
           <DialogTitle className="font-serif text-4xl font-normal">Thank you.</DialogTitle>
           <DialogDescription className="mt-2 text-base leading-relaxed text-ink">
             We'll reach out ASAP. Thank you so much for taking the time to help us develop Perch.
           </DialogDescription>
-          <Button asChild className="mt-6 h-12 rounded-full bg-sage-deep px-8 text-linen hover:bg-sage-panel">
+          <Button asChild className="mt-6 h-12 rounded-full bg-sage-deep px-8 text-paper hover:bg-sage-panel">
             <Link to="/">Learn more about Perch</Link>
           </Button>
         </DialogContent>
