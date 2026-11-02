@@ -21,6 +21,9 @@
   --color-assignee-kelli: var(--assignee-kelli);
   --color-assignee-perch: var(--assignee-perch);
   --color-assignee-child-life: var(--assignee-child-life);
+  --color-paper: var(--paper);
+  --color-body: var(--body);
+  --color-hairline: var(--hairline);
 }
 
 /*
@@ -94,6 +97,9 @@
   --gold: oklch(0.742 0.076 85.5);
   --linen: oklch(0.959 0.012 85.5);
   --ink: oklch(0.203 0.003 106);
+  --paper: oklch(1 0 0);
+  --body: oklch(0.44 0.008 106);
+  --hairline: oklch(0.92 0.004 155.6);
   --stress-elevated: oklch(0.64 0.16 38);
   --stress-high: oklch(0.52 0.19 26);
   --background: oklch(0.959 0.012 85.5);
