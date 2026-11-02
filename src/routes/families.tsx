@@ -113,13 +113,13 @@ function FamiliesPage() {
           </ul>
         </section>
 
-        <section className="mt-10 border-t border-sage-deep/20 pt-8">
+        <section className="mt-10">
           <SectionLabel>What we are asking of you</SectionLabel>
           <p className="mt-5 border-b border-sage-deep/20 pb-5 leading-relaxed">A 20 to 30 minute conversation with a Perch co-founder. We want to hear what your experience has been like: what is hard, what helps and what you wish existed.</p>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">No preparation needed. No commitment beyond the conversation. It is free and completely voluntary.</p>
         </section>
 
-        <section className="mt-10 rounded-2xl border border-sage/40 bg-card px-6 py-7 shadow-sm">
+        <section className="mt-10 rounded-2xl border border-sage/40 bg-card/50 px-6 py-7">
           <SectionLabel>Help us build it</SectionLabel>
           <p className="mt-5 leading-relaxed">Perch is being built with caregivers, not just for them. Your experience, in your own words, is what shapes it. You do not need to have any answers. We just want to hear what your life is actually like. Everything you share is private and confidential and will never be used without your consent.</p>
         </section>
@@ -154,7 +154,7 @@ function FamiliesPage() {
           </form>
         </section>
 
-        <footer className="mt-14 border-t border-sage-deep/20 pt-8 text-xs text-muted-foreground">
+        <footer className="mt-8 border-t border-sage-deep/20 pt-8 text-xs text-muted-foreground">
           <p className="text-center"><span className="block font-serif text-2xl italic text-sage-deep">Giving caregivers a place to land.</span><a href="https://my-perch.com" className="mt-2 inline-block text-sm text-sage-deep underline-offset-4 hover:underline">my-perch.com</a></p>
         </footer>
       </main>
