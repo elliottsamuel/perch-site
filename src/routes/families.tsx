@@ -84,13 +84,11 @@ function FamiliesPage() {
     <div className="min-h-dvh bg-paper text-body">
       <div className="h-1 bg-sage" />
       <main className="mx-auto max-w-[560px] px-6 pb-12 text-[1.0625rem]">
-        <header className="border-b border-hairline py-7">
-          <div className="flex items-center justify-center gap-3">
-            <Link to="/" aria-label="Perch home">
-              <img src={logo.url} alt="Perch" className="block h-auto w-[min(34vw,150px)]" />
-            </Link>
-            <p className="max-w-[8.5rem] font-serif text-[0.75rem] italic leading-snug text-sage-deep/65">Giving caregivers a place to land</p>
-          </div>
+        <header className="border-b border-hairline py-8 text-center">
+          <Link to="/" aria-label="Perch home">
+            <img src={logo.url} alt="Perch" className="mx-auto block h-auto w-[min(44vw,190px)]" />
+          </Link>
+          <p className="mt-2.5 whitespace-nowrap font-serif text-[0.8125rem] italic leading-snug text-sage-deep/65">Giving caregivers a place to land</p>
         </header>
 
         <section className="pt-10">
