@@ -80,24 +80,27 @@ function FamiliesPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-background text-ink">
+    <div className="min-h-dvh bg-background text-ink/85">
       <div className="h-1 bg-sage" />
       <main className="mx-auto max-w-[560px] px-6 pb-20 text-[1.0625rem]">
-        <header className="flex items-start justify-between gap-6 border-b border-sage-deep/20 py-8">
-          <Link to="/" className="font-serif text-3xl text-sage-deep">Perch</Link>
-          <p className="max-w-[10rem] pt-1 text-right font-serif text-sm italic leading-snug text-sage-deep">Giving caregivers a place to land</p>
+        <header className="border-b border-sage-deep/20 py-8 text-center">
+          <Link to="/" aria-label="Perch home">
+            <img src={logo.url} alt="Perch" className="mx-auto block h-auto w-[min(46vw,200px)]" />
+          </Link>
+          <p className="mt-3 font-serif text-sm italic leading-snug text-muted-foreground">Giving caregivers a place to land</p>
         </header>
 
         <section className="pt-10">
-          <h1 className="font-serif text-4xl font-normal leading-tight md:text-[2.5rem]">You’re carrying a lot right now.</h1>
+          <h1 className="font-serif text-4xl font-normal leading-tight text-ink md:text-[2.5rem]">You’re carrying a lot right now.</h1>
           <p className="mt-6 text-lg leading-[1.75]">
             When a child is diagnosed with a serious illness, the focus rightfully turns to treatment and care. But caring for a child through serious illness takes an enormous toll on the whole family. Your emotional wellbeing matters, too, and it is not a luxury. Research shows that nearly one in four caregivers of children with serious illness experience clinically significant distress.<sup className="text-[0.6em]">1</sup> Studies also show that when caregivers receive support, children do better.
           </p>
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground"><sup>1</sup> Kazak et al., <em>Journal of Clinical Oncology</em>, 2005.</p>
         </section>
 
-        <section className="mt-10 rounded-2xl bg-sage px-6 py-7 text-linen">
-          <h2 className="font-serif text-2xl font-normal">We want to hear from you.</h2>
-          <p className="mt-4 text-[1.0625rem] leading-relaxed">Perch is a wellness resource being built for caregivers. Before we build anything, we want to understand what life is actually like for families like yours. Your experience is the foundation of what we create.</p>
+        <section className="mt-14 rounded-2xl bg-sage px-6 py-7 text-linen">
+          <h2 className="font-serif text-2xl font-normal text-linen">We want to hear from you.</h2>
+          <p className="mt-4 text-lg leading-relaxed">Perch is a wellness resource being built for caregivers. Before we build anything, we want to understand what life is actually like for families like yours. Your experience is the foundation of what we create.</p>
         </section>
 
         <section className="mt-10">
@@ -115,7 +118,7 @@ function FamiliesPage() {
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">No preparation needed. No commitment beyond the conversation. It is free and completely voluntary.</p>
         </section>
 
-        <section className="mt-10 rounded-2xl border border-sage/40 bg-linen px-6 py-7">
+        <section className="mt-10 rounded-2xl border border-sage/40 bg-card px-6 py-7 shadow-sm">
           <SectionLabel>Help us build it</SectionLabel>
           <p className="mt-5 leading-relaxed">Perch is being built with caregivers, not just for them. Your experience, in your own words, is what shapes it. You do not need to have any answers. We just want to hear what your life is actually like. Everything you share is private and confidential and will never be used without your consent.</p>
         </section>
