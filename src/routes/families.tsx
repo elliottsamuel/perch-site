@@ -162,7 +162,7 @@ function FamiliesPage() {
       <Dialog open={done} onOpenChange={setDone}>
         <DialogContent className="max-w-md rounded-none border-0 bg-paper px-8 py-10 text-center text-body">
           <DialogTitle className="font-serif text-4xl font-normal">Thank you.</DialogTitle>
-          <DialogDescription className="mt-2 text-base leading-relaxed text-ink">
+          <DialogDescription className="mt-2 text-base leading-relaxed text-body">
             We'll reach out ASAP. Thank you so much for taking the time to help us develop Perch.
           </DialogDescription>
           <Button asChild className="mt-6 h-12 rounded-full bg-sage-deep px-8 text-paper hover:bg-sage-panel">
