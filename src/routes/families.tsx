@@ -42,7 +42,7 @@ function Choice({ name, label, options }: { name: string; label: string; options
         {options.map((o, i) => (
           <label key={o} className="cursor-pointer">
             <input type="radio" name={name} value={o} required={i === 0} className="peer sr-only" />
-            <span className="inline-block rounded-full border border-paper/50 px-5 py-2.5 text-sm text-paper transition-colors peer-checked:border-paper peer-checked:bg-paper peer-checked:text-sage-solid peer-focus-visible:ring-2 peer-focus-visible:ring-paper/70">{o}</span>
+            <span className="inline-block rounded-full border border-paper/60 bg-paper/10 px-5 py-2.5 text-sm text-paper transition-colors peer-checked:border-paper peer-checked:bg-paper peer-checked:text-sage-solid peer-focus-visible:ring-2 peer-focus-visible:ring-paper/70">{o}</span>
           </label>
         ))}
       </div>
@@ -132,15 +132,15 @@ function FamiliesPage() {
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
             <div>
               <label htmlFor="fam-name" className="mb-2 block text-sm font-medium text-paper">Name</label>
-              <Input id="fam-name" name="name" autoComplete="name" required maxLength={120} className="h-12 rounded-none border-paper/45 bg-transparent px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
+              <Input id="fam-name" name="name" autoComplete="name" required maxLength={120} className="h-12 rounded-none border-paper/60 bg-paper/10 px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
             </div>
             <div>
               <label htmlFor="fam-email" className="mb-2 block text-sm font-medium text-paper">Email</label>
-              <Input id="fam-email" name="email" type="email" autoComplete="email" required maxLength={254} className="h-12 rounded-none border-paper/45 bg-transparent px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
+              <Input id="fam-email" name="email" type="email" autoComplete="email" required maxLength={254} className="h-12 rounded-none border-paper/60 bg-paper/10 px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
             </div>
             <div>
               <label htmlFor="fam-phone" className="mb-2 block text-sm font-medium text-paper">Phone <span className="font-normal text-paper/70">(optional)</span></label>
-              <Input id="fam-phone" name="phone" onChange={(e) => setHasPhone(e.target.value.trim().length > 0)} type="tel" autoComplete="tel" maxLength={40} className="h-12 rounded-none border-paper/45 bg-transparent px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
+              <Input id="fam-phone" name="phone" onChange={(e) => setHasPhone(e.target.value.trim().length > 0)} type="tel" autoComplete="tel" maxLength={40} className="h-12 rounded-none border-paper/60 bg-paper/10 px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
             </div>
             {hasPhone && (
               <>
