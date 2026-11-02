@@ -1,0 +1,146 @@
+import { useState, type FormEvent } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { submitFamilyInterest } from "@/lib/families.functions";
+
+const TITLE = "Perch – We want to hear from you";
+const DESCRIPTION = "Caring for a child through serious illness is heavy. Share your experience in a short, voluntary conversation and help shape Perch.";
+
+export const Route = createFileRoute("/families")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: FamiliesPage,
+});
+
+const BUILDING = [
+  "Structured relaxation and stress reduction practices, grounded in evidence-informed approaches",
+  "Practical resources to reduce the weight of information overload",
+  "Curated guidance to help caregivers navigate their child's care",
+  "Ongoing support as needs evolve, available at your own pace",
+];
+
+function SectionLabel({ children }: { children: string }) {
+  return <h2 className="border-b border-sage-deep/20 pb-3 text-xs font-semibold uppercase tracking-[0.14em] text-sage-deep">{children}</h2>;
+}
+
+function FamiliesPage() {
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    const f = new FormData(form);
+    setError("");
+    setSending(true);
+    try {
+      const phone = String(f.get("phone") || "").trim();
+      await submitFamilyInterest({ data: {
+        name: String(f.get("name") || ""),
+        email: String(f.get("email") || ""),
+        ...(phone ? { phone } : {}),
+      } });
+      form.reset();
+      setDone(true);
+    } catch {
+      setError("We couldn't send your details. Please check them and try again.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="min-h-dvh bg-background text-ink">
+      <div className="h-1 bg-sage" />
+      <main className="mx-auto max-w-[540px] px-6 pb-20">
+        <header className="flex items-start justify-between gap-6 border-b border-sage-deep/20 py-8">
+          <Link to="/" className="font-serif text-3xl text-sage-deep">Perch</Link>
+          <p className="max-w-[10rem] pt-1 text-right font-serif text-sm italic leading-snug text-sage-deep">Giving caregivers a place to land</p>
+        </header>
+
+        <section className="pt-10">
+          <h1 className="font-serif text-4xl font-normal leading-tight md:text-[2.5rem]">You're carrying a lot right now.</h1>
+          <p className="mt-6 text-base leading-[1.75]">
+            When a child is diagnosed with a serious illness, the focus rightfully turns to treatment and care. But caring for a child through serious illness takes an enormous toll on the whole family. Your emotional wellbeing matters, too, and it is not a luxury. Research shows that nearly one in four caregivers of children with serious illness experience clinically significant distress.<sup className="text-[0.6em]">1</sup> Studies also show that when caregivers receive support, children do better.
+          </p>
+        </section>
+
+        <section className="mt-10 bg-sage px-6 py-7 text-linen">
+          <h2 className="font-serif text-2xl font-normal">We want to hear from you.</h2>
+          <p className="mt-4 text-[0.95rem] leading-relaxed">Perch is a wellness resource being built for caregivers. Before we build anything, we want to understand what life is actually like for families like yours. Your experience is the foundation of what we create.</p>
+        </section>
+
+        <section className="mt-10">
+          <SectionLabel>What we are building</SectionLabel>
+          <ul className="mt-5 space-y-3">
+            {BUILDING.map((item) => (
+              <li key={item} className="flex gap-2 leading-relaxed"><span className="text-sage" aria-hidden>—</span><span>{item}</span></li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-10 border-t border-sage-deep/20 pt-8">
+          <SectionLabel>What we are asking of you</SectionLabel>
+          <p className="mt-5 border-b border-sage-deep/20 pb-5 leading-relaxed">A 20 to 30 minute conversation with a Perch co-founder. We want to hear what your experience has been like: what is hard, what helps and what you wish existed.</p>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">No preparation needed. No commitment beyond the conversation. It is free and completely voluntary.</p>
+        </section>
+
+        <section className="mt-10 border-l-2 border-sage bg-linen px-6 py-7">
+          <SectionLabel>Help us build it</SectionLabel>
+          <p className="mt-5 leading-relaxed">Perch is being built with caregivers, not just for them. Your experience, in your own words, is what shapes it. You do not need to have any answers. We just want to hear what your life is actually like. Everything you share is private and confidential and will never be used without your consent.</p>
+        </section>
+
+        <section className="mt-12" aria-labelledby="talk-heading">
+          <h2 id="talk-heading" className="font-serif text-3xl font-normal leading-tight">Would you be willing to talk with us?</h2>
+          <p className="mt-3 text-sage-deep">Reach out and we will find a time that works for you.</p>
+          <form onSubmit={onSubmit} className="mt-8 space-y-5">
+            <div>
+              <label htmlFor="fam-name" className="mb-2 block text-sm font-medium">Name</label>
+              <Input id="fam-name" name="name" autoComplete="name" required maxLength={120} className="h-12 rounded-none border-sage-deep/40 bg-transparent px-4 text-base" />
+            </div>
+            <div>
+              <label htmlFor="fam-email" className="mb-2 block text-sm font-medium">Email</label>
+              <Input id="fam-email" name="email" type="email" autoComplete="email" required maxLength={254} className="h-12 rounded-none border-sage-deep/40 bg-transparent px-4 text-base" />
+            </div>
+            <div>
+              <label htmlFor="fam-phone" className="mb-2 block text-sm font-medium">Phone <span className="font-normal text-muted-foreground">(optional)</span></label>
+              <Input id="fam-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} className="h-12 rounded-none border-sage-deep/40 bg-transparent px-4 text-base" />
+            </div>
+            {error && <p role="alert" className="text-sm text-sage-deep">{error}</p>}
+            <Button type="submit" disabled={sending} className="h-13 w-full rounded-full bg-sage-deep py-4 font-serif text-lg text-linen hover:bg-sage-panel">
+              {sending ? "Sending…" : "Yes, I'd like to talk"}
+            </Button>
+          </form>
+        </section>
+
+        <footer className="mt-14 border-t border-sage-deep/20 pt-5 text-xs text-muted-foreground">
+          <p><sup>1</sup> Kazak et al., <em>Journal of Clinical Oncology</em>, 2005.</p>
+        </footer>
+      </main>
+
+      <Dialog open={done} onOpenChange={setDone}>
+        <DialogContent className="max-w-md rounded-none border-0 bg-linen px-8 py-10 text-center text-ink">
+          <DialogTitle className="font-serif text-4xl font-normal">Thank you.</DialogTitle>
+          <DialogDescription className="mt-2 text-base leading-relaxed text-ink">
+            We'll reach out ASAP. Thank you so much for taking the time to help us develop Perch.
+          </DialogDescription>
+          <Button asChild className="mt-6 h-12 rounded-full bg-sage-deep px-8 text-linen hover:bg-sage-panel">
+            <Link to="/">Learn more about Perch</Link>
+          </Button>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
