@@ -130,15 +130,28 @@ function FamiliesPage() {
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
             <div>
               <label htmlFor="fam-name" className="mb-2 block text-sm font-medium text-paper">Name</label>
-              <Input id="fam-name" name="name" autoComplete="name" required maxLength={120} className="h-12 rounded-none border-paper/60 bg-paper/10 px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
+              <Input id="fam-name" name="name" autoComplete="name" required maxLength={120} className="h-12 rounded-none border-sage-deep/30 bg-linen px-4 text-base text-ink caret-sage-deep placeholder:text-ink/40 focus-visible:ring-linen/70" />
             </div>
             <div>
               <label htmlFor="fam-email" className="mb-2 block text-sm font-medium text-paper">Email</label>
-              <Input id="fam-email" name="email" type="email" autoComplete="email" required maxLength={254} className="h-12 rounded-none border-paper/60 bg-paper/10 px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
+              <Input id="fam-email" name="email" type="email" autoComplete="email" required maxLength={254} className="h-12 rounded-none border-sage-deep/30 bg-linen px-4 text-base text-ink caret-sage-deep placeholder:text-ink/40 focus-visible:ring-linen/70" />
             </div>
             <div>
               <label htmlFor="fam-phone" className="mb-2 block text-sm font-medium text-paper">Phone <span className="font-normal text-paper/70">(optional)</span></label>
-              <Input id="fam-phone" name="phone" onChange={(e) => setHasPhone(e.target.value.trim().length > 0)} type="tel" autoComplete="tel" maxLength={40} className="h-12 rounded-none border-paper/60 bg-paper/10 px-4 text-base text-paper caret-paper placeholder:text-paper/60 focus-visible:ring-paper/70" />
+              <Input
+                id="fam-phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                maxLength={40}
+                pattern="[0-9\s+\(\)\.\-]*"
+                title="Numbers only, please"
+                onChange={(e) => {
+                  e.target.setCustomValidity(/^[0-9+().\-\s]*$/.test(e.target.value) ? "" : "Please enter a valid phone number (numbers only)");
+                  setHasPhone(e.target.value.trim().length > 0);
+                }}
+                className="h-12 rounded-none border-sage-deep/30 bg-linen px-4 text-base text-ink caret-sage-deep placeholder:text-ink/40 focus-visible:ring-linen/70"
+              />
             </div>
             {hasPhone && (
               <>
@@ -162,7 +175,7 @@ function FamiliesPage() {
         <DialogContent className="max-w-md rounded-none border-0 bg-paper px-8 py-10 text-center text-body">
           <DialogTitle className="font-serif text-4xl font-normal">Thank you.</DialogTitle>
           <DialogDescription className="mt-2 text-base leading-relaxed text-body">
-            We'll reach out ASAP. Thank you so much for taking the time to help us develop Perch.
+            We'll reach out soon. Thank you so much for taking the time to help us develop Perch.
           </DialogDescription>
           <Button asChild className="mt-6 h-12 rounded-full bg-sage-deep px-8 text-paper hover:bg-sage-panel">
             <Link to="/">Learn more about Perch</Link>
