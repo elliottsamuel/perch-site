@@ -144,7 +144,7 @@ function FamiliesPage() {
                 type="tel"
                 autoComplete="tel"
                 maxLength={40}
-                pattern="[0-9+().\-\s]*"
+                pattern="[0-9\s+\(\)\.\-]*"
                 title="Numbers only, please"
                 onChange={(e) => {
                   e.target.setCustomValidity(/^[0-9+().\-\s]*$/.test(e.target.value) ? "" : "Please enter a valid phone number (numbers only)");
