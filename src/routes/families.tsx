@@ -83,7 +83,7 @@ function FamiliesPage() {
   return (
     <div className="min-h-dvh bg-paper text-body">
       <div className="h-1 bg-sage" />
-      <main className="mx-auto max-w-[560px] px-6 pb-12 text-[1.0625rem]">
+      <main className="mx-auto max-w-[560px] px-6 pb-12 text-[1.0625rem] md:max-w-[700px]">
         <header className="border-b border-hairline py-8 text-center">
           <Link to="/" aria-label="Perch home">
             <img src={logo.url} alt="Perch" className="mx-auto block h-auto w-[min(44vw,190px)]" />
