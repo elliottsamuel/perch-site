@@ -10,7 +10,7 @@ export const Route = createFileRoute("/partners")({
   validateSearch: (search: Record<string, unknown>) => ({ slide: Math.max(1, Math.min(slides.length, Number(search['slide']) || 1)), step: Number(search['step']) || 0, print: search['print'] === true || search['print'] === "true" }),
   head: () => ({ meta: [
     { title: "Perch — A presentation for partners" },
-    { name: "description", content: "Meet Perch: our founders, the research behind caregiver well-being and post-traumatic growth, and our pediatric illness pilot." },
+    { name: "description", content: "Meet Perch: our founders, the research behind caregiver well-being, and our pediatric illness pilot." },
     { property: "og:title", content: "Perch — A presentation for partners" },
     { property: "og:description", content: "Our founders, the evidence, and a place to land for caregivers. View the Perch partner presentation." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
@@ -22,7 +22,6 @@ function Partners() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const position = normalizePosition(search.slide - 1, search.step);
-  const [growth, setGrowth] = useState(false);
   const [full, setFull] = useState(false);
   const [feedback, setFeedback] = useState<{ direction: 1 | -1; id: number } | null>(null);
   const pointer = useRef<{ x: number; y: number; scroll: number } | null>(null);
@@ -62,7 +61,7 @@ function Partners() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [advance, toggleFull]);
-  if (search.print) return <main className="partner-print">{slides.map((slide,index) => <div className="partner-print-page" key={slide.title}><PartnerSlide index={index} growth /></div>)}</main>;
+  if (search.print) return <main className="partner-print">{slides.map((slide,index) => <div className="partner-print-page" key={slide.title}><PartnerSlide index={index} /></div>)}</main>;
   return <main className="partner-app">
     <div ref={canvas} className="partner-canvas"
       onPointerDown={event => {
@@ -79,7 +78,7 @@ function Partners() {
         const direction = tapDirection(event.clientX - bounds.left, bounds.width, Math.hypot(event.clientX-start.x,event.clientY-start.y), Math.abs((canvas.current?.querySelector(".partner-adaptive")?.scrollTop ?? 0)-start.scroll));
         if (direction) advance(direction);
       }}>
-      <ScaledSlide key={position.slide} adaptive label={`Slide ${position.slide + 1}: ${current.title}`}><PartnerSlide index={position.slide} growth={growth} onGrowth={setGrowth} /></ScaledSlide>
+      <ScaledSlide key={position.slide} adaptive label={`Slide ${position.slide + 1}: ${current.title}`}><PartnerSlide index={position.slide} /></ScaledSlide>
       {feedback && <div key={feedback.id} className={`partner-tap-feedback ${feedback.direction === 1 ? "tap-right" : "tap-left"}`} aria-hidden="true">{feedback.direction === 1 ? <ArrowRight /> : <ArrowLeft />}</div>}
     </div>
     <Button variant="ghost" size="icon" className="partner-fullscreen-control" aria-label={full ? "Exit fullscreen" : "Enter fullscreen"} title={full ? "Exit fullscreen" : "Enter fullscreen"} onClick={() => void toggleFull()}>{full ? <Minimize /> : <Maximize />}</Button>
