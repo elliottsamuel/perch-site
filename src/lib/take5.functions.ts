@@ -88,7 +88,7 @@ export const finishTake5 = createServerFn({ method: "POST" })
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
     const sends = TAKE5_NOTIFY.map((to) => sendTemplateEmail("take5-notification", to, {
       templateData: { responses, stayConnected: data.stayConnected, name: data.name, email: data.email, phone: data.phone, method: data.preferredMethod, time: data.preferredTime },
-      idempotencyKey: `take5-notify-${row.id}-${to}`, ...(data.email ? { replyTo: data.email } : {}),
+      idempotencyKey: `take5-notify-${row.id}-${to}`, replyTo: "hello@my-perch.com",
     }));
     if (data.wantsCopy && data.email) sends.push(sendTemplateEmail("take5-copy", data.email, { templateData: { responses, name: data.name }, idempotencyKey: `take5-copy-${row.id}` }));
     const results = await Promise.allSettled(sends);

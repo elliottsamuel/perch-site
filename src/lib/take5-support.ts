@@ -20,11 +20,3 @@ export function take5Reflection(step: number, answer: string) {
   return { kind: "reflection" as const, text: ["", "", "There’s so much in caregiving that others may never see. The parts you’ve shared matter, even when they go unrecognized.", "Your perspective deserves to be heard. You don’t have to make your experience easier for other people to understand before it counts.", "Your needs are worth taking seriously. Support for you is part of caring, not something you have to earn."][step] ?? "Thank you for sharing your experience with us." };
 }
 
-const ROGERS_SOURCE = "https://greatergood.berkeley.edu/article/item/seven_lessons_from_mister_rogers_That_can_help_americans_be_neighbors_again";
-export const TAKE5_QUOTES = [
-  { text: "There are many ways to say ‘I love you.’", author: "Fred Rogers", source: ROGERS_SOURCE },
-  { text: "Anything human is mentionable, and anything mentionable is manageable.", author: "Margaret McFarland", source: ROGERS_SOURCE },
-  { text: "What is essential is invisible to the eye.", author: "Antoine de Saint-Exupéry", work: "The Little Prince", source: ROGERS_SOURCE },
-  { text: "Although the world is full of suffering, it is full also of the overcoming of it.", author: "Helen Keller", work: "Optimism", source: "https://www.gutenberg.org/ebooks/31622" },
-  { text: "There’s something deep inside that helps us become what we can.", author: "Fred Rogers", source: ROGERS_SOURCE },
-] as const;

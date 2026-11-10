@@ -25,7 +25,6 @@ export const Route = createFileRoute("/take5")({
   component: Take5Page,
 });
 
-import { Take5Quotes } from "@/components/Take5Quotes";
 import { take5Reflection } from "@/lib/take5-support";
 
 const EMPTY: Take5Answers = { whoYouCareFor: "", experience: "", overlooked: "", hardWay: "", easier: "" };
@@ -221,11 +220,6 @@ function Take5Page() {
         <div className="h-14">{step <= 6 && <ProgressPerch step={step === 6 ? 4 : step} />}</div>
 
         <div key={step} className="take5-screen flex-1 pt-8">
-          {step > 0 && step < 6 && (
-            <Button variant="ghost" type="button" onClick={() => go(step - 1)} className="mb-4 -ml-3 inline-flex min-h-11 items-center gap-2 text-sm text-sage-deep">
-              <ArrowLeft className="size-4" /> Back
-            </Button>
-          )}
 
           {step === 0 && (
             <div className="mb-6 text-center">
@@ -247,11 +241,11 @@ function Take5Page() {
           {q && (
             <>
               {step > 0 && reflections[step] && <div className="take5-reflection-space mb-5" aria-live="polite"><ReflectionBlock r={reflections[step]} /></div>}
-              <Take5Quotes key={step} step={step} />
               <h2 className="mb-5 font-serif text-[1.875rem] font-normal leading-tight text-ink">{q.label}</h2>
               <AnswerField id={`q-${q.key}`} label={q.label} value={answers[q.key]} onChange={(v) => setAnswers((a) => ({ ...a, [q.key]: v }))} />
-              <div className="mt-4 flex items-center justify-end gap-3">
-                <Button variant="ghost" type="button" onClick={() => next(true)} className="h-11 px-5 text-sage-deep">Skip</Button>
+              <div className="mt-4 flex items-center gap-3">
+                {step > 0 && <Button variant="ghost" type="button" onClick={() => go(step - 1)} className="-ml-3 h-11 px-3 text-body/70"><ArrowLeft className="size-4" /> Back</Button>}
+                <Button variant="ghost" type="button" onClick={() => next(true)} className="ml-auto h-11 px-5 text-sage-deep">Skip</Button>
                 <Button type="button" onClick={() => next()} disabled={!answers[q.key].trim()} className="h-11 rounded-full bg-sage-deep px-8 font-serif text-lg text-paper hover:bg-sage-panel">Next</Button>
               </div>
               {step === 0 && <p className="mt-5 text-center text-sm text-body/75">Your answers are private and only used to help us build Perch.</p>}
@@ -310,6 +304,7 @@ function Take5Page() {
                   <Button type="button" onClick={submit} disabled={sending} className="h-14 w-full rounded-full bg-sage-deep font-serif text-lg text-paper hover:bg-sage-panel">{sending ? "Sending…" : "Send"}</Button>
                 </div>
               </Expand>
+              <Button variant="ghost" type="button" onClick={() => go(4)} className="-ml-3 mt-4 h-11 px-3 text-body/70"><ArrowLeft className="size-4" /> Back</Button>
             </div>
           )}
 
