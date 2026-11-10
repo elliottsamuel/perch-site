@@ -264,7 +264,7 @@ function Index() {
                      <p className="mt-5 font-sans text-base leading-snug md:text-[1.375rem]">We’re just getting started, and we’d love to hear from you.</p>
                  </div>
                  <Button type="button" onClick={() => setContactOpen(true)} className="contact-call mt-12 inline-flex min-h-[4.5rem] touch-manipulation items-center justify-center rounded-full border border-linen/70 bg-linen px-11 py-4 font-serif text-[clamp(1.45rem,4vw,2.4rem)] font-normal leading-none text-ink hover:bg-linen/90 md:mt-14 md:min-h-[5.5rem] md:px-14">
-                 Stay in touch.
+                 Get in touch.
                </Button>
              </div>
               </div>

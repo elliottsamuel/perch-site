@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FamiliesRouteImport } from './routes/families'
 import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as PractitionersRouteImport } from './routes/practitioners'
+import { Route as Take5RouteImport } from './routes/take5'
 import { Route as UpdatesRouteImport } from './routes/updates'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -30,6 +32,16 @@ const PartnersRoute = PartnersRouteImport.update({
   path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PractitionersRoute = PractitionersRouteImport.update({
+  id: '/practitioners',
+  path: '/practitioners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Take5Route = Take5RouteImport.update({
+  id: '/take5',
+  path: '/take5',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UpdatesRoute = UpdatesRouteImport.update({
   id: '/updates',
   path: '/updates',
@@ -46,6 +58,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/families': typeof FamiliesRoute
   '/partners': typeof PartnersRoute
+  '/practitioners': typeof PractitionersRoute
+  '/take5': typeof Take5Route
   '/updates': typeof UpdatesRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -53,6 +67,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/families': typeof FamiliesRoute
   '/partners': typeof PartnersRoute
+  '/practitioners': typeof PractitionersRoute
+  '/take5': typeof Take5Route
   '/updates': typeof UpdatesRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -61,6 +77,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/families': typeof FamiliesRoute
   '/partners': typeof PartnersRoute
+  '/practitioners': typeof PractitionersRoute
+  '/take5': typeof Take5Route
   '/updates': typeof UpdatesRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -70,6 +88,8 @@ export interface FileRouteTypes {
     | '/'
     | '/families'
     | '/partners'
+    | '/practitioners'
+    | '/take5'
     | '/updates'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
@@ -77,6 +97,8 @@ export interface FileRouteTypes {
     | '/'
     | '/families'
     | '/partners'
+    | '/practitioners'
+    | '/take5'
     | '/updates'
     | '/lovable/email/transactional/preview'
   id:
@@ -84,6 +106,8 @@ export interface FileRouteTypes {
     | '/'
     | '/families'
     | '/partners'
+    | '/practitioners'
+    | '/take5'
     | '/updates'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -92,6 +116,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FamiliesRoute: typeof FamiliesRoute
   PartnersRoute: typeof PartnersRoute
+  PractitionersRoute: typeof PractitionersRoute
+  Take5Route: typeof Take5Route
   UpdatesRoute: typeof UpdatesRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -119,6 +145,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/practitioners': {
+      id: '/practitioners'
+      path: '/practitioners'
+      fullPath: '/practitioners'
+      preLoaderRoute: typeof PractitionersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/take5': {
+      id: '/take5'
+      path: '/take5'
+      fullPath: '/take5'
+      preLoaderRoute: typeof Take5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/updates': {
       id: '/updates'
       path: '/updates'
@@ -140,6 +180,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FamiliesRoute: FamiliesRoute,
   PartnersRoute: PartnersRoute,
+  PractitionersRoute: PractitionersRoute,
+  Take5Route: Take5Route,
   UpdatesRoute: UpdatesRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

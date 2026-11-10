@@ -77,6 +77,69 @@ export type Database = {
         }
         Relationships: []
       }
+      take5_responses: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          easier: string | null
+          edit_token: string
+          email: string | null
+          experience: string | null
+          hard_way: string | null
+          id: string
+          name: string | null
+          origin_hash: string | null
+          overlooked: string | null
+          phone: string | null
+          preferred_method: string | null
+          preferred_time: string | null
+          stay_connected: boolean | null
+          updated_at: string
+          wants_copy: boolean
+          who_you_care_for: string | null
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          easier?: string | null
+          edit_token?: string
+          email?: string | null
+          experience?: string | null
+          hard_way?: string | null
+          id?: string
+          name?: string | null
+          origin_hash?: string | null
+          overlooked?: string | null
+          phone?: string | null
+          preferred_method?: string | null
+          preferred_time?: string | null
+          stay_connected?: boolean | null
+          updated_at?: string
+          wants_copy?: boolean
+          who_you_care_for?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          easier?: string | null
+          edit_token?: string
+          email?: string | null
+          experience?: string | null
+          hard_way?: string | null
+          id?: string
+          name?: string | null
+          origin_hash?: string | null
+          overlooked?: string | null
+          phone?: string | null
+          preferred_method?: string | null
+          preferred_time?: string | null
+          stay_connected?: boolean | null
+          updated_at?: string
+          wants_copy?: boolean
+          who_you_care_for?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

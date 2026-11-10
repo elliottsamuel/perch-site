@@ -62,7 +62,7 @@ export function ContactDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                 </div>
                 {error && <p role="alert" className="text-sm text-sage-deep">{error}</p>}
                 <Button type="submit" disabled={sending} className="h-14 w-full rounded-full bg-sage-deep font-serif text-xl text-linen hover:bg-sage-panel">
-                  {sending ? "Sending…" : "Stay connected."}
+                  {sending ? "Sending…" : "Send"}
                 </Button>
               </form>
             </>

@@ -30,3 +30,4 @@
 - Keep partner theme artwork and homepage-scene references in a dedicated theme registry, rendered by one circular gallery; this preserves consistent desktop rows, tablet grids, and mobile reading flow.
 - Navigate the public deck through pointer-validated left/right taps with noninteractive feedback, skipping links and buttons and rejecting scroll gestures; this keeps the reading surface free of control chrome.
 - Animate the hypothesis copy and SVG plant on slide mount with reduced-motion alternatives, not URL reveal steps; this allows an uninterrupted automatic build.
+- Take five survey (/take5): question wording lives in `src/lib/take5-questions.ts`; progress saves via id + edit_token to a private table through server functions, and AI reflections/speech cleanup run server-side with a fixed fallback line, so families never lose answers when AI fails.
