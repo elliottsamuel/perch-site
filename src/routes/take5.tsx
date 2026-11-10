@@ -2,15 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Mic, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import logo from "@/assets/perch-logo.png.asset.json";
-import { TAKE5_QUESTIONS, looksLikeCrisis, type Take5Answers } from "@/lib/take5-questions";
-import { finishTake5, polishTake5Speech, reflectTake5, saveTake5Progress } from "@/lib/take5.functions";
+import { TAKE5_QUESTIONS, type Take5Answers } from "@/lib/take5-questions";
+import { finishTake5, polishTake5Speech, saveTake5Progress } from "@/lib/take5.functions";
 
-const TITLE = "Take five with Perch – Share your caregiving experience";
-const DESCRIPTION = "Five quiet questions for caregivers. Your reflections help shape Perch, a place to land for families navigating serious illness.";
+const TITLE = "Take 5 with Perch – Share your caregiving experience";
+const DESCRIPTION = "5 quiet questions for caregivers. Your reflections help shape Perch, a place to land for families navigating serious illness.";
 
 export const Route = createFileRoute("/take5")({
   head: () => ({
@@ -26,8 +25,15 @@ export const Route = createFileRoute("/take5")({
   component: Take5Page,
 });
 
+import { Take5Quotes } from "@/components/Take5Quotes";
+import { take5Reflection } from "@/lib/take5-support";
+
 const EMPTY: Take5Answers = { whoYouCareFor: "", experience: "", overlooked: "", hardWay: "", easier: "" };
-type Reflection = { kind: "loading" } | { kind: "crisis" } | { kind: "reflection"; text: string; perchLine?: boolean };
+type Reflection = NonNullable<ReturnType<typeof take5Reflection>>;
+
+function Expand({ open, children }: { open: boolean; children: React.ReactNode }) {
+  return <div className="take5-expand" data-open={open} aria-hidden={!open} inert={!open}><div>{children}</div></div>;
+}
 
 function Bird({ className = "" }: { className?: string }) {
   return (
@@ -109,7 +115,8 @@ function AnswerField({ id, label, value, onChange }: { id: string; label: string
   };
 
   return (
-    <div className="relative">
+    <div>
+      <div className="relative">
       <label htmlFor={id} className="sr-only">{label}</label>
       <textarea
         ref={ref}
@@ -119,14 +126,15 @@ function AnswerField({ id, label, value, onChange }: { id: string; label: string
         rows={6}
         maxLength={8000}
         placeholder="Write as much or as little as you like…"
-        className="block min-h-[11rem] w-full resize-none overflow-hidden rounded-2xl border border-hairline bg-linen/60 px-5 py-4 pr-16 text-lg leading-relaxed text-ink placeholder:text-body/50 focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
+        className="block min-h-[11rem] w-full resize-none overflow-hidden rounded-2xl border border-hairline bg-linen/60 px-5 py-4 pb-20 text-lg leading-relaxed text-ink placeholder:text-body/50 focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/30"
       />
       {supported && (
-        <button type="button" onClick={toggle} aria-pressed={listening} aria-label={listening ? "Stop recording" : "Speak your answer"}
+        <Button type="button" size="icon" onClick={toggle} aria-pressed={listening} title={listening ? "Stop recording" : "Speak your answer"} aria-label={listening ? "Stop recording" : "Speak your answer"}
           className={`absolute bottom-3 right-3 grid size-12 place-items-center rounded-full transition-colors ${listening ? "take5-pulse bg-sage-deep text-paper" : "bg-paper text-sage-deep ring-1 ring-hairline hover:bg-sage-soft"}`}>
           {listening ? <Square className="size-4 fill-current" /> : <Mic className="size-5" />}
-        </button>
+        </Button>
       )}
+      </div>
       <p className="mt-2 min-h-5 text-sm text-body/70" aria-live="polite">{listening ? "Listening… tap the square to stop." : polishing ? "Tidying your words…" : ""}</p>
     </div>
   );
@@ -134,7 +142,6 @@ function AnswerField({ id, label, value, onChange }: { id: string; label: string
 
 function ReflectionBlock({ r }: { r: Reflection | undefined }) {
   if (!r) return null;
-  if (r.kind === "loading") return <div className="mb-8 space-y-2" aria-label="Writing a reflection"><div className="take5-shimmer h-4 w-11/12 rounded-full" /><div className="take5-shimmer h-4 w-2/3 rounded-full" /></div>;
   if (r.kind === "crisis") return (
     <div className="mb-8 rounded-2xl bg-sage-soft px-5 py-4 text-body" role="note">
       <p className="font-serif text-xl text-ink">You don’t have to carry this alone.</p>
@@ -142,9 +149,8 @@ function ReflectionBlock({ r }: { r: Reflection | undefined }) {
     </div>
   );
   return (
-    <div className="mb-8 font-serif text-xl leading-relaxed text-sage-deep">
+    <div className="take5-screen font-serif text-xl leading-relaxed text-sage-deep">
       <p>{r.text}</p>
-      {r.perchLine && <p className="mt-3 text-lg text-body">Perch exists to help families feel more empowered while navigating life’s hardest challenges.</p>}
     </div>
   );
 }
@@ -163,7 +169,6 @@ function Take5Page() {
   const [answers, setAnswers] = useState<Take5Answers>(EMPTY);
   const [reflections, setReflections] = useState<Record<number, Reflection>>({});
   const [ids, setIds] = useState<{ id?: string; token?: string }>({});
-  const [aboutOpen, setAboutOpen] = useState(false);
   const [stay, setStay] = useState<boolean | null>(null);
   const [contact, setContact] = useState({ name: "", email: "", phone: "", method: "", time: "" });
   const [wantsCopy, setWantsCopy] = useState(false);
@@ -173,18 +178,15 @@ function Take5Page() {
 
   const go = (n: number) => { setError(""); setStep(n); requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" })); };
 
-  const next = () => {
+  const next = (skip = false) => {
     const q = TAKE5_QUESTIONS[step];
     if (!q) return;
-    const text = answers[q.key].trim();
-    if (looksLikeCrisis(text)) setReflections((r) => ({ ...r, [step + 1]: { kind: "crisis" } }));
-    else if (step <= 1) {
-      setReflections((r) => ({ ...r, [step + 1]: { kind: "loading" } }));
-      reflectTake5({ data: { step, answer: text } })
-        .then((res) => setReflections((r) => ({ ...r, [step + 1]: res.kind === "crisis" ? { kind: "crisis" } : res })))
-        .catch(() => setReflections((r) => ({ ...r, [step + 1]: { kind: "reflection", text: "Thank you for sharing that." } })));
-    } else setReflections((r) => { const c = { ...r }; delete c[step + 1]; return c; });
-    saveTake5Progress({ data: { ...ids, answers } }).then(setIds).catch(() => {});
+    const nextAnswers = skip ? { ...answers, [q.key]: "" } : answers;
+    if (skip) setAnswers(nextAnswers);
+    const text = nextAnswers[q.key].trim();
+    const reflection = take5Reflection(step, text);
+    setReflections((r) => { const updated = { ...r }; if (reflection) updated[step + 1] = reflection; else delete updated[step + 1]; return updated; });
+    saveTake5Progress({ data: { ...ids, answers: nextAnswers } }).then(setIds).catch(() => {});
     go(step + 1);
   };
 
@@ -220,58 +222,60 @@ function Take5Page() {
 
         <div key={step} className="take5-screen flex-1 pt-8">
           {step > 0 && step < 6 && (
-            <button type="button" onClick={() => go(step - 1)} className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm text-sage-deep hover:underline">
+            <Button variant="ghost" type="button" onClick={() => go(step - 1)} className="mb-4 -ml-3 inline-flex min-h-11 items-center gap-2 text-sm text-sage-deep">
               <ArrowLeft className="size-4" /> Back
-            </button>
+            </Button>
           )}
 
           {step === 0 && (
-            <div className="mb-10 text-center">
+            <div className="mb-6 text-center">
               <img src={logo.url} alt="Perch" className="mx-auto h-auto w-[min(40vw,150px)]" />
-              <p className="mx-auto mt-8 max-w-md text-lg leading-relaxed">
-                We’d be really grateful if you could take five to share your experience. It will help us as we build{" "}
+              <h1 className="mt-6 font-serif text-3xl font-normal leading-tight text-ink">Share your experience as a caregiver</h1>
+              <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed">
+                We’d be grateful if you could take 5 minutes to share your experience. It will help us as we build{" "}
                 <Popover>
                   <PopoverTrigger className="text-sage-deep underline decoration-sage/50 underline-offset-4">Perch</PopoverTrigger>
                   <PopoverContent className="w-72 rounded-2xl border-hairline bg-paper p-5 font-serif text-base leading-relaxed text-body">
-                    Perch is a new company dedicated to helping people become more empowered while navigating life’s hardest challenges.
+                    Perch is a new company dedicated to helping caregivers navigate the emotional journey of caring for a loved one.
+                    <Link to="/" className="mt-3 block text-sage-deep underline underline-offset-4">Learn more</Link>
                   </PopoverContent>
                 </Popover>.
               </p>
-              <button type="button" onClick={() => setAboutOpen(true)} className="mt-3 min-h-11 text-sm text-sage-deep underline decoration-sage/40 underline-offset-4">Who’s behind Perch?</button>
             </div>
           )}
 
           {q && (
             <>
-              <ReflectionBlock r={reflections[step]} />
-              <h1 className="mb-6 font-serif text-[clamp(1.75rem,7vw,2.5rem)] font-normal leading-tight text-ink">{q.label}</h1>
+              {step > 0 && reflections[step] && <div className="take5-reflection-space mb-5" aria-live="polite"><ReflectionBlock r={reflections[step]} /></div>}
+              <Take5Quotes key={step} step={step} />
+              <h2 className="mb-5 font-serif text-[1.875rem] font-normal leading-tight text-ink">{q.label}</h2>
               <AnswerField id={`q-${q.key}`} label={q.label} value={answers[q.key]} onChange={(v) => setAnswers((a) => ({ ...a, [q.key]: v }))} />
-              <Button type="button" onClick={next} disabled={!answers[q.key].trim()} className="mt-4 h-14 w-full rounded-full bg-sage-deep font-serif text-lg text-paper hover:bg-sage-panel">Next</Button>
+              <div className="mt-4 flex items-center justify-end gap-3">
+                <Button variant="ghost" type="button" onClick={() => next(true)} className="h-11 px-5 text-sage-deep">Skip</Button>
+                <Button type="button" onClick={() => next()} disabled={!answers[q.key].trim()} className="h-11 rounded-full bg-sage-deep px-8 font-serif text-lg text-paper hover:bg-sage-panel">Next</Button>
+              </div>
               {step === 0 && <p className="mt-5 text-center text-sm text-body/75">Your answers are private and only used to help us build Perch.</p>}
             </>
           )}
 
           {step === 5 && (
             <div>
-              <h1 className="font-serif text-[clamp(1.75rem,7vw,2.5rem)] font-normal leading-tight text-ink">Would you like to stay connected with the Perch team?</h1>
+              <h1 className="font-serif text-[clamp(1.75rem,7vw,2.5rem)] font-normal leading-tight text-ink">Thank you so much for sharing your thoughtful and genuine responses.</h1>
+              <p className="mt-6 font-serif text-2xl leading-snug text-sage-deep">Would you like to stay connected with the Perch team?</p>
               <p className="mt-3 leading-relaxed">Completely optional. If you’d like to learn more about what we’re building, leave your details and we’ll follow up.</p>
               <div role="radiogroup" aria-label="Stay connected" className="mt-6 flex gap-3">
                 <Pill name="stay" value="Yes" checked={stay === true} onChange={() => setStay(true)} />
                 <Pill name="stay" value="No" checked={stay === false} onChange={() => setStay(false)} />
               </div>
 
-              {stay !== null && (
-                <div className="take5-screen mt-8 space-y-5">
+              <Expand open={stay !== null}>
+                <div className="mt-6 space-y-5">
+                  <Expand open={stay === true}>
+                  <div className="space-y-5">
                   {stay && (
                     <div>
                       <label htmlFor="t5-name" className="mb-2 block text-sm font-medium text-ink">Name</label>
                       <Input id="t5-name" autoComplete="name" maxLength={120} value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className={field} />
-                    </div>
-                  )}
-                  {(stay || wantsCopy) && (
-                    <div>
-                      <label htmlFor="t5-email" className="mb-2 block text-sm font-medium text-ink">Email</label>
-                      <Input id="t5-email" type="email" autoComplete="email" maxLength={254} value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className={field} />
                     </div>
                   )}
                   {stay && (
@@ -290,14 +294,22 @@ function Take5Page() {
                       </fieldset>
                     </>
                   )}
+                  </div>
+                  </Expand>
                   <label className="flex min-h-11 cursor-pointer items-start gap-3 pt-2">
                     <input type="checkbox" checked={wantsCopy} onChange={(e) => setWantsCopy(e.target.checked)} className="mt-1 size-5 accent-sage-deep" />
                     <span className="leading-relaxed">Email me a copy of my responses</span>
                   </label>
+                  <Expand open={stay === true || wantsCopy}>
+                    <div className="py-1">
+                      <label htmlFor="t5-email" className="mb-2 block text-sm font-medium text-ink">Email</label>
+                      <Input id="t5-email" type="email" autoComplete="email" maxLength={254} value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className={field} />
+                    </div>
+                  </Expand>
                   {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
                   <Button type="button" onClick={submit} disabled={sending} className="h-14 w-full rounded-full bg-sage-deep font-serif text-lg text-paper hover:bg-sage-panel">{sending ? "Sending…" : "Send"}</Button>
                 </div>
-              )}
+              </Expand>
             </div>
           )}
 
@@ -317,15 +329,7 @@ function Take5Page() {
         {step === 0 && <p className="mt-10 text-center text-sm"><Link to="/practitioners" className="text-body/70 underline decoration-body/30 underline-offset-4 hover:text-sage-deep">Medical practitioner? Click here</Link></p>}
       </main>
 
-      <Dialog open={aboutOpen} onOpenChange={setAboutOpen}>
-        <DialogContent className="max-w-md rounded-2xl border-0 bg-paper px-8 py-10 text-body">
-          <DialogTitle className="font-serif text-3xl font-normal text-ink">Who’s behind Perch</DialogTitle>
-          <DialogDescription className="mt-2 text-base leading-relaxed text-body">
-            Perch was started by Christina and Elliott Lemberger. Christina brings her experience caring for her mother. Elliott brings a 25-year career designing products that make people’s lives easier.
-          </DialogDescription>
-          <Link to="/families" className="mt-4 text-sage-deep underline underline-offset-4">Learn more about Perch</Link>
-        </DialogContent>
-      </Dialog>
+
     </div>
   );
 }

@@ -1,7 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
-import { TAKE5_QUESTIONS, looksLikeCrisis } from "./take5-questions";
+import { TAKE5_QUESTIONS } from "./take5-questions";
+
+import { take5Reflection } from "./take5-support";
 
 const answer = z.string().max(8000).default("");
 const answers = z.object({ whoYouCareFor: answer, experience: answer, overlooked: answer, hardWay: answer, easier: answer });
@@ -40,11 +42,6 @@ export const saveTake5Progress = createServerFn({ method: "POST" })
   .inputValidator((i) => ids.extend({ answers }).parse(i))
   .handler(async ({ data }) => upsert(data));
 
-const REFLECT_RULES = `You write a 1–2 sentence reflection shown to a caregiver after they answer a survey question. Acknowledge what they shared in plain, warm, human language and mirror one specific detail they gave. Acknowledge difficulty, normalize their feelings, help them feel less alone (e.g. "That sounds really hard." "It makes sense to feel that way." "You're not the only one who's felt this.").
-Never say: "you're so strong/brave", "I don't know how you do it", "everything happens for a reason", "this too shall pass", "at least", "stay positive". No self-care advice, no fixing, no medical advice, no questions, no exclamation points, no emoji. Do not mention Perch.
-Also decide if the answer suggests the person may be in crisis or thinking of harming themselves, and whether it mentions an emotional part of caregiving (stress, fear, guilt, loneliness, exhaustion, grief).
-Reply with only JSON: {"crisis": boolean, "emotional": boolean, "reflection": string}`;
-
 async function askModel(instructions: string, input: string) {
   const { generateResponse } = await import("@lovable.dev/ai-gateway");
   const res = await generateResponse({ model: "openai/gpt-6-astra", instructions, input });
@@ -54,20 +51,7 @@ async function askModel(instructions: string, input: string) {
 
 export const reflectTake5 = createServerFn({ method: "POST" })
   .inputValidator((i) => z.object({ step: z.number().int().min(0).max(4), answer: z.string().trim().min(1).max(8000) }).parse(i))
-  .handler(async ({ data }) => {
-    if (looksLikeCrisis(data.answer)) return { kind: "crisis" as const, text: "" };
-    try {
-      const raw = await askModel(REFLECT_RULES, `Question: ${TAKE5_QUESTIONS[data.step]?.label}\nAnswer: ${data.answer}`);
-      const parsed = z.object({ crisis: z.boolean(), emotional: z.boolean().default(false), reflection: z.string().min(1).max(600) }).parse(JSON.parse(raw.replace(/^```(json)?|```$/g, "")));
-      if (parsed.crisis) return { kind: "crisis" as const, text: "" };
-      const text = parsed.reflection.replace(/!/g, ".");
-      const addPerch = data.step === 1 && parsed.emotional;
-      return { kind: "reflection" as const, text, perchLine: addPerch };
-    } catch (e) {
-      console.error("take5 reflection failed", e);
-      return { kind: "reflection" as const, text: "Thank you for sharing that.", perchLine: false };
-    }
-  });
+  .handler(async ({ data }) => take5Reflection(data.step, data.answer) ?? { kind: "reflection" as const, text: "Thank you for sharing that." });
 
 export const polishTake5Speech = createServerFn({ method: "POST" })
   .inputValidator((i) => z.object({ text: z.string().trim().min(1).max(8000) }).parse(i))

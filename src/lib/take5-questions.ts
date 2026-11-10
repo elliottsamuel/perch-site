@@ -3,8 +3,8 @@ export const TAKE5_QUESTIONS = [
   { key: "whoYouCareFor", label: "Who do you care for?" },
   { key: "experience", label: "How has the experience been?" },
   { key: "overlooked", label: "What’s often overlooked about caregiving?" },
-  { key: "hardWay", label: "What did you have to find out the hard way?" },
-  { key: "easier", label: "What would make this easier?" },
+  { key: "hardWay", label: "What do you wish others knew?" },
+  { key: "easier", label: "What would make caregiving easier?" },
 ] as const;
 export type Take5Key = (typeof TAKE5_QUESTIONS)[number]["key"];
 export type Take5Answers = Record<Take5Key, string>;

@@ -161,3 +161,4 @@
 - [x] Recolor /families to match the reference site: white background, soft gray body copy, neutral hairlines, white text on the sage box.
 - [x] Recolor /families headings to readable sage, make the "Help us build it" box linen with a sage left stripe, and rewrite the text above the form.
 - [x] Keep the /families tagline under the logo on one line, square the "Help us build it" box, move the contact form onto the reference green, tighten the footer with a www URL and faint underline, and return headlines to the reference's near-black.
+- [x] Polish practitioner and Take 5 copy, deterministic supportive reflections, sourced swipeable quotes, microphone placement, skip navigation, and animated contact fields; verify phone and desktop flows.
