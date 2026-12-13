@@ -24,6 +24,7 @@ export type Database = {
           origin_hash: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -55,6 +56,7 @@ export type Database = {
           preferred_method: string | null
           preferred_time: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -98,6 +100,7 @@ export type Database = {
           wants_copy: boolean
           who_you_care_for: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
