@@ -316,7 +316,7 @@ function Take5Page() {
                 {stay ? "We’ll be in touch soon, in the way and at the time you chose." : "Please keep an eye on our website for updates."}
                 {wantsCopy && " A copy of your responses is on its way to your inbox."}
               </p>
-              <Button asChild className="mt-8 h-12 rounded-full bg-sage-deep px-8 text-paper hover:bg-sage-panel"><Link to="/families">Learn more about Perch</Link></Button>
+              <Button asChild className="mt-8 h-12 rounded-full bg-sage-deep px-8 text-paper hover:bg-sage-panel"><Link to="/">Learn more about Perch</Link></Button>
             </div>
           )}
         </div>
