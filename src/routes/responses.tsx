@@ -1,13 +1,14 @@
 import { getResponses, unlockResponses } from "@/lib/responses.functions";
-import { stepToAnswer, type SurveyResponse } from "@/lib/responses";
+import { RESPONSE_GROUPS, groupResponses, responsesCsv, stepToAnswer, type ResponseGroup, type SurveyResponse } from "@/lib/responses";
+import { deliverFile } from "@/lib/download";
 import { TAKE5_QUESTIONS, type Take5Key } from "@/lib/take5-questions";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import logo from "@/assets/perch-logo.png.asset.json";
 
-type Search = { view?: "all"; q?: number };
+type Search = { view?: "all"; q?: number; list?: ResponseGroup };
 
 export const Route = createFileRoute("/responses")({
   head: () => ({
@@ -23,7 +24,9 @@ export const Route = createFileRoute("/responses")({
   }),
   validateSearch: (search: Record<string, unknown>): Search => {
     const q = Number(search["q"]);
+    const list = RESPONSE_GROUPS.find((g) => g.key === search["list"])?.key;
     return {
+      ...(list ? { list } : {}),
       ...(search["view"] === "all" ? { view: "all" as const } : {}),
       ...(Number.isInteger(q) && q >= 2 && q <= TAKE5_QUESTIONS.length ? { q } : {}),
     };
@@ -87,7 +90,7 @@ const arrowClass = "inline-flex h-10 w-10 shrink-0 items-center justify-center r
 function Dashboard({ responses }: { responses: SurveyResponse[] }) {
   const router = useRouter();
   const navigate = Route.useNavigate();
-  const { view, q } = Route.useSearch();
+  const { view, q, list } = Route.useSearch();
   const questionIndex = (q ?? 1) - 1;
   const [currentId, setCurrentId] = useState(responses[0]?.id ?? "");
   const [overrides, setOverrides] = useState<Partial<Record<Take5Key, string>>>({});
@@ -118,9 +121,6 @@ function Dashboard({ responses }: { responses: SurveyResponse[] }) {
     if (next) showPerson(next.id);
   };
 
-  const completed = responses.filter((r) => r.completed).length;
-  const staying = responses.filter((r) => r.stayConnected).length;
-
   return (
     <main className="min-h-svh bg-linen text-ink">
       <div className="mx-auto max-w-3xl px-5 pb-20 md:px-10">
@@ -133,18 +133,33 @@ function Dashboard({ responses }: { responses: SurveyResponse[] }) {
               <RotateCw aria-hidden="true" className={refreshing ? "animate-spin" : ""} /> Refresh
             </Button>
           </div>
-          <dl className="mt-6 grid grid-cols-3 gap-3">
-            {[["Responses", responses.length], ["Finished", completed], ["Want to stay connected", staying]].map(([label, value]) => (
-              <div key={label} className="rounded-sm bg-paper px-4 py-3">
-                <dd className="font-serif text-3xl text-sage-deep">{value}</dd>
-                <dt className="mt-1 text-xs leading-snug text-muted-foreground">{label}</dt>
-              </div>
-            ))}
-          </dl>
+          <div role="group" aria-label="Totals" className="mt-6 grid grid-cols-3 gap-3">
+            {RESPONSE_GROUPS.map((group) => {
+              const open = list === group.key;
+              return (
+                <button
+                  key={group.key}
+                  type="button"
+                  aria-pressed={open}
+                  onClick={() => setSearch(open ? {} : { list: group.key })}
+                  className={`rounded-sm px-4 py-3 text-left transition-colors ${open ? "bg-sage-deep text-paper" : "bg-paper hover:bg-sage-soft"}`}
+                >
+                  <span className={`block font-serif text-3xl ${open ? "" : "text-sage-deep"}`}>{groupResponses(responses, group.key).length}</span>
+                  <span className={`mt-1 block text-xs leading-snug ${open ? "text-paper/85" : "text-muted-foreground"}`}>{group.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </header>
 
         {responses.length === 0 || !current ? (
           <p className="py-16 text-center font-serif text-xl text-muted-foreground">No responses yet. New ones will appear here automatically.</p>
+        ) : list ? (
+          <PeopleList
+            group={list}
+            people={groupResponses(responses, list)}
+            onPerson={(id) => { showPerson(id); void setSearch({}); window.scrollTo({ top: 0 }); }}
+          />
         ) : (
           <>
             <div role="tablist" aria-label="How to view responses" className="mt-7 inline-flex rounded-full bg-paper p-1">
@@ -249,6 +264,45 @@ function Dashboard({ responses }: { responses: SurveyResponse[] }) {
         )}
       </div>
     </main>
+  );
+}
+
+function PeopleList({ group, people, onPerson }: { group: ResponseGroup; people: SurveyResponse[]; onPerson: (id: string) => void }) {
+  const info = RESPONSE_GROUPS.find((g) => g.key === group) ?? RESPONSE_GROUPS[0];
+  const download = () => {
+    // The leading mark lets Excel read curly quotes and accents correctly.
+    const blob = new Blob(["\uFEFF", responsesCsv(people, formatDate)], { type: "text/csv;charset=utf-8" });
+    void deliverFile(blob, info.file);
+  };
+  return (
+    <section aria-label={info.label} className="updates-fade mt-7">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+        <div className="min-w-0">
+          <h2 className="font-serif text-3xl leading-tight">{info.label}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{people.length} {people.length === 1 ? "person" : "people"} · tap a name to read their answers</p>
+        </div>
+        <Button type="button" onClick={download} disabled={people.length === 0} className="h-10 shrink-0 rounded-sm bg-ink px-4 text-sm text-linen hover:bg-ink/90">
+          <Download aria-hidden="true" /> Download
+        </Button>
+      </div>
+      <ul className="mt-5 space-y-2">
+        {people.map((r) => (
+          <li key={r.id}>
+            <button type="button" onClick={() => onPerson(r.id)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm bg-paper px-5 py-4 text-left transition-colors hover:bg-sage-soft">
+              <span className="min-w-0">
+                <span className="block truncate font-serif text-xl">{r.label}</span>
+                <span className="mt-0.5 block truncate text-sm text-muted-foreground">
+                  {formatDate(r.date)}{!r.completed && " · didn’t finish"}{r.stayConnected && r.email && ` · ${r.email}`}
+                </span>
+                {r.answers.whoYouCareFor && <span className="mt-0.5 block truncate text-sm text-muted-foreground">Cares for: {r.answers.whoYouCareFor}</span>}
+              </span>
+              <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-sage-deep" />
+            </button>
+          </li>
+        ))}
+        {people.length === 0 && <li className="py-10 text-center text-muted-foreground">No one here yet.</li>}
+      </ul>
+    </section>
   );
 }
 

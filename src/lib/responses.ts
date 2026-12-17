@@ -85,3 +85,31 @@ export function stepToAnswer(list: SurveyResponse[], fromId: string, key: Take5K
   }
   return null;
 }
+
+// The three totals at the top of the page; each opens the list of people it counts.
+export const RESPONSE_GROUPS = [
+  { key: "responses", label: "Responses", file: "perch-survey-responses.csv" },
+  { key: "finished", label: "Finished", file: "perch-survey-finished.csv" },
+  { key: "connected", label: "Want to stay connected", file: "perch-survey-stay-connected.csv" },
+] as const;
+export type ResponseGroup = (typeof RESPONSE_GROUPS)[number]["key"];
+
+export function groupResponses(list: SurveyResponse[], group: ResponseGroup): SurveyResponse[] {
+  if (group === "finished") return list.filter((r) => r.completed);
+  if (group === "connected") return list.filter((r) => r.stayConnected);
+  return list;
+}
+
+// Quotes every cell and disarms values a spreadsheet would run as a formula.
+const csvCell = (value: string) => `"${(/^[=+\-@\t\r]/.test(value) ? `'${value}` : value).replace(/"/g, '""')}"`;
+
+/** Spreadsheet of the given people: answers plus any contact details they shared. */
+export function responsesCsv(list: SurveyResponse[], formatDate: (iso: string) => string): string {
+  const header = ["Name", "Date", "Finished", ...TAKE5_QUESTIONS.map((q) => q.label), "Wants to stay connected", "Wants a copy", "Email", "Phone", "Prefers", "Best time"];
+  const rows = list.map((r) => [
+    r.label, formatDate(r.date), r.completed ? "Yes" : "No",
+    ...TAKE5_QUESTIONS.map((q) => r.answers[q.key]),
+    r.stayConnected ? "Yes" : "No", r.wantsCopy ? "Yes" : "No", r.email ?? "", r.phone ?? "", r.method ?? "", r.time ?? "",
+  ]);
+  return [header, ...rows].map((cells) => cells.map(csvCell).join(",")).join("\r\n");
+}
