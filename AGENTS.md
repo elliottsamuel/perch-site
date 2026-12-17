@@ -31,3 +31,4 @@
 - Navigate the public deck through pointer-validated left/right taps with noninteractive feedback, skipping links and buttons and rejecting scroll gestures; this keeps the reading surface free of control chrome.
 - Animate the hypothesis copy and SVG plant on slide mount with reduced-motion alternatives, not URL reveal steps; this allows an uninterrupted automatic build.
 - Survey question wording lives in `src/lib/take5-questions.ts`; progress saves via id + edit_token through server functions, while deterministic support live in `src/lib/take5-support.ts` and speech cleanup remains server-side, so supportive text appears immediately and consistently without AI latency.
+- Serve survey responses only through a session-gated server function with its own cookie, shaping rows in `src/lib/responses.ts`; this keeps respondent contact details off locked pages and lets the page password change independently.
