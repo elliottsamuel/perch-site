@@ -30,7 +30,7 @@ export const unlockResponses = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-const COLUMNS = "id, created_at, completed_at, who_you_care_for, experience, overlooked, hard_way, easier, stay_connected, wants_copy, name, email, phone, preferred_method, preferred_time";
+const COLUMNS = "id, created_at, completed_at, who_you_care_for, who_you_care_for_summary, experience, overlooked, hard_way, easier, stay_connected, wants_copy, name, email, phone, preferred_method, preferred_time";
 const PAGE = 500;
 
 export const getResponses = createServerFn({ method: "GET" }).handler(async () => {

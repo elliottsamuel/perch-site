@@ -294,7 +294,7 @@ function PeopleList({ group, people, onPerson }: { group: ResponseGroup; people:
                 <span className="mt-0.5 block truncate text-sm text-muted-foreground">
                   {formatDate(r.date)}{!r.completed && " · didn’t finish"}{r.stayConnected && r.email && ` · ${r.email}`}
                 </span>
-                {r.answers.whoYouCareFor && <span className="mt-0.5 block truncate text-sm text-muted-foreground">Cares for: {r.answers.whoYouCareFor}</span>}
+                {r.caresFor && <span className="mt-0.5 block truncate text-sm text-muted-foreground">Cares for: {r.caresFor}</span>}
               </span>
               <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-sage-deep" />
             </button>
@@ -354,7 +354,7 @@ function AllAnswers({ responses, questionIndex, filter, onFilter, onQuestion, on
             <p className="mt-4 text-sm text-muted-foreground">
               <button type="button" onClick={() => onPerson(r.id)} className="text-sage-deep underline underline-offset-4 hover:text-ink">{r.label}</button>
               {" · "}{formatDate(r.date)}
-              {question.key !== "whoYouCareFor" && r.answers.whoYouCareFor && <> · cares for: {r.answers.whoYouCareFor}</>}
+              {question.key !== "whoYouCareFor" && r.caresFor && <> · cares for: {r.caresFor}</>}
             </p>
           </li>
         ))}

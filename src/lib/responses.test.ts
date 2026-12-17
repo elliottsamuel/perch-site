@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { groupResponses, responsesCsv, shapeResponses, stepToAnswer, type ResponseRow } from "./responses";
 
 const row = (id: string, created: string, extra: Partial<ResponseRow> = {}): ResponseRow => ({
-  id, created_at: created, completed_at: null, who_you_care_for: null, experience: null, overlooked: null, hard_way: null, easier: null,
+  id, created_at: created, completed_at: null, who_you_care_for: null, who_you_care_for_summary: null, experience: null, overlooked: null, hard_way: null, easier: null,
   stay_connected: null, wants_copy: false, name: null, email: null, phone: null, preferred_method: null, preferred_time: null, ...extra,
 });
 
@@ -20,6 +20,16 @@ describe("survey responses", () => {
 
   it("names people by their name, or by a stable number when anonymous", () => {
     expect(list.map((r) => r.label)).toEqual(["Respondent 3", "Jane", "Respondent 1"]);
+  });
+
+  it("labels who someone cares for with the short summary, or their own words until one is written", () => {
+    const [withSummary, without] = shapeResponses([
+      row("s", "2026-02-02T00:00:00Z", { who_you_care_for: "My husband after he had a stroke. He had aphasia.", who_you_care_for_summary: "Husband (stroke)" }),
+      row("n", "2026-02-01T00:00:00Z", { who_you_care_for: "My father" }),
+    ]);
+    expect(withSummary?.caresFor).toBe("Husband (stroke)");
+    expect(withSummary?.answers.whoYouCareFor).toBe("My husband after he had a stroke. He had aphasia.");
+    expect(without?.caresFor).toBe("My father");
   });
 
   it("shifts one question to the next person who actually answered it", () => {

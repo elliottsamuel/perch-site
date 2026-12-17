@@ -99,6 +99,7 @@ export type Database = {
           updated_at: string
           wants_copy: boolean
           who_you_care_for: string | null
+          who_you_care_for_summary: string | null
         }
         ComputedFields: never
         Insert: {
@@ -120,6 +121,7 @@ export type Database = {
           updated_at?: string
           wants_copy?: boolean
           who_you_care_for?: string | null
+          who_you_care_for_summary?: string | null
         }
         Update: {
           completed_at?: string | null
@@ -140,6 +142,7 @@ export type Database = {
           updated_at?: string
           wants_copy?: boolean
           who_you_care_for?: string | null
+          who_you_care_for_summary?: string | null
         }
         Relationships: []
       }

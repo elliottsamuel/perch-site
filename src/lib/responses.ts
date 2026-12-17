@@ -14,6 +14,7 @@ export type ResponseRow = {
   created_at: string;
   completed_at: string | null;
   who_you_care_for: string | null;
+  who_you_care_for_summary: string | null;
   experience: string | null;
   overlooked: string | null;
   hard_way: string | null;
@@ -34,6 +35,8 @@ export type SurveyResponse = {
   date: string;
   completed: boolean;
   answers: Record<Take5Key, string>;
+  /** Short label for who they care for: the team's summary, or their own words until one is written. */
+  caresFor: string;
   stayConnected: boolean;
   wantsCopy: boolean;
   name: string | null;
@@ -63,6 +66,7 @@ export function shapeResponses(rows: ResponseRow[]): SurveyResponse[] {
         date: row.completed_at ?? row.created_at,
         completed: Boolean(row.completed_at),
         answers,
+        caresFor: row.who_you_care_for_summary?.trim() || answers.whoYouCareFor,
         stayConnected: Boolean(row.stay_connected),
         wantsCopy: row.wants_copy,
         name,

@@ -1,0 +1,2 @@
+ALTER TABLE public.take5_responses ADD COLUMN who_you_care_for_summary text;
+COMMENT ON COLUMN public.take5_responses.who_you_care_for_summary IS 'Short team-written summary of who_you_care_for, shown on the private responses page; null until written.';
