@@ -13,10 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as FamiliesRouteImport } from './routes/families'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PractitionersRouteImport } from './routes/practitioners'
-import { Route as ResponsesRouteImport } from './routes/responses'
-import { Route as Take5RouteImport } from './routes/take5'
 import { Route as UpdatesRouteImport } from './routes/updates'
-import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,47 +35,25 @@ const PractitionersRoute = PractitionersRouteImport.update({
   path: '/practitioners',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResponsesRoute = ResponsesRouteImport.update({
-  id: '/responses',
-  path: '/responses',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Take5Route = Take5RouteImport.update({
-  id: '/take5',
-  path: '/take5',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const UpdatesRoute = UpdatesRouteImport.update({
   id: '/updates',
   path: '/updates',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LovableEmailTransactionalPreviewRoute =
-  LovableEmailTransactionalPreviewRouteImport.update({
-    id: '/lovable/email/transactional/preview',
-    path: '/lovable/email/transactional/preview',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/families': typeof FamiliesRoute
   '/partners': typeof PartnersRoute
   '/practitioners': typeof PractitionersRoute
-  '/responses': typeof ResponsesRoute
-  '/take5': typeof Take5Route
   '/updates': typeof UpdatesRoute
-  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/families': typeof FamiliesRoute
   '/partners': typeof PartnersRoute
   '/practitioners': typeof PractitionersRoute
-  '/responses': typeof ResponsesRoute
-  '/take5': typeof Take5Route
   '/updates': typeof UpdatesRoute
-  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -86,42 +61,15 @@ export interface FileRoutesById {
   '/families': typeof FamiliesRoute
   '/partners': typeof PartnersRoute
   '/practitioners': typeof PractitionersRoute
-  '/responses': typeof ResponsesRoute
-  '/take5': typeof Take5Route
   '/updates': typeof UpdatesRoute
-  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/families'
-    | '/partners'
-    | '/practitioners'
-    | '/responses'
-    | '/take5'
-    | '/updates'
-    | '/lovable/email/transactional/preview'
+  fullPaths: '/' | '/families' | '/partners' | '/practitioners' | '/updates'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/families'
-    | '/partners'
-    | '/practitioners'
-    | '/responses'
-    | '/take5'
-    | '/updates'
-    | '/lovable/email/transactional/preview'
+  to: '/' | '/families' | '/partners' | '/practitioners' | '/updates'
   id:
-    | '__root__'
-    | '/'
-    | '/families'
-    | '/partners'
-    | '/practitioners'
-    | '/responses'
-    | '/take5'
-    | '/updates'
-    | '/lovable/email/transactional/preview'
+    '__root__' | '/' | '/families' | '/partners' | '/practitioners' | '/updates'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -129,10 +77,7 @@ export interface RootRouteChildren {
   FamiliesRoute: typeof FamiliesRoute
   PartnersRoute: typeof PartnersRoute
   PractitionersRoute: typeof PractitionersRoute
-  ResponsesRoute: typeof ResponsesRoute
-  Take5Route: typeof Take5Route
   UpdatesRoute: typeof UpdatesRoute
-  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -165,32 +110,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PractitionersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/responses': {
-      id: '/responses'
-      path: '/responses'
-      fullPath: '/responses'
-      preLoaderRoute: typeof ResponsesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/take5': {
-      id: '/take5'
-      path: '/take5'
-      fullPath: '/take5'
-      preLoaderRoute: typeof Take5RouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/updates': {
       id: '/updates'
       path: '/updates'
       fullPath: '/updates'
       preLoaderRoute: typeof UpdatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/transactional/preview': {
-      id: '/lovable/email/transactional/preview'
-      path: '/lovable/email/transactional/preview'
-      fullPath: '/lovable/email/transactional/preview'
-      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -201,10 +125,7 @@ const rootRouteChildren: RootRouteChildren = {
   FamiliesRoute: FamiliesRoute,
   PartnersRoute: PartnersRoute,
   PractitionersRoute: PractitionersRoute,
-  ResponsesRoute: ResponsesRoute,
-  Take5Route: Take5Route,
   UpdatesRoute: UpdatesRoute,
-  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

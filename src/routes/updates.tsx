@@ -1,8 +1,11 @@
-import { getUpdates, unlockUpdates } from "@/lib/updates.functions";
+import { unlockPage } from "@/lib/perch-api";
+import { useEffect } from "react";
+type UpdatesData = Record<string, any>;
+const STORE = "perch-updates-pass";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/perch-logo.png.asset.json";
 import meditation from "@/assets/releasing-guilt.mp3.asset.json";
 
@@ -18,7 +21,6 @@ export const Route = createFileRoute("/updates")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: () => getUpdates(),
   component: UpdatesPage,
 });
 
@@ -70,13 +72,21 @@ function youTubeId(url: string) {
 }
 
 function UpdatesPage() {
-  const data = Route.useLoaderData();
-  const router = useRouter();
-  if (!data) return <Gate onUnlock={() => router.invalidate()} />;
-  return <Content data={data} />;
+  const [data, setData] = useState<UpdatesData | null>(null);
+  const [checking, setChecking] = useState(true);
+  useEffect(() => {
+    // Remember the password on this device for a week, like the old sign-in did.
+    let saved: { p: string; t: number } | null = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch { /* none */ }
+    if (!saved || Date.now() - saved.t > 7 * 864e5) { setChecking(false); return; }
+    unlockPage<UpdatesData>("updates", saved.p).then((d) => { if (d) setData(d); else localStorage.removeItem(STORE); }).catch(() => {}).finally(() => setChecking(false));
+  }, []);
+  if (data) return <Content data={data} />;
+  if (checking) return <main className="min-h-svh bg-linen" />;
+  return <Gate onUnlock={(d) => setData(d)} />;
 }
 
-function Gate({ onUnlock }: { onUnlock: () => Promise<void> }) {
+function Gate({ onUnlock }: { onUnlock: (d: UpdatesData) => void }) {
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
   const [pending, setPending] = useState(false);
@@ -84,8 +94,8 @@ function Gate({ onUnlock }: { onUnlock: () => Promise<void> }) {
     e.preventDefault();
     setPending(true);
     try {
-      const result = await unlockUpdates({ data: { password: value } });
-      if (result.ok) await onUnlock();
+      const result = await unlockPage<UpdatesData>("updates", value);
+      if (result) { try { localStorage.setItem(STORE, JSON.stringify({ p: value, t: Date.now() })); } catch { /* private mode */ } onUnlock(result); }
       else setError(true);
     } catch { setError(true); }
     finally { setPending(false); }
@@ -148,7 +158,7 @@ function Accordion({ id, number, title, summary, owner, expanded = false, childr
   );
 }
 
-function Content({ data }: { data: NonNullable<Awaited<ReturnType<typeof getUpdates>>> }) {
+function Content({ data }: { data: UpdatesData }) {
   const [emailOpen, setEmailOpen] = useState(false);
   const videoId = data.YOUTUBE_URL ? youTubeId(data.YOUTUBE_URL) : undefined;
   const mailto = `mailto:?subject=${encodeURIComponent(data.EMAIL_SUBJECT)}&body=${encodeURIComponent(data.emailBody)}`;

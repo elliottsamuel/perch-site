@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { submitContact } from "@/lib/contact.functions";
+import { sendForm } from "@/lib/perch-api";
 
 export function ContactDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const [sending, setSending] = useState(false);
@@ -18,11 +18,11 @@ export function ContactDialog({ open, onOpenChange }: { open: boolean; onOpenCha
     setError("");
     setSending(true);
     try {
-      await submitContact({ data: {
+      await sendForm("contact", {
         name: String(fields.get("name") || ""),
         email: String(fields.get("email") || ""),
         message: String(fields.get("message") || ""),
-      } });
+      });
       setSent(true);
       form.reset();
     } catch (failure) {

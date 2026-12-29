@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { submitFamilyInterest } from "@/lib/families.functions";
+import { sendForm } from "@/lib/perch-api";
 import logo from "@/assets/perch-logo.png.asset.json";
 
 const TITLE = "Perch – We want to hear from you";
@@ -65,11 +65,11 @@ function FamiliesPage() {
     setSending(true);
     try {
       const phone = String(f.get("phone") || "").trim();
-      await submitFamilyInterest({ data: {
+      await sendForm("family", {
         name: String(f.get("name") || ""),
         email: String(f.get("email") || ""),
         ...(phone ? { phone, preferredMethod: String(f.get("preferredMethod")) as "Email" | "Phone", preferredTime: String(f.get("preferredTime")) as "Morning" | "Afternoon" | "Evening" } : {}),
-      } });
+      });
       form.reset();
       setHasPhone(false);
       setDone(true);
