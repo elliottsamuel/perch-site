@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Take 5 with Perch – Share your caregiving experience</title>
+<meta name="description" content="5 quiet questions for caregivers. Your reflections help shape Perch, a place to land for families navigating serious illness.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Perch">
+<meta property="og:url" content="https://app.my-perch.com/take5/">
+<meta property="og:title" content="Take 5 with Perch">
+<meta property="og:description" content="5 quiet questions for caregivers. Your reflections help shape Perch, a place to land for families navigating serious illness.">
+<meta property="og:image" content="https://app.my-perch.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://app.my-perch.com/img/og.jpg">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Perch brand: sage #84A38E, deep sage #2F4938, linen #F5F1E9, ink #171715, body #53534E, hairline #E2E5E3. Newsreader + Public Sans. */
+:root{
+  color-scheme:light;
+  --sage:#84A38E;--sage-deep:#2F4938;--sage-soft:#DFEBE3;--sage-text:#648876;
+  --linen:#F5F1E9;--paper:#FFFFFF;--ink:#171715;--body:#53534E;--muted:#8A8A84;--line:#E2E5E3;
+  --serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,-apple-system,sans-serif;
+  --gx:max(24px,env(safe-area-inset-left));
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:6px}
+a{color:var(--sage-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+.bar{display:none}
+main{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) var(--gx) max(28px,env(safe-area-inset-bottom))}
+#app{flex:1;display:flex;flex-direction:column}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+
+.top{display:flex;align-items:center;gap:16px;min-height:44px;transition:opacity .5s ease}
+.top .pbar{flex:1;height:2px;background:var(--line);overflow:hidden}
+.top .pbar i{display:block;height:100%;background:var(--sage-deep);transition:width .7s cubic-bezier(.3,.8,.2,1)}
+.top .count{flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+main.on-intro .top{display:none}
+
+.screen{flex:1;display:flex;flex-direction:column;padding-top:28px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* intro */
+.intro-screen{padding-top:12px}
+.mark{font-family:var(--serif);font-size:22px;color:var(--sage-deep);letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-text);margin-bottom:16px}
+.intro h1{font-size:clamp(34px,9vw,44px)}
+.intro p{margin-top:18px;font-size:17px;line-height:1.65;color:var(--body);text-wrap:pretty}
+.pop{position:relative;display:inline}
+.pop button{border:0;background:none;padding:0;color:var(--sage-deep);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.pop .card{position:absolute;left:50%;top:calc(100% + 10px);width:280px;transform:translateX(-50%) translateY(-4px);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-align:left;font-size:15px;line-height:1.55;color:var(--body);box-shadow:0 16px 40px -20px rgba(23,23,21,.25);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s;z-index:5}
+.pop.open .card{opacity:1;visibility:visible;transform:translateX(-50%);transition:opacity .25s,transform .25s}
+.pop .card a{display:block;margin-top:8px;font-weight:600}
+.intro{margin-top:0;padding-top:56px}
+.expect{list-style:none;padding:6px 20px;margin:32px 0 0;background:var(--linen);border-radius:16px}
+.expect li{display:flex;gap:14px;align-items:flex-start;padding:14px 0}
+.expect li+li{border-top:1px solid rgba(23,23,21,.07)}
+.expect svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--sage-deep);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.expect span{font-size:14px;line-height:1.45;color:var(--body)}
+.expect b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.begin{margin-top:auto;padding-top:32px}
+.begin .privacy{margin-top:14px}
+
+/* questions */
+.reflect{margin-bottom:28px;padding-left:16px;border-left:2px solid var(--sage);font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;color:var(--sage-deep);text-wrap:pretty}
+.crisis{margin-bottom:24px;border-radius:12px;background:var(--linen);padding:18px 20px;color:var(--body)}
+.crisis b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink)}
+.crisis p{margin-top:6px;line-height:1.55}
+.qblock{flex:1;display:flex;flex-direction:column}
+.q{margin-bottom:24px;font-size:clamp(28px,7.6vw,34px)}
+.field{position:relative}
+textarea{display:block;width:100%;min-height:180px;resize:none;overflow:hidden;padding:0 0 60px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:18px;line-height:1.6;color:var(--ink);transition:border-color .3s,opacity .4s}
+textarea::placeholder{color:#B4B4AE}
+textarea:focus{outline:none;border-color:var(--sage-deep)}
+textarea.tidy{opacity:.55}
+.mic{position:absolute;right:0;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);color:var(--sage-deep);transition:background .25s,color .25s,border-color .25s,transform .15s}
+.mic:active{transform:scale(.94)}
+.mic.on{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,73,56,.3)}50%{box-shadow:0 0 0 9px transparent}}
+.mic svg{width:17px;height:17px}
+.live{margin-top:10px;min-height:20px;font-size:13px;color:var(--muted)}
+.nav{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:4px}
+.ghost{border:0;background:none;height:44px;padding:0 12px;border-radius:22px;color:var(--body);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;transition:opacity .2s,color .2s}
+.ghost:active{opacity:.5}
+.ghost.back{margin-left:-12px}
+.ghost svg{width:16px;height:16px}
+.ghost.skip{margin-left:auto;color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:25px;border:0;background:var(--sage-deep);color:#fff;font-size:16px;font-weight:600;letter-spacing:.01em;text-decoration:none;transition:background .25s ease,opacity .3s ease,transform .15s ease}
+.btn:not([disabled]):active{transform:scale(.98);background:#24392B}
+.btn[disabled]{opacity:.3;cursor:default}
+.btn.big{display:flex;width:100%}
+.privacy{text-align:center;font-size:13px;color:var(--muted)}
+
+/* stay connected */
+.done h1{font-size:clamp(28px,7.4vw,34px)}
+.ask{margin-top:28px;font-family:var(--serif);font-size:23px;line-height:1.3;color:var(--ink)}
+.done .sub{margin-top:8px;font-size:15px;line-height:1.6;color:var(--body)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative;cursor:pointer}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:inline-flex;align-items:center;min-height:42px;border-radius:21px;border:1px solid var(--line);padding:0 20px;font-size:15px;font-weight:500;color:var(--body);transition:background .3s,color .3s,border-color .3s}
+.pill input:checked+span{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+.pill input:focus-visible+span{box-shadow:0 0 0 3px var(--sage-soft)}
+.expand{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s ease,opacity .4s ease}
+.expand.open{grid-template-rows:1fr;opacity:1}
+.expand>div{overflow:hidden;min-height:0}
+.stack>*+*{margin-top:22px}
+label.lab,legend{display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--body)}
+legend{padding:0;margin-bottom:10px}
+fieldset{border:0;padding:0}
+.lab i{font-style:normal;font-weight:400;color:var(--muted)}
+input.txt{width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:17px;color:var(--ink);transition:border-color .3s}
+input.txt:focus{outline:none;border-color:var(--sage-deep)}
+.copy{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding-top:4px;cursor:pointer;font-size:15px;color:var(--body)}
+.copy input{margin-top:3px;width:18px;height:18px;accent-color:var(--sage-deep)}
+#exCopy>div{padding-top:4px}
+.err{font-size:14px;color:#A4453A}
+.err:empty{display:none}
+
+/* thank you */
+.thanks{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+.thanks h1{font-size:clamp(36px,9.4vw,46px)}
+.thanks p{margin-top:16px;font-size:17px;line-height:1.65;color:var(--body)}
+.thanks p+p{margin-top:8px;color:var(--muted)}
+.thanks .btn{align-self:flex-start;margin-top:32px}
+.prac{margin-top:22px;text-align:center;font-size:13px}
+.prac a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.screen,.mic.on{animation:none}.expand,.top{transition:none}}
+
+/* brand pass: logo, visible fields, a little more structure */
+:root{--sage:#7B9E8A;--ink:#1a1a18;--linen:#F6F1E8;--gold:#C4A96A}
+.top{display:block;min-height:0}
+.toprow{display:flex;align-items:center;justify-content:space-between;min-height:52px}
+.hlogo{height:30px;width:auto;display:block}
+.top .count{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.top .pbar{margin-top:10px;height:3px;border-radius:2px;background:var(--linen)}
+.top .pbar i{border-radius:2px;background:var(--sage)}
+.intro-screen .logo{height:44px;width:auto;max-width:60%;object-fit:contain;display:block;align-self:flex-start}
+.intro-screen{padding-top:8px}
+.qnum{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-text);margin-bottom:12px}
+.q{margin-bottom:20px}
+.reflect{border-left:0;padding:16px 18px;border-radius:14px;background:var(--sage-soft);color:var(--sage-deep);font-size:18px}
+textarea{min-height:200px;padding:16px 18px 64px;border:1px solid var(--line);border-radius:16px;background:var(--linen);line-height:1.6}
+textarea:focus{border-color:var(--sage);background:#fff;box-shadow:0 0 0 4px rgba(123,158,138,.15)}
+textarea::placeholder{color:#9C9A92}
+.mic{right:12px;bottom:12px;background:#fff}
+.nav{border-top:1px solid var(--line);margin-top:auto;padding-top:16px}
+input.txt{min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--linen);transition:border-color .3s,background .3s,box-shadow .3s}
+input.txt:focus{border-color:var(--sage);background:#fff;box-shadow:0 0 0 4px rgba(123,158,138,.15)}
+label.lab{margin-bottom:6px}
+.pill span{background:var(--linen);border-color:var(--line)}
+.done .ask{padding-top:24px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main id="top">
+  <div class="top" id="topbar"><div class="toprow"><img class="hlogo" src="../img/perch-logo.png" alt="Perch"><span class="count" id="pcount"></span></div><div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="5"><i id="pfill"></i></div></div>
+  <div id="app"></div>
+</main>
+<script>
+/* Take 5: answers save to Perch's Supabase through two functions that can only add or finish a response; nobody can read responses with this key. */
+var API = "https://yjswczufgaiyapcdwrvx.supabase.co/rest/v1/rpc/";
+var KEY = "sb_publishable_cZN3SmBb0DnWO_1tj9UPDg_Ef8JSOwe";
+var SITE = "https://my-perch.com/";
+var FN = "https://yjswczufgaiyapcdwrvx.supabase.co/functions/v1/";
+var COPY = true;
+var Q = [
+  { key:"whoYouCareFor", label:"Who do you care for?" },
+  { key:"experience", label:"How has the experience been?" },
+  { key:"overlooked", label:"What’s often overlooked about caregiving?" },
+  { key:"hardWay", label:"What’s hardest about being a caregiver?" },
+  { key:"easier", label:"What would make caregiving easier?" }
+];
+var CRISIS = /\b(kill (myself|me)|suicid|end (my|it all)|want to die|wanna die|don'?t want to (live|be here)|harm(ing)? myself|hurt(ing)? myself|no reason to live|better off (dead|without me))/i;
+
+// Self-kindness, without assuming distress: https://formative.jmir.org/2024/1/e52883
+function reflection(step, answer){
+  var text = (answer || "").trim();
+  if (CRISIS.test(text)) return { kind:"crisis" };
+  if (!text) return null;
+  if (step === 0){
+    var rel = text.toLowerCase().replace(/[.!]+$/, "").replace(/^(my|our)\s+/, "");
+    var relatives = ["mother","mom","mum","father","dad","parent","son","daughter","child","children","wife","husband","partner","sister","brother","friend","grandmother","grandfather","parents"];
+    var subject = relatives.indexOf(rel) >= 0 ? "As you care for your " + rel + "," : "As you care for someone else,";
+    return { kind:"reflection", text: subject + " your needs matter, too. You don’t have to do everything perfectly for your care to make a difference." };
+  }
+  if (step === 1){
+    if (/\b(guilt|guilty|blame|fail|failing|not enough)\b/i.test(text)) return { kind:"reflection", text:"Feeling that you haven’t done enough can weigh heavily. There are things no amount of care can control; they are not a measure of your love or effort." };
+    if (/\b(tired|exhausted|overwhelmed|drained|burnt out|burned out)\b/i.test(text)) return { kind:"reflection", text:"The exhaustion you describe deserves care, too. Needing rest or support doesn’t diminish what you give to someone else." };
+    if (/\b(good|rewarding|joy|grateful|meaningful|positive)\b/i.test(text) && !/\b(not|isn’t|isn't)\b/i.test(text)) return { kind:"reflection", text:"It’s lovely to hear about what has felt meaningful to you. There’s room for the good moments and the complicated ones, without either having to cancel the other out." };
+    return { kind:"reflection", text:"Thank you for letting us into your experience. Whatever this chapter holds, you deserve the same patience and kindness you offer the person you care for." };
+  }
+  var t = ["", "", "There’s so much in caregiving that others may never see. The parts you’ve shared matter, even when they go unrecognized.", "Your perspective deserves to be heard. You don’t have to make your experience easier for other people to understand before it counts.", "Your needs are worth taking seriously. Support for you is part of caring, not something you have to earn."][step];
+  return { kind:"reflection", text: t || "Thank you for sharing your experience with us." };
+}
+
+var S = { intro:true, step:0, answers:{ whoYouCareFor:"", experience:"", overlooked:"", hardWay:"", easier:"" }, refl:{}, ids:{}, stay:null,
+  contact:{ name:"", email:"", phone:"", method:"", time:"" }, sending:false, error:"" };
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+function rpc(name, body){
+  return fetch(API + name, { method:"POST", headers:{ "Content-Type":"application/json", apikey:KEY, Authorization:"Bearer " + KEY }, body:JSON.stringify(body) })
+    .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error((j && j.message) || "save failed"); return Array.isArray(j) ? j[0] : j; }); });
+}
+function fn(name, body){
+  return fetch(FN + name, { method:"POST", headers:{ "Content-Type":"application/json", apikey:KEY, Authorization:"Bearer " + KEY }, body:JSON.stringify(body) })
+    .then(function(r){ return r.json(); });
+}
+function save(){
+  rpc("take5_save", { p_id:S.ids.id || null, p_token:S.ids.token || null, p_answers:S.answers })
+    .then(function(r){ if (r && r.id) S.ids = { id:r.id, token:r.token }; }).catch(function(){});
+}
+
+function drawTop(){
+  var done = S.step >= 5, at = Math.min(S.step, 5);
+  document.getElementById("pfill").style.width = (done ? 100 : (at + 1) / 5 * 100) + "%";
+  document.querySelector(".pbar").setAttribute("aria-valuenow", String(done ? 5 : at + 1));
+  document.getElementById("pcount").textContent = done ? "Almost done" : "Take 5";
+  document.getElementById("topbar").style.opacity = S.step === 6 ? "0" : "1";
+}
+
+var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>';
+var STOP = '<svg viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>';
+var BACK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function reflectHTML(r){
+  if (!r) return "";
+  if (r.kind === "crisis") return '<div class="crisis" role="note"><b>You don’t have to carry this alone.</b><p>If you’re thinking about harming yourself or feel you might be in crisis, please reach out now. You can call or text <a href="tel:988"><strong>988</strong></a> to reach the 988 Suicide &amp; Crisis Lifeline, any time, day or night.</p></div>';
+  return '<div class="reflect" aria-live="polite"><p>' + esc(r.text) + '</p></div>';
+}
+function pill(name, v, on){ return '<label class="pill"><input type="radio" name="' + name + '" value="' + v + '"' + (on ? " checked" : "") + '><span>' + v + '</span></label>'; }
+
+function view(){
+  var s = S.step, q = s < 5 ? Q[s] : null, h = "";
+  if (S.intro) return '<div class="screen intro-screen" id="screen"><img class="logo" src="../img/perch-logo.png" alt="Perch"><div class="intro"><p class="eyebrow">Take 5</p><h1>Share your experience as a caregiver</h1><p>We’d be grateful if you could take five minutes to share your experience. It will help us as we build <span class="pop" id="pop"><button type="button" aria-expanded="false" data-act="pop">Perch</button><span class="card" role="dialog">Perch is a new company dedicated to helping caregivers navigate the emotional journey of caring for a loved one.<a href="' + SITE + '">Learn more</a></span></span>.</p></div>' +
+    '<ul class="expect">' +
+      '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span><b>Five short questions</b>Skip any you like.</span></li>' +
+      '<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg><span><b>About five minutes</b>Type, or tap the mic and speak.</span></li>' +
+      '<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span><b>Private</b>Only used to help us build Perch.</span></li>' +
+    '</ul>' +
+    '<div class="begin"><button type="button" class="btn big" data-act="begin">Begin</button><p class="prac"><a href="' + SITE + 'practitioners">Medical practitioner? Click here</a></p></div></div>';
+  if (q){
+    if (s > 0 && S.refl[s]) h += reflectHTML(S.refl[s]);
+    h += '<div class="qblock"><p class="qnum">Question ' + (s + 1) + ' of 5</p><h2 class="q">' + q.label + '</h2><div class="field"><label class="sr" for="ans">' + q.label + '</label><textarea id="ans" rows="6" maxlength="8000" placeholder="Write as much or as little as you like…">' + esc(S.answers[q.key]) + '</textarea>' +
+      (Speech ? '<button type="button" class="mic" data-act="mic" aria-pressed="false" aria-label="Speak your answer" title="Speak your answer">' + MIC + '</button>' : '') + '</div><p class="live" id="live" aria-live="polite"></p>' +
+      '<div class="nav"><button type="button" class="ghost back" data-act="back">' + BACK + ' Back</button>' +
+      '<button type="button" class="ghost skip" data-act="skip">Skip</button><button type="button" class="btn" data-act="next"' + (S.answers[q.key].trim() ? "" : " disabled") + '>Next</button></div>' +
+      '</div>';
+  }
+  if (s === 5){
+    var c = S.contact, stay = S.stay;
+    h += '<div class="done"><h1>Thank you so much for sharing your thoughtful and genuine responses.</h1><p class="ask">Would you like to stay connected with the Perch team?</p><p class="sub">Completely optional. If you’d like to learn more about what we’re building, leave your details and we’ll follow up.</p>' +
+      '<div class="pills" role="radiogroup" aria-label="Stay connected" style="margin-top:24px">' + pill("stay", "Yes", stay === true) + pill("stay", "No", stay === false) + '</div>' +
+      '<div class="expand' + (stay !== null ? " open" : "") + '" id="exAll"><div><div class="stack" style="padding-top:24px">' +
+        '<div class="expand' + (stay === true ? " open" : "") + '" id="exYes"><div><div class="stack">' +
+          '<div><label class="lab" for="t5-name">Name</label><input class="txt" id="t5-name" data-c="name" autocomplete="name" maxlength="120" value="' + esc(c.name) + '"></div>' +
+          '<div><label class="lab" for="t5-email">Email</label><input class="txt" id="t5-email" data-c="email" type="email" autocomplete="email" maxlength="254" value="' + esc(c.email) + '"></div>' +
+          '<div><label class="lab" for="t5-phone">Phone <i>(optional)</i></label><input class="txt" id="t5-phone" data-c="phone" type="tel" autocomplete="tel" maxlength="40" value="' + esc(c.phone) + '"></div>' +
+          '<fieldset><legend>Preferred way to reach you</legend><div class="pills">' + ["Email","Text","Call"].map(function(m){ return pill("method", m, c.method === m); }).join("") + '</div></fieldset>' +
+          '<fieldset><legend>Best time</legend><div class="pills">' + ["Morning","Afternoon","Evening"].map(function(m){ return pill("time", m, c.time === m); }).join("") + '</div></fieldset>' +
+        '</div></div></div>' +
+        (COPY ? '<label class="copy"><input type="checkbox" id="copy"' + (S.wantsCopy ? " checked" : "") + '><span>Email me a copy of my responses</span></label>' +
+          '<div class="expand' + (S.wantsCopy && stay !== true ? " open" : "") + '" id="exCopy"><div><label class="lab" for="t5-email2">Email</label><input class="txt" id="t5-email2" data-c="email" type="email" autocomplete="email" maxlength="254" value="' + esc(c.email) + '"></div></div>' : '') +
+        '<p class="err" role="alert" id="err">' + esc(S.error) + '</p>' +
+        '<button type="button" class="btn big" data-act="send"' + (S.sending ? " disabled" : "") + '>' + (S.sending ? "Sending…" : "Send") + '</button>' +
+      '</div></div></div>' +
+      '<button type="button" class="ghost back" data-act="back" style="margin-top:16px">' + BACK + ' Back</button></div>';
+  }
+  if (s === 6) h += '<div class="thanks" role="status"><h1>Thank you.</h1><p>Thank you so much for taking the time to share your thoughts and your reflections with us.</p><p>' + (S.stay ? "We’ll be in touch soon, in the way and at the time you chose." : "Please keep an eye on our website for updates.") + (S.wantsCopy ? " A copy of your responses is on its way to your inbox." : "") + '</p><a class="btn" href="' + SITE + '">Learn more about Perch</a></div>';
+
+  return '<div class="screen" id="screen">' + h + '</div>';
+}
+
+function render(scroll){
+  stopMic();
+  document.getElementById("app").innerHTML = view();
+  document.getElementById("top").classList.toggle("on-intro", !!S.intro);
+  drawTop();
+  var ta = document.getElementById("ans");
+  if (ta) grow(ta);
+  if (scroll) document.getElementById("top").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function grow(ta){ ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+function go(n){ S.error = ""; S.step = n; render(true); }
+function next(skip){
+  var q = Q[S.step]; if (!q) return;
+  if (skip) S.answers[q.key] = "";
+  var r = reflection(S.step, S.answers[q.key]);
+  if (r) S.refl[S.step + 1] = r; else delete S.refl[S.step + 1];
+  save();
+  go(S.step + 1);
+}
+// For later stages: re-render only the expanding sections so their transitions play.
+function syncContact(){
+  document.getElementById("exAll").classList.toggle("open", S.stay !== null);
+  document.getElementById("exYes").classList.toggle("open", S.stay === true);
+  var ec = document.getElementById("exCopy"); if (ec) ec.classList.toggle("open", !!S.wantsCopy && S.stay !== true);
+}
+function send(){
+  if (S.sending) return;
+  var c = S.contact, err = "";
+  if (S.stay && (!c.name.trim() || !c.email.trim() || !c.method || !c.time)) err = "Please add your name, email, and how and when we can reach you.";
+  else if (S.wantsCopy && !c.email.trim()) err = "Please add an email so we can send your copy.";
+  else if (S.stay && c.phone && !/^[0-9+().\-\s]*$/.test(c.phone)) err = "Please enter a valid phone number (numbers only).";
+  var e = document.getElementById("err");
+  if (err){ e.textContent = err; return; }
+  e.textContent = ""; S.sending = true;
+  var b = document.querySelector('[data-act="send"]'); b.disabled = true; b.textContent = "Sending…";
+  rpc("take5_finish", { p_id:S.ids.id || null, p_token:S.ids.token || null, p_answers:S.answers,
+    p_contact:{ stayConnected:!!S.stay, wantsCopy:!!S.wantsCopy, name:S.stay ? c.name.trim() : "", email:(S.stay || S.wantsCopy) ? c.email.trim() : "", phone:S.stay ? c.phone.trim() : "", method:c.method, time:c.time } })
+    .then(function(r){ S.sending = false; if (r && r.id) fn("take5-notify", { id:r.id, token:r.token }).catch(function(){}); go(6); })
+    .catch(function(x){ S.sending = false; b.disabled = false; b.textContent = "Send"; e.textContent = x && x.message && !/failed|fetch/i.test(x.message) ? x.message : "We couldn’t send your responses. Please check your connection and try again."; });
+}
+
+var rec = null, recBase = "", recSaid = "";
+function stopMic(){ if (rec){ try { rec.onend = null; rec.stop(); } catch(e){} rec = null; } }
+function toggleMic(btn){
+  var ta = document.getElementById("ans"), live = document.getElementById("live"), q = Q[S.step];
+  if (rec){ rec.stop(); return; }
+  var r = new Speech(); r.continuous = true; r.interimResults = true; r.lang = navigator.language || "en-US";
+  recBase = S.answers[q.key] ? S.answers[q.key].replace(/\s+$/, "") + " " : ""; recSaid = "";
+  r.onresult = function(e){
+    var fin = "", mid = "";
+    for (var i = 0; i < e.results.length; i++){ var res = e.results[i]; if (res.isFinal) fin += res[0].transcript; else mid += res[0].transcript; }
+    recSaid = (fin + mid).trim();
+    S.answers[q.key] = recBase + recSaid; ta.value = S.answers[q.key]; grow(ta);
+    document.querySelector('[data-act="next"]').disabled = !S.answers[q.key].trim();
+  };
+  var step = S.step;
+  var end = function(){
+    rec = null; btn.classList.remove("on"); btn.innerHTML = MIC; btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", "Speak your answer"); live.textContent = "";
+    var said = recSaid, base = recBase; if (!said) return;
+    live.textContent = "Tidying your words…"; ta.classList.add("tidy");
+    fn("take5-tidy", { text:said }).then(function(r){
+      if (S.step !== step || !r || !r.text || S.answers[q.key] !== base + said) return; // they moved on or kept typing
+      S.answers[q.key] = base + r.text; ta.value = S.answers[q.key]; grow(ta);
+    }).catch(function(){}).then(function(){ if (S.step === step){ live.textContent = ""; ta.classList.remove("tidy"); } });
+  };
+  r.onerror = end; r.onend = end;
+  rec = r; r.start();
+  btn.classList.add("on"); btn.innerHTML = STOP; btn.setAttribute("aria-pressed", "true"); btn.setAttribute("aria-label", "Stop recording");
+  live.textContent = "Listening… tap the square to stop.";
+}
+
+document.addEventListener("click", function(e){
+  var pop = document.getElementById("pop");
+  if (pop && !pop.contains(e.target)) { pop.classList.remove("open"); pop.firstChild.setAttribute("aria-expanded", "false"); }
+  var t = e.target.closest("[data-act]"); if (!t) return;
+  var a = t.getAttribute("data-act");
+  if (a === "pop"){ var o = !pop.classList.contains("open"); pop.classList.toggle("open", o); t.setAttribute("aria-expanded", String(o)); }
+  else if (a === "next") next(false);
+  else if (a === "skip") next(true);
+  else if (a === "back"){ if (S.step === 0){ S.intro = true; render(true); } else go(S.step === 5 ? 4 : S.step - 1); }
+  else if (a === "begin"){ S.intro = false; render(true); }
+  else if (a === "mic") toggleMic(t);
+  else if (a === "send") send();
+});
+document.addEventListener("input", function(e){
+  var t = e.target;
+  if (t.id === "ans"){ var q = Q[S.step]; S.answers[q.key] = t.value; grow(t); document.querySelector('[data-act="next"]').disabled = !t.value.trim(); }
+  if (t.dataset && t.dataset.c){ S.contact[t.dataset.c] = t.value; [].forEach.call(document.querySelectorAll('[data-c="' + t.dataset.c + '"]'), function(o){ if (o !== t) o.value = t.value; }); }
+});
+document.addEventListener("change", function(e){
+  var t = e.target;
+  if (t.name === "stay"){ S.stay = t.value === "Yes"; syncContact(); }
+  if (t.name === "method") S.contact.method = t.value;
+  if (t.name === "time") S.contact.time = t.value;
+  if (t.id === "copy"){ S.wantsCopy = t.checked; syncContact(); }
+});
+render(false);
+</script>
+</body>
+</html>
