@@ -1,7 +1,8 @@
-import { unlockPage } from "@/lib/perch-api";
+import { readPrivate, sendSignInCode, verifySignInCode, googleSignInUrl, signOut, GOOGLE_SIGN_IN } from "@/lib/perch-api";
 import { useEffect } from "react";
-type UpdatesData = Record<string, any>;
-const STORE = "perch-updates-pass";
+// The shape comes from the content stored in Supabase (site_private, key "updates").
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type UpdatesData = any;
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -73,49 +74,61 @@ function youTubeId(url: string) {
 
 function UpdatesPage() {
   const [data, setData] = useState<UpdatesData | null>(null);
-  const [checking, setChecking] = useState(true);
-  useEffect(() => {
-    // Remember the password on this device for a week, like the old sign-in did.
-    let saved: { p: string; t: number } | null = null;
-    try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch { /* none */ }
-    if (!saved || Date.now() - saved.t > 7 * 864e5) { setChecking(false); return; }
-    unlockPage<UpdatesData>("updates", saved.p).then((d) => { if (d) setData(d); else localStorage.removeItem(STORE); }).catch(() => {}).finally(() => setChecking(false));
-  }, []);
+  const [state, setState] = useState<"checking" | "signin" | "denied">("checking");
+  const load = () => readPrivate<UpdatesData>("updates")
+    .then((d) => { if (d === "denied") setState("denied"); else if (d) setData(d); else setState("signin"); })
+    .catch(() => setState("signin"));
+  useEffect(() => { void load(); }, []);
   if (data) return <Content data={data} />;
-  if (checking) return <main className="min-h-svh bg-linen" />;
-  return <Gate onUnlock={(d) => setData(d)} />;
+  if (state === "checking") return <main className="min-h-svh bg-linen" />;
+  return <Gate denied={state === "denied"} onSignedIn={() => { setState("checking"); void load(); }} onSignOut={() => { signOut(); setState("signin"); }} />;
 }
 
-function Gate({ onUnlock }: { onUnlock: (d: UpdatesData) => void }) {
-  const [value, setValue] = useState("");
-  const [error, setError] = useState(false);
+function Gate({ denied, onSignedIn, onSignOut }: { denied: boolean; onSignedIn: () => void; onSignOut: () => void }) {
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [step, setStep] = useState<"email" | "code">("email");
+  const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const field = "mt-3 w-full rounded-xl border border-ink/15 bg-white px-5 py-3.5 text-base outline-none transition focus:border-sage focus:ring-4 focus:ring-sage/15";
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    setPending(true);
+    setPending(true); setError("");
     try {
-      const result = await unlockPage<UpdatesData>("updates", value);
-      if (result) { try { localStorage.setItem(STORE, JSON.stringify({ p: value, t: Date.now() })); } catch { /* private mode */ } onUnlock(result); }
-      else setError(true);
-    } catch { setError(true); }
+      if (step === "email") { await sendSignInCode(email.trim()); setStep("code"); }
+      else if (await verifySignInCode(email.trim(), code)) onSignedIn();
+      else setError("That code didn’t work. Check it, or send a new one.");
+    } catch (err) { setError(err instanceof Error ? err.message : "Something went wrong. Please try again."); }
     finally { setPending(false); }
   };
   return (
     <main className="flex min-h-svh items-center justify-center bg-linen px-6 text-ink">
-      <form onSubmit={submit} className="updates-fade w-full max-w-sm text-center">
-        <img src={logo.url} alt="Perch" className="mx-auto h-16 w-auto" />
-        <p className="mt-8 font-serif text-xl leading-snug">This page is private. Please enter the password to continue.</p>
-        <input
-          type="password"
-          value={value}
-          onChange={(e) => { setValue(e.target.value); setError(false); }}
-          aria-label="Password"
-          autoComplete="current-password"
-          className="mt-8 w-full rounded-sm border border-ink/20 bg-background px-5 py-3 text-base outline-none focus:border-sage"
-        />
-        {error && <p className="mt-3 text-sm text-muted-foreground">That password didn’t match. Please try again.</p>}
-        <Button type="submit" disabled={pending} className="mt-5 min-h-12 w-full rounded-sm bg-ink px-6 text-base text-linen hover:bg-ink/90">Enter</Button>
-      </form>
+      <div className="updates-fade w-full max-w-sm text-center">
+        <img src={logo.url} alt="Perch" className="mx-auto h-14 w-auto" />
+        {denied ? (<>
+          <p className="mt-8 font-serif text-xl leading-snug">This account doesn’t have access to Updates yet.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Ask the Perch team to add your email, then sign in again.</p>
+          <Button type="button" onClick={onSignOut} className="mt-6 min-h-12 w-full rounded-full bg-ink px-6 text-base text-linen hover:bg-ink/90">Use a different account</Button>
+        </>) : (<>
+          <p className="mt-8 font-serif text-xl leading-snug">{step === "email" ? "Sign in to see Perch project updates." : `We sent a code to ${email.trim()}.`}</p>
+          {step === "code" && <p className="mt-2 text-sm text-muted-foreground">It can take a minute to arrive. Check spam if you don’t see it.</p>}
+          {GOOGLE_SIGN_IN && step === "email" && (<>
+            <a href={googleSignInUrl(typeof window === "undefined" ? "" : window.location.origin + window.location.pathname)} className="mt-8 flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-ink/15 bg-white px-6 text-base text-ink transition hover:bg-white/70">
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10l3.7-2.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+              Continue with Google
+            </a>
+            <p className="mt-6 text-xs uppercase tracking-widest text-muted-foreground">or</p>
+          </>)}
+          <form onSubmit={submit} className={GOOGLE_SIGN_IN && step === "email" ? "mt-2" : "mt-6"}>
+            {step === "email"
+              ? <input type="email" required value={email} onChange={(e) => { setEmail(e.target.value); setError(""); }} placeholder="Your email" aria-label="Email" autoComplete="email" className={field} />
+              : <input inputMode="numeric" required value={code} onChange={(e) => { setCode(e.target.value); setError(""); }} placeholder="Code" aria-label="Sign-in code" autoComplete="one-time-code" className={`${field} text-center tracking-[0.3em]`} />}
+            {error && <p role="alert" className="mt-3 text-sm text-muted-foreground">{error}</p>}
+            <Button type="submit" disabled={pending} className="mt-5 min-h-12 w-full rounded-full bg-ink px-6 text-base text-linen hover:bg-ink/90">{pending ? "One moment…" : step === "email" ? "Email me a code" : "Sign in"}</Button>
+          </form>
+          {step === "code" && <button type="button" onClick={() => { setStep("email"); setCode(""); setError(""); }} className="mt-4 text-sm text-sage-deep underline underline-offset-4">Use a different email or send a new code</button>}
+        </>)}
+      </div>
     </main>
   );
 }
@@ -187,7 +200,7 @@ function Content({ data }: { data: UpdatesData }) {
             <h2 id="essentials-title" className="mt-2 mb-6 font-serif text-3xl md:text-4xl">{data.text[8]}</h2>
             <Accordion id="latest" number="01" title={data.text[9]} summary={data.text[10]} owner={data.text[11]}>
               <div className="space-y-5">
-                {data.UPDATES.map((u) => <div key={u.date + u.title}><time className="text-xs uppercase tracking-widest text-sage-deep">{u.date}</time><h4 className="mt-2 font-serif text-xl">{u.title}</h4><p className="mt-2">{u.body}</p></div>)}
+                {data.UPDATES.map((u: any) => <div key={u.date + u.title}><time className="text-xs uppercase tracking-widest text-sage-deep">{u.date}</time><h4 className="mt-2 font-serif text-xl">{u.title}</h4><p className="mt-2">{u.body}</p></div>)}
               </div>
             </Accordion>
             <Accordion id="why" number="02" title={data.text[12]} summary={data.text[13]}>
@@ -219,7 +232,7 @@ function Content({ data }: { data: UpdatesData }) {
             </Accordion>
             <Accordion id="timeline" title={data.text[46]} summary={data.text[47]} owner={data.text[48]}>
               <ol className="divide-y divide-ink/10 border-y border-ink/10">
-                  {data.TIMELINE.map((s) => <li key={s.when} className="grid gap-2 py-4 md:grid-cols-[8.5rem_1fr]"><span className="font-serif text-xl text-sage-deep">{s.when}</span><div><p>{s.what}</p><TodoBlock assignments={s.who} /></div></li>)}
+                  {data.TIMELINE.map((s: any) => <li key={s.when} className="grid gap-2 py-4 md:grid-cols-[8.5rem_1fr]"><span className="font-serif text-xl text-sage-deep">{s.when}</span><div><p>{s.what}</p><TodoBlock assignments={s.who} /></div></li>)}
               </ol>
             </Accordion>
             <Accordion id="confirm" title={data.text[49]} summary={data.text[50]} owner={data.text[51]}>
@@ -234,7 +247,7 @@ function Content({ data }: { data: UpdatesData }) {
             </Accordion>
             <Accordion id="team" expanded title={data.text[66]} summary={data.text[67]}>
               <div className="space-y-7">
-                {data.bios.map((p) => <div key={p.name} className="flex items-start gap-4"><img src={p.photo} alt={p.name} loading="lazy" className="h-16 w-16 shrink-0 rounded-full object-cover" /><div><h4 className="font-serif text-xl">{p.name}</h4><p className="mt-1">{p.bio}</p></div></div>)}
+                {data.bios.map((p: any) => <div key={p.name} className="flex items-start gap-4"><img src={p.photo} alt={p.name} loading="lazy" className="h-16 w-16 shrink-0 rounded-full object-cover" /><div><h4 className="font-serif text-xl">{p.name}</h4><p className="mt-1">{p.bio}</p></div></div>)}
               </div>
             </Accordion>
           </section>
